@@ -6,10 +6,12 @@ interface Props {
 }
 
 const { svg, class: className } = Astro.props;
-// Strip license banner, XML namespace, redundant dimensions, and formatting.
+// Strip license banner and redundant root <svg> attributes only (keep inner <rect> width/height).
 const markup = svg
   .replace(/<!--.*?-->/gs, "")
-  .replace(/\s+(?:xmlns|class|width|height|stroke-width)="[^"]*"/g, "")
+  .replace(/<svg\b[^>]*>/, (tag) =>
+    tag.replace(/\s+(?:xmlns|class|width|height|stroke-width)="[^"]*"/g, ""),
+  )
   .replace(/\s+/g, " ")
   .replace(/>\s+</g, "><")
   .trim();
