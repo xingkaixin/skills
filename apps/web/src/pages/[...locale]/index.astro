@@ -4,6 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import CopyCommand from "@/components/CopyCommand.astro";
 import Divider from "@/components/Divider.astro";
 import Icon from "@/components/Icon.astro";
+import MobileFootBar from "@/components/MobileFootBar.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SkillCatalog from "@/components/SkillCatalog.astro";
 import { categoryMetadata, SITE_REPO } from "@/data/catalog";
@@ -58,6 +59,7 @@ const sectionIntro = "mt-2.5 max-w-[60ch] text-body text-ink-muted";
   description={seo.description}
   ogType={seo.ogType}
   structuredData={seo.structuredData}
+  hasFootBar
 >
   <SiteHeader variant="home" locale={locale} path="/" />
 
@@ -224,6 +226,7 @@ const sectionIntro = "mt-2.5 max-w-[60ch] text-body text-ink-muted";
       </div>
     </section>
   </main>
+  <MobileFootBar mode="home" locale={locale} />
 </BaseLayout>
 
 <script>

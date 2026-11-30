@@ -78,8 +78,16 @@ html {
   background: var(--color-paper);
   /* Xiaolai has one weight; a synthesized bold smears the handwriting. */
   font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   /* Keeps in-page anchors clear of the sticky header. */
   scroll-padding-top: 6rem;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
 
 body {
@@ -119,8 +127,42 @@ body {
 }
 
 a,
-button {
+button,
+summary,
+[role="tab"] {
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+button,
+summary,
+[role="tab"],
+.lm-btn,
+.chip,
+.seg-button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Safari iOS 26 samples the sticky header element itself for the status bar;
+   keep its background transparent and paint the frosted paper in ::before. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: transparent;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-paper) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .pressable {
@@ -247,7 +289,7 @@ form[data-sketch=""]:focus-within {
   --lm-wash: var(--color-line);
 }
 
-.lm-btn:hover {
+.lm-btn:active {
   --lm-wash-op: var(--wash-ghost);
 }
 
@@ -256,7 +298,7 @@ form[data-sketch=""]:focus-within {
   --lm-wash-op: var(--wash-rest);
 }
 
-.lm-btn--primary:hover {
+.lm-btn--primary:active {
   --lm-wash-op: var(--wash-hover);
 }
 
@@ -297,15 +339,22 @@ form[data-sketch=""]:focus-within {
   align-items: center;
   gap: 0.4rem;
   flex-shrink: 0;
-  min-height: 2.25rem;
-  padding: 0 0.8rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
   font-size: var(--text-small);
   color: var(--color-ink-muted);
   transition: color 120ms;
   --lm-wash: var(--color-line);
 }
 
-.chip:hover {
+@media (min-width: 768px) {
+  .chip {
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+  }
+}
+
+.chip:active {
   color: var(--color-ink);
   --lm-wash-op: var(--wash-ghost);
 }
@@ -314,6 +363,51 @@ form[data-sketch=""]:focus-within {
   color: var(--color-ink);
   --lm-wash: var(--color-accent-wash);
   --lm-wash-op: var(--wash-rest);
+}
+
+.chip-rail-wrap {
+  position: relative;
+}
+
+.chip-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 0.125rem 2rem 0.125rem 0;
+}
+
+.chip-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-rail > .chip {
+  scroll-snap-align: start;
+}
+
+.chip-rail-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--color-paper) 85%);
+}
+
+@media (min-width: 768px) {
+  .chip-rail {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding: 0;
+  }
+
+  .chip-rail-fade {
+    display: none;
+  }
 }
 
 .seg-group {
@@ -330,7 +424,7 @@ form[data-sketch=""]:focus-within {
   --lm-wash: var(--color-line);
 }
 
-.seg-button:hover {
+.seg-button:active {
   color: var(--color-ink);
   --lm-wash-op: 0.25;
 }
@@ -352,8 +446,8 @@ form[data-sketch=""]:focus-within {
   padding: 1.375rem;
 }
 
-.skill-card:hover,
-.category-tile:hover {
+.skill-card:active,
+.category-tile:active {
   --lm-stroke: var(--color-accent);
 }
 
@@ -361,11 +455,6 @@ form[data-sketch=""]:focus-within {
   transition:
     transform 120ms var(--ease-hand),
     color 120ms;
-}
-
-.skill-card:hover .card-arrow {
-  transform: translateX(3px);
-  color: var(--color-accent);
 }
 
 .toc-link {
@@ -381,10 +470,6 @@ form[data-sketch=""]:focus-within {
 
 .toc-link-nested {
   padding-left: 1.625rem;
-}
-
-.toc-link:hover {
-  color: var(--color-ink);
 }
 
 .toc-link[aria-current="true"] {
@@ -450,7 +535,7 @@ form[data-sketch=""]:focus-within {
   transition: color 120ms;
 }
 
-.copy-button:hover {
+.copy-button:active {
   color: var(--color-ink);
 }
 
@@ -458,6 +543,21 @@ form[data-sketch=""]:focus-within {
   min-height: 2.5rem;
   min-width: 5rem;
   color: var(--color-ink);
+}
+
+@media (max-width: 767px) {
+  .code-block-bar {
+    padding: 0.25rem 0.375rem 0 0.875rem;
+  }
+
+  .code-block .copy-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.75rem;
+  }
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -537,10 +637,6 @@ form[data-sketch=""]:focus-within {
   text-underline-offset: 3px;
 }
 
-.skill-prose a:hover {
-  color: var(--color-accent-strong);
-}
-
 .skill-prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -617,6 +713,327 @@ form[data-sketch=""]:focus-within {
   border: 0;
   border-top: 1px solid var(--color-line-faint);
   margin: 2em 0;
+}
+
+/* Mobile floating bottom capsule bar (Lanmo paper-ink material).
+   Safari iOS 26 rule: container carries no background or shadow; the frosted
+   plate lives in ::before so the toolbar behind shows the page cleanly. */
+.foot-bar-slot {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.foot-bar {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 26rem;
+  height: 56px;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 999px;
+  background: transparent;
+  transition:
+    height 280ms var(--ease-hand),
+    padding 280ms var(--ease-hand),
+    max-width 280ms var(--ease-hand);
+}
+
+.foot-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-line-strong) 82%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    0 0 0 0.5px rgb(36 52 90 / 0.14),
+    0 2px 8px -2px rgb(28 40 64 / 0.16);
+  transition: border-radius 280ms var(--ease-hand);
+}
+
+.foot-bar[data-folded="true"] {
+  width: auto;
+  max-width: 14rem;
+  height: 40px;
+  padding: 0 14px;
+  justify-content: center;
+}
+
+.foot-bar-expanded {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+  transition: opacity 100ms ease;
+}
+
+.foot-bar[data-folded="true"] .foot-bar-expanded {
+  display: none;
+}
+
+.foot-bar-folded {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  max-width: 100%;
+  font-size: var(--text-small);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.foot-bar[data-folded="true"] .foot-bar-folded {
+  display: inline-flex;
+}
+
+.foot-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-ink-subtle);
+  transition: color 140ms ease;
+}
+
+.foot-tab[aria-current="true"] {
+  color: var(--color-ink);
+  --lm-wash: var(--color-accent-wash);
+  --lm-wash-op: 0.58;
+}
+
+.foot-tab[aria-current="true"] .icon {
+  color: var(--color-accent);
+}
+
+.foot-detail-toc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: var(--text-small);
+  color: var(--color-ink);
+  flex: none;
+}
+
+.foot-detail-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--color-line-faint);
+  flex: none;
+}
+
+.foot-detail-copy {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--text-small);
+  color: var(--color-ink);
+  --lm-wash: var(--color-accent-wash);
+  --lm-wash-op: var(--wash-rest);
+}
+
+.foot-detail-copy:active {
+  --lm-wash-op: var(--wash-hover);
+}
+
+@media (display-mode: standalone) {
+  .foot-bar-slot {
+    left: 21px;
+    right: 21px;
+    bottom: calc(21px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .foot-bar {
+    height: 62px;
+    padding: 5px;
+  }
+
+  .foot-bar[data-folded="true"] {
+    height: 44px;
+  }
+
+  .foot-tab {
+    font-size: 10px;
+    line-height: 13px;
+  }
+}
+
+/* Mobile bottom TOC sheet.
+   Scrim sits in document coordinates (not viewport-fixed) and both scrim and
+   sheet use visibility: hidden when closed so Safari never traps a grey band. */
+.toc-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgb(28 40 64 / 0.24);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 0s linear 180ms;
+}
+
+.toc-scrim[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease, visibility 0s;
+}
+
+.toc-sheet {
+  position: fixed;
+  isolation: isolate;
+  left: 10px;
+  right: 10px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  max-height: min(72dvh, 32rem);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px 14px;
+  border-radius: 16px;
+  background: transparent;
+  transform: translateY(16px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 220ms var(--ease-hand),
+    opacity 180ms ease,
+    visibility 0s linear 220ms;
+}
+
+.toc-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 16px;
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface);
+  box-shadow: 0 -8px 28px rgb(28 40 64 / 0.16);
+}
+
+.toc-sheet[data-open="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 220ms var(--ease-hand),
+    opacity 180ms ease,
+    visibility 0s;
+}
+
+.toc-sheet-list {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 6px;
+}
+
+.toc-sheet-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem 0.375rem 0.875rem;
+  border-left: 2px solid var(--color-line-faint);
+  font-size: var(--text-body);
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.toc-sheet-link--nested {
+  padding-left: 1.5rem;
+  font-size: var(--text-small);
+}
+
+.toc-sheet-link[aria-current="true"] {
+  border-left-color: var(--color-accent);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-accent-wash) 18%, transparent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+@media (min-width: 768px) {
+  .foot-bar-slot,
+  .toc-scrim,
+  .toc-sheet,
+  [data-mobile-search-toggle],
+  [data-mobile-search-form] {
+    display: none;
+  }
+}
+
+/* Gate all custom :hover rules so touch devices (including landscape iPad) never stick in hover. */
+@media (hover: hover) and (pointer: fine) {
+  .lm-btn:hover {
+    --lm-wash-op: var(--wash-ghost);
+  }
+
+  .lm-btn--primary:hover {
+    --lm-wash-op: var(--wash-hover);
+  }
+
+  .chip:not([aria-current="page"]):hover {
+    color: var(--color-ink);
+    --lm-wash-op: var(--wash-ghost);
+  }
+
+  .seg-button:not([aria-pressed="true"]):not([aria-selected="true"]):hover {
+    color: var(--color-ink);
+    --lm-wash-op: 0.25;
+  }
+
+  .skill-card:hover,
+  .category-tile:hover {
+    --lm-stroke: var(--color-accent);
+  }
+
+  .skill-card:hover .card-arrow {
+    transform: translateX(3px);
+    color: var(--color-accent);
+  }
+
+  .toc-link:hover {
+    color: var(--color-ink);
+  }
+
+  .copy-button:hover {
+    color: var(--color-ink);
+  }
+
+  .skill-prose a:hover {
+    color: var(--color-accent-strong);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

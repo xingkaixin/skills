@@ -1,6 +1,7 @@
 ---
 import arrowUpRight from "lucide-static/icons/arrow-up-right.svg?raw";
 import gitBranch from "lucide-static/icons/git-branch.svg?raw";
+import xIcon from "lucide-static/icons/x.svg?raw";
 import Divider from "@/components/Divider.astro";
 import Icon from "@/components/Icon.astro";
 import SiteBrand from "@/components/SiteBrand.astro";
@@ -28,11 +29,11 @@ const homeLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-30 bg-paper/90 px-6 backdrop-blur-md sm:px-10">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 py-3">
+<header class="site-header px-6 sm:px-10" data-site-header>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 py-2 md:py-3">
     <SiteBrand locale={locale} />
     {variant === "home" ? (
-      <nav class="order-last -mx-2.5 flex w-full items-center md:order-none md:mx-0 md:ml-auto md:w-auto">
+      <nav class="hidden items-center md:ml-auto md:flex md:w-auto">
         {homeLinks.map((link) => (
           <a href={link.href} class:list={[linkClass, "inline-flex"]}>{link.label}</a>
         ))}
@@ -43,7 +44,7 @@ const homeLinks = [
         method="get"
         role="search"
         data-sketch
-        class="order-last flex min-h-11 w-full min-w-0 items-center gap-2 px-3 md:order-none md:ml-auto md:w-64"
+        class="hidden min-h-11 min-w-0 items-center gap-2 px-3 md:ml-auto md:flex md:w-64"
       >
         <SearchIcon />
         <label class="sr-only" for="header-search">{strings.header.searchSkills}</label>
@@ -51,6 +52,7 @@ const homeLinks = [
           id="header-search"
           type="search"
           name="q"
+          enterkeyhint="search"
           placeholder={strings.header.search}
           data-search-focus
           class="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle md:text-small"
@@ -59,6 +61,23 @@ const homeLinks = [
       </form>
     )}
     <div class="ml-auto flex items-center gap-2 md:ml-0">
+      {variant === "detail" && (
+        <button
+          type="button"
+          class="lm-btn pressable md:hidden"
+          data-sketch
+          data-wash
+          data-mobile-search-toggle
+          aria-expanded="false"
+          aria-controls="mobile-header-search-form"
+          aria-label={strings.header.openSearch}
+          data-open-label={strings.header.openSearch}
+          data-close-label={strings.header.closeSearch}
+        >
+          <span data-search-icon-open><SearchIcon /></span>
+          <span data-search-icon-close hidden><Icon svg={xIcon} class="h-4 w-4" /></span>
+        </button>
+      )}
       <a href={MODS_REPO} class:list={[linkClass, "hidden sm:inline-flex"]}>
         {strings.header.mods}
         <Icon svg={arrowUpRight} class="h-3 w-3" />
@@ -69,14 +88,61 @@ const homeLinks = [
         <span class="sr-only sm:not-sr-only">{strings.header.repository}</span>
       </a>
     </div>
+    {variant === "detail" && (
+      <form
+        id="mobile-header-search-form"
+        action={localeHref(locale)}
+        method="get"
+        role="search"
+        data-sketch
+        data-mobile-search-form
+        hidden
+        class="flex min-h-11 w-full min-w-0 items-center gap-2 px-3 md:hidden"
+      >
+        <SearchIcon />
+        <label class="sr-only" for="mobile-header-search">{strings.header.searchSkills}</label>
+        <input
+          id="mobile-header-search"
+          type="search"
+          name="q"
+          enterkeyhint="search"
+          placeholder={strings.header.search}
+          class="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle"
+        />
+      </form>
+    )}
   </div>
   <Divider tone="strong" class="absolute inset-x-0 -bottom-1" />
 </header>
 
 <script>
-  // ⌘K / Ctrl-K focuses whichever search field the current page renders.
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const toggle = header?.querySelector<HTMLButtonElement>("[data-mobile-search-toggle]");
+  const form = header?.querySelector<HTMLFormElement>("[data-mobile-search-form]");
+  const mobileInput = form?.querySelector<HTMLInputElement>("input[type=search]");
+  const openIcon = toggle?.querySelector<HTMLElement>("[data-search-icon-open]");
+  const closeIcon = toggle?.querySelector<HTMLElement>("[data-search-icon-close]");
+
+  const setMobileSearchOpen = (open: boolean) => {
+    if (!toggle || !form || !mobileInput || !openIcon || !closeIcon) return;
+    form.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!);
+    openIcon.hidden = open;
+    closeIcon.hidden = !open;
+    if (open) mobileInput.focus();
+  };
+
+  // ⌘K / Ctrl-K focuses whichever search field is currently visible.
   document.addEventListener("keydown", (event) => {
     if (event.key !== "k" || !(event.metaKey || event.ctrlKey)) return;
+
+    if (toggle && mobileInput && getComputedStyle(toggle).display !== "none") {
+      event.preventDefault();
+      setMobileSearchOpen(true);
+      mobileInput.select();
+      return;
+    }
 
     const input = document.querySelector<HTMLInputElement>("[data-search-focus]");
     if (!input) return;
@@ -85,4 +151,23 @@ const homeLinks = [
     input.focus();
     input.select();
   });
+
+  if (header && toggle && form && mobileInput && openIcon && closeIcon) {
+    toggle.addEventListener("click", () =>
+      setMobileSearchOpen(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+
+    document.addEventListener("click", (event) => {
+      if (form.hidden) return;
+      if (event.target instanceof Node && !header.contains(event.target)) {
+        setMobileSearchOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || form.hidden) return;
+      setMobileSearchOpen(false);
+      toggle.focus();
+    });
+  }
 </script>

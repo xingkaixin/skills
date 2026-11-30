@@ -53,6 +53,7 @@ const sortOptions = [
           id="catalog-search"
           type="search"
           name="q"
+          enterkeyhint="search"
           placeholder={strings.searchPlaceholder}
           data-search-focus
           class="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-subtle sm:text-body"
@@ -73,16 +74,19 @@ const sortOptions = [
         ))}
       </div>
     </div>
-    <nav class="flex flex-wrap items-center gap-2" aria-label={strings.filterLabel}>
-      <a href={localeHref(locale)} class="chip pressable" data-sketch data-wash data-category="all" aria-current="page">
-        {strings.all}<span>{skills.length}</span>
-      </a>
-      {categories.map((category) => (
-        <a href={localeHref(locale, `/categories/${category}`)} class="chip pressable" data-sketch data-wash data-category={category} title={categoryMetadata[category].webTitle[locale]}>
-          {category}<span>{counts.get(category)}</span>
+    <div class="chip-rail-wrap">
+      <nav class="chip-rail" aria-label={strings.filterLabel}>
+        <a href={localeHref(locale)} class="chip pressable" data-sketch data-wash data-category="all" aria-current="page">
+          {strings.all}<span>{skills.length}</span>
         </a>
-      ))}
-    </nav>
+        {categories.map((category) => (
+          <a href={localeHref(locale, `/categories/${category}`)} class="chip pressable" data-sketch data-wash data-category={category} title={categoryMetadata[category].webTitle[locale]}>
+            {category}<span>{counts.get(category)}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="chip-rail-fade" aria-hidden="true"></div>
+    </div>
   </div>
 
   <p class="mt-3 text-small text-ink-subtle" data-catalog-count aria-live="polite" aria-atomic="true">

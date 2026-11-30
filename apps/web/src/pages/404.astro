@@ -16,7 +16,7 @@ const strings = ui[DEFAULT_LOCALE];
   description={strings.notFound.heading}
   noindex
 >
-  <main id="main-content" class="min-h-screen flex items-center justify-center px-6">
+  <main id="main-content" class="min-h-dvh flex items-center justify-center px-6">
     <div class="text-center">
       <h1 class="text-display text-ink">404</h1>
       <p class="mt-2 text-body text-ink-muted">{strings.notFound.heading}</p>
@@ -26,7 +26,7 @@ const strings = ui[DEFAULT_LOCALE];
             href={localeHref(locale)}
             hreflang={localeTags[locale]}
             lang={localeTags[locale]}
-            class="text-body text-accent underline hover:text-accent-strong"
+            class="inline-flex min-h-11 items-center px-2 text-body text-accent underline hover:text-accent-strong md:min-h-0 md:px-0"
           >
             {ui[locale].notFound.back}
           </a>

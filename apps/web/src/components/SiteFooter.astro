@@ -10,15 +10,16 @@ interface Props {
   locale: Locale;
   /** Locale-free path, so the language links keep the reader on this page. */
   path: string;
+  hasFootBar?: boolean;
 }
 
-const { locale, path } = Astro.props;
+const { locale, path, hasFootBar = false } = Astro.props;
 const strings = ui[locale];
 const authorBlogUrl = locale === "zh" ? AUTHOR_SITE_URL : `${AUTHOR_SITE_URL}en/`;
-const linkClass = "text-ink-muted transition-colors hover:text-ink";
+const linkClass = "inline-flex min-h-10 items-center text-ink-muted transition-colors hover:text-ink md:min-h-0";
 ---
 
-<footer class="cv-auto relative px-6 sm:px-10">
+<footer class:list={["cv-auto relative px-6 sm:px-10", hasFootBar && "pb-28 md:pb-0"]}>
   <Divider tone="strong" class="absolute inset-x-0 top-0" />
   <div class="mx-auto flex max-w-6xl flex-wrap gap-10 pt-14 pb-10">
     <div class="min-w-0 flex-[2_1_18rem]">
@@ -27,7 +28,7 @@ const linkClass = "text-ink-muted transition-colors hover:text-ink";
     </div>
     <nav aria-labelledby="footer-categories" class="flex-[1_1_16rem]">
       <h2 id="footer-categories" class="text-small text-ink">{strings.header.categories}</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-body">
+      <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5 text-body md:mt-4 md:gap-y-2.5">
         {skillCategories.map((category) => (
           <li>
             <a href={localeHref(locale, `/categories/${category}`)} class={linkClass}>
@@ -39,7 +40,7 @@ const linkClass = "text-ink-muted transition-colors hover:text-ink";
     </nav>
     <nav aria-labelledby="footer-project" class="flex-[1_1_11rem]">
       <h2 id="footer-project" class="text-small text-ink">{strings.footer.project}</h2>
-      <ul class="mt-4 flex flex-col gap-2.5 text-body">
+      <ul class="mt-3 flex flex-col gap-0.5 text-body md:mt-4 md:gap-2.5">
         <li><a href={SITE_REPO} class={linkClass}>{strings.footer.repository}</a></li>
         <li><a href={MODS_REPO} class={linkClass}>{strings.header.mods} ↗</a></li>
         <li><a href={authorBlogUrl} class={linkClass}>{strings.footer.blog} ↗</a></li>
@@ -49,16 +50,16 @@ const linkClass = "text-ink-muted transition-colors hover:text-ink";
   </div>
   <div class="mx-auto max-w-6xl">
     <Divider />
-    <div class="flex flex-wrap justify-between gap-4 py-6 text-small text-ink-subtle">
+    <div class="flex flex-wrap items-center justify-between gap-4 py-6 text-small text-ink-subtle">
       <span>© {new Date().getFullYear()} XingKaiXin</span>
-      <span class="flex gap-4">
+      <span class="flex gap-2 md:gap-4">
         {LOCALES.map((option) => (
           <a
             href={localeHref(option, path)}
             hreflang={localeTags[option]}
             lang={localeTags[option]}
             aria-current={option === locale ? "true" : undefined}
-            class="transition-colors hover:text-ink aria-[current=true]:text-ink"
+            class="inline-flex min-h-10 items-center px-1 transition-colors hover:text-ink aria-[current=true]:text-ink md:min-h-0 md:px-0"
           >
             {localeNames[option]}
           </a>

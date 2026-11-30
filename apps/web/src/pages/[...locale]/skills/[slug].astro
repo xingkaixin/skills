@@ -4,6 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import CopyCommand from "@/components/CopyCommand.astro";
 import Divider from "@/components/Divider.astro";
 import Icon from "@/components/Icon.astro";
+import MobileFootBar from "@/components/MobileFootBar.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SkillProse from "@/components/SkillProse.astro";
 import SkillToc from "@/components/SkillToc.astro";
@@ -72,6 +73,7 @@ const bodyLanguageNote =
   description={seo.description}
   ogType={seo.ogType}
   structuredData={seo.structuredData}
+  hasFootBar
 >
   <SiteHeader variant="detail" locale={locale} path={path} />
 
@@ -134,7 +136,7 @@ const bodyLanguageNote =
         {body && (
           <div class="mt-8 lg:mt-10">
             <Divider />
-            <div class="mt-3 mb-5 lg:hidden">
+            <div class="mt-3 mb-5 hidden md:block lg:hidden">
               <SkillToc entries={toc} locale={locale} collapsible />
             </div>
             <div lang={skill.contentLanguage}>
@@ -170,4 +172,11 @@ const bodyLanguageNote =
       </section>
     )}
   </main>
+  <MobileFootBar
+    mode="detail"
+    locale={locale}
+    installCommand={installCommand}
+    skillSlug={skill.slug}
+    toc={toc}
+  />
 </BaseLayout>

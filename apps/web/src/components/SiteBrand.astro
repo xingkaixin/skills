@@ -9,7 +9,7 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<a href={localeHref(locale)} class="inline-flex items-center gap-2.5">
+<a href={localeHref(locale)} class="inline-flex min-h-11 items-center gap-2.5">
   <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" class="h-7 w-7 shrink-0">
     <use href="#lm-brand" />
   </svg>
