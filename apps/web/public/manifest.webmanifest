@@ -1,0 +1,47 @@
+{
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "name": "xingkaixin/skills",
+  "short_name": "Skills",
+  "description": "AI Agent Skill Catalog for Claude Code and Codex",
+  "lang": "en",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#f5f6f8",
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "auto"]
+  },
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All skills",
+      "short_name": "Skills",
+      "url": "/#skills"
+    },
+    {
+      "name": "Browse categories",
+      "short_name": "Categories",
+      "url": "/#categories"
+    }
+  ]
+}
