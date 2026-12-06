@@ -205,7 +205,7 @@ const sectionIntro = "mt-2.5 max-w-[60ch] text-body text-ink-muted";
           <h2 id="faq-heading" class={sectionHeading}>{strings.home.faqHeading}</h2>
           <p class={sectionIntro}>
             {strings.home.faqMore}{" "}
-            <a href={`${SITE_REPO}/issues`} class="text-accent underline-offset-4 hover:underline">{strings.home.faqIssue}</a>
+            <a href={`${SITE_REPO}/issues`} data-track-outbound="github-issues" class="text-accent underline-offset-4 hover:underline">{strings.home.faqIssue}</a>
           </p>
         </div>
         <div class="min-w-0 flex-[999_1_32rem]">

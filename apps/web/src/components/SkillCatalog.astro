@@ -145,6 +145,8 @@ const sortOptions = [
     let fullIndexLoaded = false;
     let fullIndexFailed = false;
     let fullIndexPromise: Promise<void> | null = null;
+    let emptySearchTimer = 0;
+    let lastEmptyKey = "";
 
     function ensureFullIndex() {
       if (fullIndexLoaded) return Promise.resolve();
@@ -239,6 +241,23 @@ const sortOptions = [
           emptyText.textContent = root!.dataset.empty!;
         }
         empty.toggleAttribute("hidden", visible > 0);
+      }
+
+      window.clearTimeout(emptySearchTimer);
+      if (needle && !awaitingIndex && !fullIndexFailed && visible === 0) {
+        const emptyKey = `${state.category}:${needle}`;
+        if (emptyKey !== lastEmptyKey) {
+          emptySearchTimer = window.setTimeout(() => {
+            lastEmptyKey = emptyKey;
+            window.__trackEvent?.("catalog-search-empty", {
+              query: needle.slice(0, 60),
+              category: state.category,
+              locale: document.body.dataset.locale ?? "en",
+            });
+          }, 800);
+        }
+      } else if (!awaitingIndex) {
+        lastEmptyKey = "";
       }
 
       if (!syncUrl) return;

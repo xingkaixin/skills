@@ -78,12 +78,12 @@ const homeLinks = [
           <span data-search-icon-close hidden><Icon svg={xIcon} class="h-4 w-4" /></span>
         </button>
       )}
-      <a href={MODS_REPO} class:list={[linkClass, "hidden sm:inline-flex"]}>
+      <a href={MODS_REPO} data-track-outbound="claude-mods" class:list={[linkClass, "hidden sm:inline-flex"]}>
         {strings.header.mods}
         <Icon svg={arrowUpRight} class="h-3 w-3" />
       </a>
       <LanguageSwitcher locale={locale} path={path} />
-      <a href={SITE_REPO} class="lm-btn pressable" data-sketch data-wash>
+      <a href={SITE_REPO} data-track-outbound="github-repo" class="lm-btn pressable" data-sketch data-wash>
         <Icon svg={gitBranch} class="h-4 w-4" />
         <span class="sr-only sm:not-sr-only">{strings.header.repository}</span>
       </a>
