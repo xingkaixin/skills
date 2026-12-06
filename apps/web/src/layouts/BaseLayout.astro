@@ -122,6 +122,79 @@ const speculationRules = JSON.stringify({
     <meta name="twitter:image" content={ogImageUrl} />
     <script is:inline define:vars={{ siteOrigin: new URL(SITE_URL).origin }}>
       if (window.location.origin === siteOrigin) {
+        const STORAGE_KEY = "skills:umami-pending";
+        const fallbackEvents = [];
+        const readyWaiters = [];
+        let umamiReady = false;
+        let umamiFailed = false;
+
+        const readStored = () => {
+          try {
+            const raw = window.sessionStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return null;
+          }
+        };
+
+        const writeStored = (items) => {
+          try {
+            if (items.length === 0) window.sessionStorage.removeItem(STORAGE_KEY);
+            else window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            return true;
+          } catch {
+            return false;
+          }
+        };
+
+        const settleWaiters = (ready) => {
+          for (const resolve of readyWaiters.splice(0)) resolve(ready);
+        };
+
+        // Queue early events (persisted across same-origin document navigations) until Umami loads.
+        window.__trackEvent = (name, data, options) => {
+          if (umamiFailed) return;
+          if (umamiReady && window.umami) {
+            void window.umami.track(name, data);
+            return;
+          }
+          const rawRef = document.referrer;
+          const referrer =
+            rawRef === siteOrigin || rawRef.startsWith(`${siteOrigin}/`)
+              ? rawRef.slice(siteOrigin.length)
+              : rawRef;
+          const item = [
+            name,
+            data,
+            `${window.location.origin}${window.location.pathname}${window.location.search}`,
+            document.title,
+            referrer,
+          ];
+          if (options?.persist !== false) {
+            const stored = readStored();
+            if (stored && writeStored([...stored, item])) return;
+          }
+          fallbackEvents.push(item);
+        };
+
+        window.__waitForUmami = (timeoutMs) => {
+          if (umamiReady) return Promise.resolve(true);
+          if (umamiFailed) return Promise.resolve(false);
+          return new Promise((resolve) => {
+            const timer = window.setTimeout(() => {
+              const idx = readyWaiters.indexOf(done);
+              if (idx >= 0) readyWaiters.splice(idx, 1);
+              resolve(false);
+            }, timeoutMs);
+            const done = (ready) => {
+              window.clearTimeout(timer);
+              resolve(ready);
+            };
+            readyWaiters.push(done);
+          });
+        };
+
         const loadUmami = () => {
           const umami = document.createElement("script");
           umami.async = true;
@@ -131,27 +204,39 @@ const speculationRules = JSON.stringify({
           umami.dataset.performance = "true";
           // Static pages navigate by document; search and TOC changes are not pageviews.
           umami.dataset.autoPageview = "false";
-          umami.addEventListener("load", () => window.umami?.track());
+          const onFail = () => {
+            umamiFailed = true;
+            fallbackEvents.length = 0;
+            writeStored([]);
+            settleWaiters(false);
+          };
+          umami.addEventListener("load", () => {
+            if (!window.umami) {
+              onFail();
+              return;
+            }
+            umamiReady = true;
+            window.umami.track();
+            const stored = readStored() ?? [];
+            writeStored([]);
+            for (const [name, data, url, title, referrer] of [...stored, ...fallbackEvents.splice(0)]) {
+              window.umami.track((props) => ({ ...props, url, title, referrer, name, data }));
+            }
+            settleWaiters(true);
+          });
+          umami.addEventListener("error", onFail);
           document.head.append(umami);
-        };
-        const schedule = () => {
-          if ("requestIdleCallback" in window) window.requestIdleCallback(loadUmami, { timeout: 2500 });
-          else window.setTimeout(loadUmami, 0);
-        };
-        const init = () => {
-          if (document.readyState === "complete") schedule();
-          else window.addEventListener("load", schedule, { once: true });
         };
         // Do not record pageviews for Speculation Rules prerendered documents until activated.
         if (document.prerendering) {
-          document.addEventListener("prerenderingchange", init, { once: true });
+          document.addEventListener("prerenderingchange", loadUmami, { once: true });
         } else {
-          init();
+          loadUmami();
         }
       }
     </script>
   </head>
-  <body>
+  <body data-locale={locale}>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <symbol id="lm-brand" viewBox="0 0 64 64">
         <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -177,6 +262,45 @@ const speculationRules = JSON.stringify({
 
       // iOS Safari only applies :active on touch when a passive touchstart listener exists.
       document.addEventListener("touchstart", () => {}, { passive: true });
+
+      document.addEventListener("click", (event) => {
+        if (!window.__trackEvent) return;
+        const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+          "a[data-track-outbound], a[data-track-category-skill]",
+        );
+        if (!link) return;
+        const pageLocale = document.body.dataset.locale ?? "en";
+        if (link.dataset.trackOutbound) {
+          const payload = { target: link.dataset.trackOutbound, locale: pageLocale };
+          const isPlainNav =
+            !event.defaultPrevented &&
+            event.button === 0 &&
+            !event.metaKey &&
+            !event.ctrlKey &&
+            !event.shiftKey &&
+            !event.altKey &&
+            (!link.target || link.target === "_self");
+          if (!isPlainNav) {
+            window.__trackEvent("outbound-click", payload, { persist: false });
+            return;
+          }
+          if (window.umami) {
+            window.__trackEvent("outbound-click", payload, { persist: false });
+            return;
+          }
+          event.preventDefault();
+          void window.__waitForUmami?.(250).then((ready) => {
+            if (ready) window.__trackEvent?.("outbound-click", payload, { persist: false });
+            window.location.assign(link.href);
+          });
+        } else if (link.dataset.trackCategorySkill) {
+          window.__trackEvent("category-skill-click", {
+            category: link.dataset.trackCategory ?? "",
+            skill: link.dataset.trackCategorySkill,
+            locale: pageLocale,
+          });
+        }
+      });
 
       if ("modelContext" in document && document.modelContext) {
         const { registerWebMcpTools } = await import("@/webmcp/register");

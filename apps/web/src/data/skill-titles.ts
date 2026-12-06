@@ -30,6 +30,7 @@ export const skillTitles: Record<string, LocalizedText> = {
   "tauri-menubar-agent-app": { en: "Tauri menu bar agent apps", zh: "Tauri 菜单栏 Agent 应用", ja: "Tauri のメニューバーエージェントアプリ" },
   "tech-stack-scaffolding": { en: "Project stack scaffolding", zh: "技术栈选型与项目脚手架", ja: "技術スタック選定とプロジェクト構築" },
   "triple-mind-deep-reading": { en: "Structured deep reading", zh: "结构化深度阅读", ja: "構造的な精読" },
+  "unslop-zh": { en: "Remove AI tells from Chinese prose", zh: "去除中文文本 AI 腔", ja: "中国語テキストの AI 調を除去" },
   "use-modern-go": { en: "Modern Go development", zh: "现代 Go 开发", ja: "モダンな Go 開発" },
   "visual-design-principles": { en: "Layout, typography and color", zh: "布局、字体与配色", ja: "レイアウト・書体・配色" },
   "writing-agent-skills": { en: "Writing agent skills", zh: "编写 Agent Skills", ja: "Agent Skills の作成" },

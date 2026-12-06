@@ -95,14 +95,14 @@ export const categoryMetadata: Record<string, CategoryMetadata> = {
   },
   design: {
     webTitle: {
-      en: "UI and visual design skills",
-      zh: "UI 与视觉设计技能",
-      ja: "UI・ビジュアルデザインスキル",
+      en: "UI Design & Design System Skills",
+      zh: "UI 设计与设计系统技能",
+      ja: "UI デザイン・デザインシステムスキル",
     },
     webDescription: {
-      en: "Improve layout, typography, color, and error messages. Apply a design system with Claude Code and Codex skills for clearer product interfaces.",
-      zh: "通过 Claude Code 和 Codex 技能改善布局、字体、配色和错误提示，依据设计系统实现信息清晰的产品界面。",
-      ja: "Claude Code と Codex 向けのスキルで、レイアウト、書体、配色、エラーメッセージを改善し、デザインシステムに沿った UI を作ります。",
+      en: "UI design skills for Claude Code and Codex: apply a design system as tokens, fix layout, typography, and color hierarchy, and write actionable error copy.",
+      zh: "面向 Claude Code 和 Codex 的 UI 设计技能：以 token 契约落地设计系统、评审布局字体与配色层级、改写可操作的错误提示，一行命令安装。",
+      ja: "Claude Code・Codex 向け UI デザインスキル。デザインシステムのトークン実装、レイアウト・書体・配色の見直し、わかりやすいエラー文言を npx で導入できます。",
     },
     webGuide: {
       en: "Use these UI design skills in Claude Code, Codex, or Cursor when turning a design system into consistent components, tightening layout and typography, or rewriting unclear error copy. Each skill installs with one npx skills add command.",

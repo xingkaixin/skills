@@ -63,7 +63,7 @@ const strings = ui[locale].copy;
 
     const skill = button.dataset.installSkill;
     if (skill) {
-      void window.umami?.track("install-command-copy", {
+      window.__trackEvent?.("install-command-copy", {
         skill,
         scope: skill === "all" ? "all" : "skill",
         locale: button.dataset.installLocale ?? "en",
