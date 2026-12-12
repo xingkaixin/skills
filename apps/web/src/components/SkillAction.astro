@@ -1,0 +1,25 @@
+---
+import copy from "lucide-static/icons/copy.svg?raw";
+import link from "lucide-static/icons/link.svg?raw";
+import Icon from "./Icon.astro";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  action: "install" | "share" | "copyFile";
+  text?: string;
+  slug?: string;
+}
+
+const { locale, action, text, slug } = Astro.props;
+const { skill, copy: feedback } = ui[locale];
+const label = action === "install" ? skill.copyInstall : skill[action];
+---
+<button type="button" class:list={[action, { blue: action === "install" }]}
+  data-copy={text} data-copy-file={action === "copyFile" ? "" : undefined}
+  data-install-skill={slug} data-install-locale={locale}
+  data-copy-label={label} data-copy-done={feedback.done} data-copy-failed={feedback.failed}>
+  <Icon svg={action === "share" ? link : copy} />
+  <span data-copy-text aria-live="polite">{label}</span>
+</button>

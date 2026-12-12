@@ -1,28 +1,19 @@
 ---
+import copy from "lucide-static/icons/copy.svg?raw";
 import type { Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
-interface Props {
-  html: string;
-  locale: Locale;
-}
-
+interface Props { html: string; locale: Locale }
 const { html, locale } = Astro.props;
 const strings = ui[locale].copy;
+const copyButton = `<button type="button" data-copy-code data-copy-label="${strings.action}" data-copy-done="${strings.done}" data-copy-failed="${strings.failed}">${copy}<span class="copyStatus" data-copy-text aria-live="polite">${strings.action}</span></button>`;
 
-function escapeAttr(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-}
-
-// Wrap fenced code blocks at build time so readers see the copy bar on first
-// paint with zero layout shift and no runtime DOM rewrite.
-const enhancedHtml = html.replace(
-  /<pre><code(?: class="([^"]*)")?>([\s\S]*?)<\/code><\/pre>/g,
-  (match, classAttr: string | undefined) => {
-    const language = classAttr?.match(/language-([\w-]+)/)?.[1] ?? "code";
-    return `<div class="code-block"><div class="code-block-bar"><span class="text-small text-ink-subtle">${escapeAttr(language)}</span><button type="button" class="copy-button pressable" data-copy-code data-copy-label="${escapeAttr(strings.action)}" data-copy-done="${escapeAttr(strings.done)}" data-copy-failed="${escapeAttr(strings.failed)}"><span data-copy-text>${escapeAttr(strings.action)}</span></button></div>${match}</div>`;
-  },
-);
+// Add controls only after sanitization so authored Markdown can't supply form inputs.
+const enhancedHtml = html
+  .replace(/<pre><code[^>]*>[\s\S]*?<\/code><\/pre>/g, (block) =>
+    `<div class="code-block">${copyButton}${block}</div>`)
+  .replace(/<table>[\s\S]*?<\/table>/g, '<div class="table-scroll">$&</div>')
+  .replace(/<li><span data-task="(true|false)"><\/span>(.*?)<\/li>/gs,
+    (_, checked, text) => `<li class="task"><label><input type="checkbox"${checked === "true" ? " checked" : ""}><span>${text}</span></label></li>`);
 ---
-
-<article class="skill-prose" set:html={enhancedHtml} />
+<article id="prose" set:html={enhancedHtml} />

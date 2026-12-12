@@ -16,6 +16,7 @@ interface Props {
 
 const { inline, command, locale, skill, class: className = "" } = Astro.props;
 const strings = ui[locale].copy;
+const [prefix, target] = command.split(" --skill ");
 ---
 
 {inline ? (
@@ -26,7 +27,7 @@ const strings = ui[locale].copy;
     title={ui[locale].skill.copyInstall}
   >
     <span class="prompt" aria-hidden="true">$</span>
-    <code>{command}</code>
+    <code>{prefix}{target && <> <span class="whitespace-nowrap">--skill</span> {target}</>}</code>
     <span class="copyIcon"><Icon svg={copy} /><Icon svg={check} /></span>
     <span class="copyStatus" data-copy-text aria-live="polite">{strings.action}</span>
   </button>
@@ -55,14 +56,16 @@ const strings = ui[locale].copy;
 
   // Delegated so it covers both install commands and build-time code blocks.
   document.addEventListener("click", async (event) => {
-    const button = (event.target as Element | null)?.closest<HTMLElement>("[data-copy], [data-copy-code]");
+    const button = (event.target as Element | null)?.closest<HTMLElement>("[data-copy], [data-copy-code], [data-copy-file]");
     if (!button) return;
 
     // The label has its own element: the button also holds the drawn layer.
     const label = button.querySelector("[data-copy-text]")!;
     const text =
       button.getAttribute("data-copy") ??
-      button.closest(".code-block")?.querySelector("pre code")?.textContent ??
+      (button.hasAttribute("data-copy-file")
+        ? document.getElementById("source-file")?.textContent
+        : button.closest(".code-block")?.querySelector("pre code")?.textContent) ??
       "";
 
     try {

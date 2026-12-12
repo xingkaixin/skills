@@ -10,16 +10,15 @@ interface Props {
   locale: Locale;
   /** Locale-free path, so the language links keep the reader on this page. */
   path: string;
-  hasFootBar?: boolean;
 }
 
-const { locale, path, hasFootBar = false } = Astro.props;
+const { locale, path } = Astro.props;
 const strings = ui[locale];
 const authorBlogUrl = locale === "zh" ? AUTHOR_SITE_URL : `${AUTHOR_SITE_URL}en/`;
 const linkClass = "inline-flex min-h-10 items-center text-ink-muted transition-colors hover:text-ink md:min-h-0";
 ---
 
-<footer class:list={["cv-auto relative px-6 sm:px-10", hasFootBar && "pb-28 md:pb-0"]}>
+<footer class="cv-auto relative px-6 sm:px-10">
   <Divider tone="strong" class="absolute inset-x-0 top-0" />
   <div class="mx-auto flex max-w-6xl flex-wrap gap-10 pt-14 pb-10">
     <div class="min-w-0 flex-[2_1_18rem]">

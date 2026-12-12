@@ -1,23 +1,36 @@
 ---
-import info from "lucide-static/icons/info.svg?raw";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CopyCommand from "@/components/CopyCommand.astro";
-import Divider from "@/components/Divider.astro";
 import Icon from "@/components/Icon.astro";
-import MobileFootBar from "@/components/MobileFootBar.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
 import SkillProse from "@/components/SkillProse.astro";
 import SkillToc from "@/components/SkillToc.astro";
 import { relatedSkills } from "@/data/related-skills";
 import { getSkillSeo } from "@/data/seo";
-import { categoryMetadata } from "@/data/catalog";
+import { SITE_REPO, SITE_URL } from "@/data/catalog";
+import { cardInfo } from "@/data/home";
+import SkillAction from "@/components/SkillAction.astro";
+import inspector from "@/assets/inspector.svg?raw";
+import skater from "@/assets/home/skater.svg?raw";
+import github from "@/assets/home/github.svg?raw";
+import arrow from "lucide-static/icons/arrow-up-right.svg?raw";
+import right from "lucide-static/icons/arrow-right.svg?raw";
+import back from "lucide-static/icons/arrow-left.svg?raw";
+import up from "lucide-static/icons/arrow-up.svg?raw";
+import languages from "lucide-static/icons/languages.svg?raw";
+import chevron from "lucide-static/icons/chevron-down.svg?raw";
+import next from "lucide-static/icons/chevron-right.svg?raw";
+import search from "lucide-static/icons/search.svg?raw";
+import file from "lucide-static/icons/file-text.svg?raw";
+import list from "lucide-static/icons/list.svg?raw";
+import close from "lucide-static/icons/x.svg?raw";
+import "@/styles/detail.css";
 import { skillTitles } from "@/data/skill-titles";
 import { getInstallCommand } from "@/data/skill-catalog";
 import { skillContent } from "@/data/skills.content.generated";
 import { skillsData } from "@/data/skills.generated";
 import { extractToc } from "@/data/skill-toc";
 import { formatRepoLabel, type SkillRecord } from "@/data/skill-record";
-import { DEFAULT_LOCALE, LOCALES, localeHref, localeTags, type Locale } from "@/i18n/config";
+import { DEFAULT_LOCALE, LOCALES, localeHref, localeNames, localeTags, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
 export function getStaticPaths() {
@@ -51,132 +64,148 @@ const related = curated
       .filter((item) => item.category === skill.category && item.slug !== skill.slug)
       .slice(0, 3)
       .map((item) => ({ ...item, reason: item.displayDescription[locale] }));
-const meta = [
-  { label: strings.skill.added, value: skill.firstAdded },
-  { label: strings.skill.updated, value: skill.lastModified },
-  { label: strings.skill.writtenIn, value: strings.skill.languages[skill.contentLanguage] },
-];
-// The body stays in whatever language it was written in; say so when that is
-// not the language the reader picked.
-const bodyLanguageNote =
-  localeTags[locale] === skill.contentLanguage
-    ? null
-    : skill.contentLanguage === "zh-CN"
-      ? strings.skill.writtenInChinese
-      : strings.skill.writtenInEnglish;
+const { title, category } = cardInfo(skill, locale);
+const { skill: labels, home, header, catalog } = strings;
+const suffix = locale === "en" ? title.split(" ").at(-1)! : title.slice(-2);
+const catalogHref = localeHref(locale) + "#skills";
+const pageUrl = new URL(localeHref(locale, path), SITE_URL).href;
+const sources = import.meta.glob<string>("../../../../../../skills/*/*/SKILL.md", {
+  query: "?raw", import: "default", eager: true,
+});
+const source = sources[`../../../../../../skills/${skill.category}/${skill.slug}/SKILL.md`];
+const install = { locale, slug: skill.slug, text: installCommand };
+const share = { locale, text: pageUrl };
+const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
+  : skill.contentLanguage === "zh-CN" ? labels.writtenInChinese : labels.writtenInEnglish;
 ---
-
-<BaseLayout
-  locale={locale}
-  path={path}
-  title={seo.title}
-  description={seo.description}
-  ogType={seo.ogType}
-  structuredData={seo.structuredData}
-  hasFootBar
->
-  <SiteHeader variant="detail" locale={locale} path={path} />
-
-  <main id="main-content" class="px-6 sm:px-10">
-    <nav aria-label="Breadcrumb" class="mx-auto max-w-6xl pt-7 text-small text-ink-subtle">
-      <ol class="flex flex-wrap items-center gap-2">
-        <li><a href={localeHref(locale)} class="transition-colors hover:text-ink">{strings.skill.breadcrumbRoot}</a></li>
-        <li aria-hidden="true">/</li>
-        <li><a href={categoryHref} class="transition-colors hover:text-ink">{categoryMetadata[skill.category].webTitle[locale]}</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page" class="font-mono text-caption break-all text-ink">{skill.slug}</li>
-      </ol>
-    </nav>
-
-    <div class="mx-auto grid max-w-6xl items-start gap-12 pt-8 pb-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
-      <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-3">
-          <a href={categoryHref} class="category-pill pressable" data-sketch data-wash data-radius="999">{skill.category}</a>
-          <span class="text-small text-ink-muted">{strings.catalog.sourceKinds[skill.sourceKind]}</span>
-        </div>
-        <h1 class="mt-4 text-display text-balance text-ink">
-          {skillTitles[skill.slug]?.[locale] ?? skill.slug}
-        </h1>
-        <p class="mt-2.5 font-mono text-small break-words text-ink-subtle">{skill.slug}</p>
-        <p class="mt-5 max-w-[60ch] text-subheading text-pretty text-ink-muted sm:leading-7">
-          {skill.displayDescription[locale]}
-        </p>
-
-        <section aria-labelledby="install-heading" class="lm-card mt-8 max-w-[45rem]" data-sketch data-radius="8">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 px-4.5 pt-4">
-            <h2 id="install-heading" class="text-subheading text-ink">{strings.skill.install}</h2>
-            <span class="text-small text-ink-subtle">Claude Code · Codex</span>
-          </div>
-          <CopyCommand command={installCommand} locale={locale} skill={skill.slug} class="mx-4.5 mt-3" />
-          <dl class="meta-grid mt-4">
-            {meta.map((item) => (
-              <div>
-                <dt class="text-small text-ink-subtle">{item.label}</dt>
-                <dd class="mt-1 text-body text-ink">{item.value}</dd>
-              </div>
-            ))}
-            <div>
-              <dt class="text-small text-ink-subtle">{strings.skill.repository}</dt>
-              <dd class="mt-1 text-body">
-                <a href={skill.sourceRepo} data-track-outbound="skill-source-repo" class="break-all text-accent hover:underline">
-                  {formatRepoLabel(skill.sourceRepo)}
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        {bodyLanguageNote && (
-          <p class="mt-5 flex max-w-[45rem] items-start gap-2.5 rounded-lg bg-surface-muted px-4 py-3.5 text-body text-ink-muted">
-            <Icon svg={info} class="mt-1 h-4 w-4 text-accent" />
-            {bodyLanguageNote}
-          </p>
-        )}
-
-        {body && (
-          <div class="mt-8 lg:mt-10">
-            <Divider />
-            <div class="mt-3 mb-5 hidden md:block lg:hidden">
-              <SkillToc entries={toc} locale={locale} collapsible />
-            </div>
-            <div lang={skill.contentLanguage}>
-              <SkillProse html={body} locale={locale} />
-            </div>
-          </div>
-        )}
+<BaseLayout locale={locale} path={path} title={seo.title} description={seo.description}
+  ogType={seo.ogType} structuredData={seo.structuredData}>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href={localeHref(locale)}><img src="/favicon.svg" alt="" />xingkaixin<span>/</span>skills</a>
+      <button id="search" aria-label={header.searchSkills} aria-haspopup="dialog">
+        <Icon svg={search} /><span>{header.searchSkills}</span><kbd>⌘ K</kbd>
+      </button>
+      <div id="quick">
+        <a href="#top" id="compactName">{title}</a>
+        <SkillAction action="install" {...install} />
       </div>
-
-      <aside class="hidden lg:sticky lg:top-24 lg:block">
+      <details id="languages">
+        <summary id="lang" aria-label={header.language}>
+          <Icon svg={languages} /><span>{localeNames[locale]}</span><Icon svg={chevron} />
+        </summary>
+        <div id="langs">
+          {LOCALES.map(option => (
+            <a href={localeHref(option, path)} hreflang={localeTags[option]} lang={localeTags[option]}
+              aria-current={option === locale ? "page" : undefined}>{localeNames[option]}</a>
+          ))}
+        </div>
+      </details>
+      <a class="github" href={SITE_REPO} data-track-outbound="github-repo" aria-label={header.repository}>
+        <Fragment set:html={github} /><span>GitHub</span><Icon svg={arrow} />
+      </a>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <main id="main-content">
+    <div class="wrap">
+      <nav id="crumb" aria-label={labels.breadcrumbRoot}>
+        <a href={catalogHref}><Icon svg={back} />{labels.all}</a>
+        <Icon svg={next} />
+        <a href={categoryHref}>{category}</a>
+        <Icon svg={next} />
+        <span id="slug" aria-current="page">{skill.slug}</span>
+      </nav>
+      <section id="hero">
+        <div class="lead">
+          <h1 class:list={{long: title.length > (locale === "en" ? 20 : 9)}}>{title.slice(0, -suffix.length)}<span>{suffix}<svg viewBox="0 0 140 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M2 11 Q74 -2 137 5 Q81 4 22 14" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
+          </svg></span></h1>
+          <p id="desc">{skill.displayDescription[locale]}</p>
+          <CopyCommand inline command={installCommand} locale={locale} skill={skill.slug} />
+          <div class="meta">
+            <a id="repo" href={skill.sourceRepo} data-track-outbound="skill-source-repo">
+              <Fragment set:html={github} />{formatRepoLabel(skill.sourceRepo)}<Icon svg={arrow} />
+            </a>
+            <span>{catalog.sourceKinds[skill.sourceKind]}</span>
+            <span title={`${labels.added} ${skill.firstAdded}`}>{catalog.updated(skill.lastModified)}</span>
+          </div>
+        </div>
+        <button id="illustration" aria-label={labels.checkAll} set:html={inspector} />
+      </section>
+    </div>
+    <div class="sep" data-sketch="line"></div>
+    <div class="wrap layout" id="reading">
+      <div id="document">
+        <div class="toolbar">
+          <span class="file"><Icon svg={file} />SKILL.md</span>
+          <div class="tabs">
+            <button id="preview" aria-pressed="true" aria-controls="prose">{labels.preview}</button>
+            <button id="raw" aria-pressed="false" aria-controls="source-file">{labels.source}</button>
+          </div>
+          <SkillAction action="copyFile" locale={locale} />
+        </div>
+        {bodyLanguageNote && <p id="languageNote">{bodyLanguageNote}</p>}
+        <div lang={skill.contentLanguage}>
+          <SkillProse html={body} locale={locale} />
+          <pre id="source-file" hidden>{source}</pre>
+        </div>
+      </div>
+      <aside>
+        <div class="contents"><h2>{labels.onThisPage}</h2><span data-percent>0%</span></div>
+        <div class="rail" aria-hidden="true"><div id="done"></div><div id="skater" set:html={skater} /></div>
         <SkillToc entries={toc} locale={locale} />
+        <div id="asideFooter">
+          <SkillAction action="share" {...share} />
+          <a href="#top"><Icon svg={up} />{home.up}</a>
+        </div>
       </aside>
     </div>
-
     {related.length > 0 && (
-      <section aria-labelledby="related-heading" class="mx-auto max-w-6xl pb-20">
-        <Divider />
-        <h2 id="related-heading" class="mt-14 text-title text-ink">
-          {curated ? strings.skill.nextSteps : strings.skill.moreIn(skill.category)}
-        </h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((item) => (
-            <a href={localeHref(locale, `/skills/${item.slug}`)} class="lm-card skill-card" data-sketch data-radius="8">
-              <span class="text-small text-accent">{item.category}</span>
-              <h3 class="text-subheading text-ink">{skillTitles[item.slug]?.[locale] ?? item.slug}</h3>
-              <p class="text-body text-ink-muted">{item.reason}</p>
-              <span aria-hidden="true" class="icon card-arrow mt-auto h-4 w-4 self-end text-ink-subtle">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#lm-ic-ar" /></svg>
-              </span>
+      <section class="wrap" id="more">
+        <h2>{labels.related}</h2>
+        <div id="related">
+          {related.map(item => (
+            <a href={localeHref(locale, `/skills/${item.slug}`)}>
+              <strong>{skillTitles[item.slug]?.[locale] ?? item.slug}<Icon svg={right} /></strong>
+              <span>{item.reason}</span>
             </a>
           ))}
         </div>
       </section>
     )}
   </main>
-  <MobileFootBar
-    mode="detail"
-    locale={locale}
-    installCommand={installCommand}
-    skillSlug={skill.slug}
-    toc={toc}
-  />
+  <footer class="wrap" slot="footer">
+    <a class="brand" href={localeHref(locale)}><img src="/favicon.svg" alt="" />xingkaixin<span>/</span>skills</a>
+    <a href={catalogHref}>{labels.all}</a>
+    <a href={SITE_REPO + "/issues"} data-track-outbound="github-issues">GitHub Issues <Icon svg={arrow} /></a>
+    <a href="#top">{home.up}<Icon svg={up} /></a>
+  </footer>
+  <div id="dock">
+    <button id="outline" aria-haspopup="dialog"><Icon svg={list} />{labels.tocShort}<span data-percent>0%</span></button>
+    <SkillAction action="install" {...install} />
+  </div>
+  <dialog id="sheet" aria-label={labels.onThisPage}>
+    <div class="contents"><h2>{labels.onThisPage}</h2><button aria-label={labels.closeToc} data-close><Icon svg={close} /></button></div>
+    <SkillToc entries={toc} locale={locale} />
+    <SkillAction action="share" {...share} />
+  </dialog>
+  <dialog id="finder" aria-label={header.searchSkills}>
+    <div class="finderInput">
+      <Icon svg={search} />
+      <input id="query" type="search" placeholder={header.searchSkills} aria-label={header.searchSkills} autocomplete="off" autofocus />
+      <button data-close aria-label={header.closeSearch}><Icon svg={close} /></button>
+    </div>
+    <div id="results">
+      {skillsData.map(item => (
+        <a href={localeHref(locale, `/skills/${item.slug}`)} data-search={Object.values(skillTitles[item.slug] ?? {}).join(" ") + " " + item.displayDescription[locale]}>
+          <strong>{skillTitles[item.slug]?.[locale] ?? item.slug}</strong><small>{item.slug}</small>
+        </a>
+      ))}
+      <p hidden>{catalog.empty}</p>
+    </div>
+  </dialog>
 </BaseLayout>
+<script>
+  import "@/scripts/detail";
+</script>

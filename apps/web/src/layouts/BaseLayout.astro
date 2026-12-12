@@ -26,7 +26,6 @@ interface Props {
   ogType?: string;
   noindex?: boolean;
   structuredData?: JsonLdNode[];
-  hasFootBar?: boolean;
 }
 
 const {
@@ -37,7 +36,6 @@ const {
   ogType = "website",
   noindex = false,
   structuredData = [],
-  hasFootBar = false,
 } = Astro.props;
 const strings = ui[locale];
 const canonicalUrl = new URL(localeHref(locale, path), SITE_URL).href;
@@ -251,7 +249,7 @@ const speculationRules = JSON.stringify({
     <a href="#main-content" class="skip-link">{strings.skipToContent}</a>
     <div class="relative min-h-dvh">
       <slot />
-      <slot name="footer"><SiteFooter locale={locale} path={path} hasFootBar={hasFootBar} /></slot>
+      <slot name="footer"><SiteFooter locale={locale} path={path} /></slot>
     </div>
     {jsonLdSources.map((source) => (
       <script is:inline type="application/ld+json" set:html={source} />
