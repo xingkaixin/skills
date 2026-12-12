@@ -61,10 +61,10 @@ export default {
 
     const wantMarkdown = isPage && prefersMarkdown(request.headers.get("Accept") ?? "");
     const edgeCache = typeof caches !== "undefined" && caches?.default ? caches.default : null;
-    // Key the Workers edge cache explicitly by raw pathname + variant and ignore
-    // client-side search params so HTML, Markdown, and trailing-slash redirects never collide.
+    // Cached HTML from a prior deployment can reference scripts and fonts that no longer exist.
+    const variant = isPage ? (wantMarkdown ? "md" : "html") : "cat";
     const cacheKey = edgeCache
-      ? new Request(`${url.origin}${url.pathname}?__v=${isPage ? (wantMarkdown ? "md" : "html") : "cat"}`, { method: "GET" })
+      ? new Request(`${url.origin}${url.pathname}?__v=${env.VERSION.id}&format=${variant}`)
       : null;
 
     if (cacheKey) {

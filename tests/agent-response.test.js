@@ -43,6 +43,7 @@ test("edge cache isolates HTML and Markdown variants and honors If-None-Match", 
   const originalCaches = globalThis.caches;
   let assetHits = 0;
   const countingEnv = {
+    VERSION: { id: "first" },
     ASSETS: {
       async fetch(request) {
         assetHits += 1;
@@ -79,8 +80,13 @@ test("edge cache isolates HTML and Markdown variants and honors If-None-Match", 
     assert.equal(notModified.status, 304);
     assert.equal(await notModified.text(), "");
 
+    const nextEnv = { ...countingEnv, VERSION: { id: "second" } };
+    await worker.fetch(new Request("https://example.com/zh"), nextEnv);
+    assert.equal(assetHits, 3);
+
     // Trailing-slash redirects must not collide with the cached canonical HTML entry.
     const redirectEnv = {
+      VERSION: countingEnv.VERSION,
       ASSETS: {
         async fetch(request) {
           const pathname = new URL(request.url).pathname;
