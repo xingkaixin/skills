@@ -48,6 +48,7 @@ test("adds heading anchors and rewrites local references", () => {
       "[Reference](references/guide.md#usage)",
       "![Preview](assets/preview.png)",
       "- [ ] Pending",
+      "- [x] Complete",
     ].join("\n"),
     "workflow",
     "example-skill",
@@ -63,5 +64,7 @@ test("adds heading anchors and rewrites local references", () => {
     html,
     /raw\.githubusercontent\.com\/xingkaixin\/skills\/main\/skills\/workflow\/example-skill\/assets\/preview\.png/,
   );
+  assert.match(html, /<span data-task="false"><\/span>Pending/);
+  assert.match(html, /<span data-task="true"><\/span>Complete/);
   assert.doesNotMatch(html, /<input/);
 });

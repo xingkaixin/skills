@@ -54,6 +54,7 @@ export function renderSkillBody(
       ...sanitizeHtml.defaults.allowedAttributes,
       a: ["href", "name", "title"],
       code: ["class"],
+      span: ["data-task"],
       img: ["src", "alt", "title", "width", "height", "loading"],
       "*": ["id"],
     },
@@ -97,7 +98,7 @@ function createRenderer(category: string, slug: string): Renderer {
       href: rewriteLocalUrl(token.href, category, slug, true),
     });
   };
-  renderer.checkbox = () => "";
+  renderer.checkbox = ({ checked }) => `<span data-task="${checked}"></span>`;
 
   return renderer;
 }
