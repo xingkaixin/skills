@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag" viewBox="0 0 145 220" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M20 213L43 14"/><circle cx="44" cy="11" r="7" fill="var(--red)"/>
+<path d="M42 21Q66 12 88 22T136 22L126 102Q105 112 79 101T33 101Z" fill="var(--white)"/>
+<path fill="var(--ink)" stroke="none" d="M42 21Q54 16 65 17L63 37Q51 36 40 41ZM63 37Q75 37 86 42L84 62Q74 57 61 57ZM86 42L88 22Q100 27 112 27L110 47Q98 47 86 42ZM110 47Q121 47 134 42L132 62Q119 67 108 67ZM37 61Q48 56 61 57L59 77Q46 76 35 81ZM59 77Q69 77 82 82L79 101Q67 96 56 96ZM82 82L84 62Q96 67 108 67L106 87Q94 87 82 82ZM106 87Q119 87 130 82L126 102Q116 106 103 106Z"/>
+</svg>

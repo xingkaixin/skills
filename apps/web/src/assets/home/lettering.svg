@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="shout" viewBox="-50 -34 602 466" stroke-linejoin="round">
+ <defs>
+ <g id="letters" fill-rule="evenodd">
+ <g transform="translate(126 0) scale(.755 1)">
+ <path d="M-23 8L-40 61C-81 44 -123 54 -81 71C12 106 -15 221 -170 201L-158 142C-102 154 -77 145 -102 134C-213 98 -158 -24 -23 8Z"/>
+ <path d="M12 9L83 5L72 77L131 2L209 0L122 97L190 199L109 198L67 123L58 201L-10 205Z"/>
+ <path d="M216 6L283 2L259 197L191 199Z"/>
+ <path d="M296 0L359 5L343 142L393 138L385 195L273 195Z"/>
+ <path d="M406 6L475 2L456 130L507 125L501 184L393 194Z"/>
+ </g>
+ <path d="M4 220L89 214L78 322Q78 346 103 341Q123 337 124 313L137 213L218 209L197 326Q184 408 92 408Q-7 409 -6 340Z"/>
+ <path d="M230 213L324 206C433 194 438 336 304 341L295 394L207 402ZM314 260L310 296C356 297 359 250 314 260Z"/>
+ <path d="M424 204L520 191L468 317L408 321ZM401 360C403 318 477 315 471 356C469 400 394 406 401 360Z"/>
+ </g>
+ </defs>
+ <g transform="skewX(-4)">
+ <use href="#letters" fill="#14203a" stroke="#14203a" stroke-width="14" transform="translate(8 17)"/>
+ <use href="#letters" fill="#ff6139" stroke="#ff6139" stroke-width="5" transform="translate(5 11)"/>
+ <use href="#letters" fill="#fffff8" stroke="#14203a" stroke-width="8"/>
+ </g>
+ <g stroke="#ff6139" stroke-width="12" stroke-linecap="round"><path d="M-1 -10l-26 -20M25 -15l-7 -16M-14 18l-27 -7"/></g>
+ </svg>

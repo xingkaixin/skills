@@ -1,0 +1,83 @@
+---
+import down from "lucide-static/icons/arrow-down.svg?raw";
+import skater from "@/assets/home/skater.svg?raw";
+import impact from "@/assets/home/impact.svg?raw";
+import lettering from "@/assets/home/lettering.svg?raw";
+import skills from "@/assets/home/skills.svg?raw";
+import { cardInfo, categories, recentSkills } from "@/data/home";
+import { getInstallCommand } from "@/data/skill-catalog";
+import { localeHref, type Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import CopyCommand from "./CopyCommand.astro";
+import Icon from "./Icon.astro";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const home = ui[locale].home;
+const count = recentSkills.length;
+const tape = [...categories].sort((a, b) => Number(b.key === "backend") - Number(a.key === "backend"));
+---
+<div id="runway">
+  <div id="stage">
+    <div id="backdrop" aria-hidden="true">
+      <div id="splash">
+        <div class="speedLines"></div>
+        <Fragment set:html={impact} />
+        <Fragment set:html={lettering} />
+      </div>
+    </div>
+    <div id="confetti" aria-hidden="true"></div>
+    <div id="handout" inert>
+      {recentSkills.slice(0,3).map(skill=>{
+        const { title, icon } = cardInfo(skill,locale);
+        return (
+          <a class="sheetArt" aria-label={title} href={localeHref(locale,`/skills/${skill.slug}`)}>
+            <div class="reverse"><span>SKILL<br/>.md</span></div>
+            <div class="face">
+              <small>SKILL.md</small>
+              <div class="print"><Icon svg={icon} /></div>
+              <strong>{title}</strong>
+              <span>{skill.slug}</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="intro">
+        <h1 id="hero-heading" aria-label={home.heading}>
+          <span>Agent</span><span class="sr-only"> Skills</span><Fragment set:html={skills} />
+        </h1>
+        <p id="blurb">
+          {locale === "zh" ? (
+            <><strong>{count} 个开源技能</strong>，让 <strong>Claude Code</strong> 和 <strong>Codex</strong><br class="wide" />帮你审查代码、设计界面、写文章、发布应用。</>
+          ) : locale === "ja" ? (
+            <><strong>Claude Code</strong> と <strong>Codex</strong> で使える {count} 個のオープンソーススキル。コードレビューから UI デザイン、執筆、リリースまで。</>
+          ) : (
+            <><strong>{count} open-source skills</strong> for <strong>Claude Code</strong> and <strong>Codex</strong> to review code, design interfaces, write and ship apps.</>
+          )}
+        </p>
+        <CopyCommand inline command={getInstallCommand(recentSkills,"all")} locale={locale} />
+        <div class="note">
+          <a href="#skills"><Icon svg={down} />{home.browse}</a>
+          <span class="hand">{home.note}</span>
+          <svg viewBox="0 0 61 41" aria-hidden="true"><path d="M3 31Q47 37 51 5M39 13L52 3L57 18"/></svg>
+        </div>
+      </div>
+      <button id="skater" aria-label={home.jump} set:html={skater} />
+    </section>
+    <div class="tape">
+      <div id="track">
+        {[0,1,2].map(copy=>tape.map(category=>(
+          <>
+            <a href={localeHref(locale,`/categories/${category.key}`)} data-category={category.key}
+              data-tape tabindex={copy ? -1 : undefined} aria-hidden={copy ? "true" : undefined}>
+              <Icon svg={category.icon} />{category.en}
+            </a>
+            <b aria-hidden="true">✳</b>
+          </>
+        )))}
+      </div>
+    </div>
+  </div>
+</div>

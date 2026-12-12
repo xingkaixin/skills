@@ -1,5 +1,8 @@
 ---
-import { skillTitles } from "@/data/skill-titles";
+import arrow from "lucide-static/icons/arrow-up-right.svg?raw";
+import Icon from "./Icon.astro";
+import { cardInfo } from "@/data/home";
+import { getInstallCommand } from "@/data/skill-catalog";
 import type { SkillRecord } from "@/data/skill-record";
 import { localeHref, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -8,32 +11,27 @@ interface Props {
   skill: SkillRecord;
   locale: Locale;
 }
-
 const { skill, locale } = Astro.props;
+const { title, icon, category } = cardInfo(skill, locale);
 const strings = ui[locale].catalog;
 ---
 
 <a
   href={localeHref(locale, `/skills/${skill.slug}`)}
-  class="lm-card skill-card"
-  data-sketch
-  data-radius="8"
+  class="tile"
   data-skill
   data-category={skill.category}
   data-slug={skill.slug}
   data-modified={skill.lastModified}
+  data-meta={`${strings.sourceKinds[skill.sourceKind]} · ${strings.updated(skill.lastModified)}`}
+  data-command={getInstallCommand([skill], "skill", skill.slug)}
 >
-  <span class="flex items-center justify-between gap-2 text-small">
-    <span class="text-accent">{skill.category}</span>
-    <span class="text-ink-subtle">{strings.sourceKinds[skill.sourceKind]}</span>
+  <span class="tileTop">
+    <span class="emblem"><Icon svg={icon} /></span>
+    {category}
+    <Icon svg={arrow} />
   </span>
-  <h3 class="mt-1 text-subheading text-ink">{skillTitles[skill.slug]?.[locale] ?? skill.slug}</h3>
-  <p class="-mt-1.5 font-mono text-caption break-words text-ink-subtle">{skill.slug}</p>
-  <p class="line-clamp-3 text-body text-ink-muted" data-skill-summary>{skill.displayDescription[locale]}</p>
-  <span class="mt-auto flex items-center justify-between pt-2 text-small text-ink-subtle">
-    <span>{strings.updated(skill.lastModified)}</span>
-    <span aria-hidden="true" class="icon card-arrow h-4 w-4">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#lm-ic-ar" /></svg>
-    </span>
-  </span>
+  <strong>{title}</strong>
+  <span class="slug">{skill.slug}</span>
+  <span class="desc" data-skill-summary>{skill.displayDescription[locale]}</span>
 </a>

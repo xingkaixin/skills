@@ -1,0 +1,102 @@
+<svg viewBox="0 0 620 490" id="scene" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle r="1.35" cx="2" cy="2" fill="var(--ink)" stroke="none"/></pattern>
+ <pattern id="strokes" width="6" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M1 0v5" stroke-width="2"/></pattern>
+ <path id="shine" d="M0 -20 Q1 -3 14 0 Q1 2 0 20 Q-2 2 -14 0 Q-2 -4 0 -20Z" stroke-width="2.6"/>
+ <g id="wheel"><path d="M-5 -13c-21 -1 -21 29 1 28l7 -1 1 -27Z" fill="var(--ink)"/><circle r="14" fill="var(--red)" stroke-width="3.7"/><circle r="5" fill="var(--white)" stroke-width="3"/><path d="M-8 4q-4 -8 4 -12" stroke="var(--white)" stroke-width="2.4"/></g>
+</defs>
+<g id="ground"><path d="M112 445q180 -10 406 -6c-80 3 -311 13 -406 6Z" fill="var(--ink)" stroke-width="2"/><path d="M80 453l141 -2m-49 8 106 -4m163 -8 111 -4m-72 7 32 -1M55 445h26" stroke-width="2.8"/></g>
+<g id="wind"><g id="trails" stroke-width="3.3">
+ <path d="M92 195l101 -12m-47 17 36 -5M37 309l100 -14m-57 20 92 -15m-48 15 28 -5M86 368l56 -6M20 314l4 -1M523 342l44 -9m-43 17 21 -4" />
+ <path d="M30 208l63 -8m-37 16 31 -5M10 339l83 -16m68 40 37 -6M57 391l102 -18M130 388l39 -6" stroke="var(--blue)" stroke-width="2.6"/>
+</g>
+</g><g id="sparkles">
+ <use href="#shine" transform="translate(189 61) rotate(10) scale(1.03)" fill="var(--blue)" stroke="var(--blue)"/>
+ <use href="#shine" transform="translate(83 245) rotate(9) scale(.64)" fill="var(--ink)"/>
+ <use href="#shine" transform="translate(547 277) rotate(9) scale(1.12)" fill="var(--white)"/>
+ <use href="#shine" transform="translate(570 254) rotate(9) scale(.45)" fill="var(--ink)"/>
+ <use href="#shine" transform="translate(458 49) rotate(-12) scale(.8)" stroke="var(--red)" fill="var(--red)"/>
+ <path d="M61 97l-14 -9m26 -3 -4 -16M391 40l4 -15m9 19 10 -10" stroke-width="3.8"/>
+</g>
+<g id="leaf" transform="translate(106 131) rotate(-22)" stroke-width="3.4">
+ <path d="M-35 -39Q-12 -31 18 -36L35 -16Q28 9 33 42Q7 38 -33 31Q-41 -2 -35 -39Z" fill="var(--white)"/>
+ <path d="M17 -35l-1 18 18 1" fill="#a1bdff"/>
+ <path d="M-12 -9l-11 7 10 8M6 -8L-4 10m15 -16 11 8 -12 7" stroke="var(--blue)" stroke-width="4"/>
+ <path d="M-23 17l28 4" stroke-width="2.3"/></g>
+<g id="jump"><g id="ollie">
+<g id="deckFlip"><g id="deck" transform="rotate(-7)">
+ <path d="M216 396l6 23 16 1 5 -20m186 -5 4 24 16 2 7 -24" fill="var(--ink)"/>
+ <path d="M134 371Q144 361 185 378Q280 383 474 377C497 375 515 360 538 363C553 365 542 383 508 394C477 405 213 404 184 397Q152 394 134 376Z" fill="var(--blue)"/>
+ <path d="M134 371Q144 361 185 378Q280 383 474 377C497 375 515 360 538 363Q547 365 541 369Q509 386 475 388Q259 394 186 387Q156 385 134 371Z" fill="var(--white)" stroke-width="3.6"/>
+ <path d="M164 383q35 20 269 11" stroke="var(--white)" stroke-width="1.9"/>
+ <g transform="translate(236 418)"><g class="wheel"><use href="#wheel"/></g></g>
+ <g transform="translate(448 416)"><g class="wheel"><use href="#wheel"/></g></g>
+ <path d="M197 401q-13 20 10 23l14 -1 -6 -19m182 -1q-7 20 12 20h18l-7 -21" fill="var(--ink)" stroke-width="2.6"/>
+</g>
+</g><g id="rider">
+<g fill="none" stroke-width="23">
+ <path d="M306 267Q300 293 251 306Q219 315 247 350"/>
+ <path d="M365 259Q428 248 429 279Q432 300 397 334"/>
+</g>
+<g transform="translate(232 355) rotate(4)" fill="var(--white)">
+ <path d="M-21 -28l33 -12 12 23 -34 12Z"/><path d="M-15 -21l28 -10m-25 17 26 -9" stroke="var(--blue)" stroke-width="3.3"/>
+ <path d="M-36 32Q-41 11 -25 -11Q-20 -20 -9 -13Q-1 -7 9 -12Q19 -24 27 -17Q42 -8 56 -7Q84 -4 86 20C84 34 31 41 -36 32Z"/>
+ <path d="M-33 19L-23 -11Q-17 -14 -8 -8Q12 1 22 -16L54 -6Q37 5 41 22L-32 26Z" fill="var(--blue)" stroke-width="3.4"/>
+ <path d="M-35 24Q40 28 86 13L85 25Q67 39 -36 35Z"/>
+ <path d="M-18 4l6 5 -4 6 8 -4 6 5 -2 -8 6 -5 -8 0 -4 -7 -1 7Z" stroke-width="1.6" stroke="var(--white)" fill="var(--white)"/>
+ <path d="M19 -7l-4 8m15 -6 -4 9m15 -6 -5 8" stroke="var(--white)" stroke-width="4"/>
+ <path d="M60 -1q11 1 14 8" stroke-width="2.4"/>
+</g>
+<g transform="translate(411 326) rotate(-14)" fill="var(--white)">
+ <path d="M-16 -34l29 11 -8 28 -39 -12Z"/><path d="M-18 -26l25 10m-28 -3 25 10" stroke="var(--red)" stroke-width="3.4"/>
+ <path d="M-43 38Q-45 11 -31 -10Q-28 -17 -17 -9Q-5 0 5 -6L13 -13C23 -22 35 -6 45 -2C71 6 88 -5 97 14Q105 33 92 39Q65 50 -43 38Z"/>
+ <path d="M-40 27Q-40 7 -29 -9Q-9 8 9 -6L17 -13Q35 1 61 3Q45 14 47 31L-39 30Z" fill="var(--blue)" stroke-width="3.2"/>
+ <path d="M-43 27Q60 35 98 23L98 35Q82 47 -43 40Z"/>
+ <path d="M-29 9l6 6 -5 6 9 -3 6 6 -1 -9 6 -5 -8 0 -4 -8 -2 8Z" stroke="var(--white)" fill="var(--white)" stroke-width="1.5"/>
+ <path d="M16 -5l-6 10m16 -6 -6 10m17 -6 -6 9" stroke="var(--white)" stroke-width="4.2"/>
+ <path d="M74 7q11 0 15 9" stroke-width="2.4"/>
+</g>
+<g id="bodyRock">
+<path d="M405 210Q476 258 507 161" stroke-width="21"/>
+<g id="peace" transform="translate(503 164) rotate(13)" fill="var(--white)">
+ <path d="M-18 -10Q-23 -27 -11 -38C-16 -54 -35 -85 -19 -90C-5 -94 0 -62 9 -49C15 -79 21 -101 35 -94C47 -88 31 -56 29 -41C59 -32 43 -2 17 5Z"/>
+ <path d="M17 -23C31 -29 30 -46 13 -46C6 -46 -1 -42 -6 -36M28 -39C43 -30 30 -14 23 -21M-14 -33C-10 -43 20 -32 17 -22Q16 -14 2 -19Q12 -10 4 -4" stroke-width="3.4"/>
+ <path d="M-22 -14Q-11 -7 19 0Q26 4 19 14Q-11 11 -27 0Q-31 -9 -22 -14Z"/>
+ <path d="M-14 0l20 7" stroke-width="2"/>
+</g>
+<path d="M258 191Q194 184 166 234" stroke-width="22"/>
+<g id="folder" transform="rotate(-9 322 185)">
+ <path d="M223 271L199 99Q197 85 212 83L273 84Q281 84 291 97L298 106L411 106Q425 106 425 121L425 264Q424 278 412 279L240 284Q224 283 223 271Z" fill="var(--blue)"/>
+ <path d="M226 269L205 117L410 122L400 268Z" fill="url(#dots)" stroke="none"/>
+ <g id="pages">
+ <path d="M241 200L223 106L388 64L410 181Z" fill="#c6d7ff" stroke-width="3.8"/>
+ <g transform="rotate(12 330 115)">
+ <path d="M245 180V67Q245 61 252 61H379L407 88V183Z" fill="var(--white)" stroke-width="4"/>
+ <path d="M380 62v26h25" fill="#abc3ff" stroke-width="3.7"/>
+ <path d="M269 114h73m9 0h34m-116 12h51" stroke-width="3.3"/>
+ <text x="266" y="99" fill="var(--ink)" stroke="none" font-family="Menlo,monospace" font-weight="bold" font-size="20" letter-spacing="-1.1">SKILL.md</text>
+ <path d="M363 70l2 -13c2 -17 23 -14 19 0l-6 26c-3 11 -16 8 -14 -2l5 -22" stroke="var(--red)" stroke-width="5"/>
+ </g></g>
+ <path d="M224 269L232 145Q233 132 246 132L436 133Q447 133 445 148L423 270Q421 282 407 282L238 283Q223 283 224 269Z" fill="var(--blue)"/>
+ <path d="M233 147L236 273L410 273L428 243L424 271Q420 282 407 282H238Q221 282 224 269Z" fill="url(#dots)" stroke="none"/>
+ <path d="M241 174l2 -26q1 -6 7 -6h42m9 0h9" stroke="#aec7ff" stroke-width="3.7"/>
+ <g id="stoked" fill="var(--white)" stroke-width="3.7" opacity="0"><path d="M328 151L337 174L363 176L342 192L349 219L327 204L304 219L311 192L291 176L318 174Z"/><path d="M389 150L398 172L422 174L404 191L410 215L388 202L368 215L373 190L356 174L381 172Z"/></g><g id="eyes">
+ <ellipse cx="326" cy="187" rx="25" ry="33" fill="var(--white)" stroke-width="4" transform="rotate(9 326 187)"/>
+ <ellipse cx="377" cy="186" rx="24" ry="33" fill="var(--white)" stroke-width="4" transform="rotate(9 377 186)"/>
+ <g id="pupils" fill="var(--ink)" stroke="none">
+ <ellipse cx="335" cy="190" rx="10.8" ry="17.2"/><ellipse cx="386" cy="190" rx="10.8" ry="17.2"/>
+ <circle cx="338" cy="182" r="3.6" fill="var(--white)"/><circle cx="389" cy="182" r="3.6" fill="var(--white)"/>
+ </g></g>
+ <path d="M312 225Q341 244 380 222C370 263 328 273 312 225Z" fill="var(--ink)" stroke-width="4"/>
+ <path d="M329 249Q344 235 360 245Q347 261 329 249Z" fill="var(--red)" stroke="none"/>
+ <path d="M308 231q-1 -9 9 -10m57 -2q8 -2 10 8" stroke-width="3.6"/>
+ <path d="M291 214l-7 8m18 -7 -6 8m107 -8 -6 8m15 -7 -5 7" stroke="#c1dcff" stroke-width="3.8"/>
+</g>
+<g transform="translate(162 240) rotate(26)" fill="var(--white)">
+ <path d="M-15 -8Q-46 -3 -47 25C-48 46 -31 49 -23 44C-17 48 -10 44 -8 41Q5 43 6 33C21 28 20 8 12 -6Z"/>
+ <path d="M-23 44q-4 -6 0 -16m15 13q-4 -7 0 -15M5 33Q-9 26 0 11Q-9 14 -14 9" stroke-width="3.6"/>
+ <path d="M-20 -13Q1 -20 19 -12Q23 -4 17 3Q-1 -2 -21 4Q-28 -4 -20 -13Z"/>
+</g></g></g></g></g>
+<g id="exclaim"><g id="bursts" stroke="var(--red)" stroke-width="5"><path d="M567 67l16 -15m-7 32 22 -4m-25 20 16 6"/></g></g>
+<g id="smoke"><g id="dust" stroke-width="3.3"><path d="M160 428q-29 -24 -41 -6q-26 -12 -31 10m20 1 47 0m-78 -17 -25 -2m92 -9 -14 -5"/></g></g>
+</svg>

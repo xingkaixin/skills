@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="word" viewBox="0 0 298 150" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-6 148 75)" stroke-width="14.7">
+<path d="M87 31C103 -1 19 15 18 45C18 60 81 58 78 79C75 105 -5 121 13 87"/>
+<path d="M126 16Q100 71 94 103M143 54L104 80Q124 108 145 92"/>
+<path d="M168 54Q139 124 183 87M178 27l-2 4"/>
+<path d="M218 13Q162 133 214 88"/>
+<path d="M251 12Q194 132 249 86"/>
+<path d="M289 58Q295 40 258 63Q246 73 270 80C305 90 258 110 243 102"/>
+</g>
+<path id="swash" d="M14 139Q139 108 287 113Q167 112 86 138" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+</svg>

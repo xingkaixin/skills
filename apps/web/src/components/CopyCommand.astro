@@ -2,17 +2,35 @@
 import type { Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
+import copy from "lucide-static/icons/copy.svg?raw";
+import check from "lucide-static/icons/check.svg?raw";
+import Icon from "./Icon.astro";
+
 interface Props {
+  inline?: boolean;
   command: string;
   locale: Locale;
   skill?: string;
   class?: string;
 }
 
-const { command, locale, skill, class: className = "" } = Astro.props;
+const { inline, command, locale, skill, class: className = "" } = Astro.props;
 const strings = ui[locale].copy;
 ---
 
+{inline ? (
+  <button
+    type="button" class:list={["command", className]} data-sketch data-radius="12"
+    data-copy={command} data-copy-label={strings.action} data-copy-done={strings.done}
+    data-copy-failed={strings.failed} data-install-skill={skill ?? "all"} data-install-locale={locale}
+    title={ui[locale].skill.copyInstall}
+  >
+    <span class="prompt" aria-hidden="true">$</span>
+    <code>{command}</code>
+    <span class="copyIcon"><Icon svg={copy} /><Icon svg={check} /></span>
+    <span class="copyStatus" data-copy-text aria-live="polite">{strings.action}</span>
+  </button>
+) : (
 <div class:list={["command-box", className]}>
   <code class="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-code">{command}</code>
   <button
@@ -30,6 +48,7 @@ const strings = ui[locale].copy;
     <span data-copy-text>{strings.action}</span>
   </button>
 </div>
+)}
 
 <script>
   const RESET_DELAY = 1400;
@@ -49,15 +68,20 @@ const strings = ui[locale].copy;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
+      button.dataset.feedback = "failed";
       label.textContent = button.getAttribute("data-copy-failed") ?? button.getAttribute("data-copy-label");
       window.setTimeout(() => {
+        delete button.dataset.feedback;
         label.textContent = button.getAttribute("data-copy-label");
       }, RESET_DELAY);
       return;
     }
 
+    button.dataset.feedback = "done";
+    button.dispatchEvent(new Event("copied"));
     label.textContent = button.getAttribute("data-copy-done");
     window.setTimeout(() => {
+      delete button.dataset.feedback;
       label.textContent = button.getAttribute("data-copy-label");
     }, RESET_DELAY);
 

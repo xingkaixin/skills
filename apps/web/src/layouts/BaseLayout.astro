@@ -251,7 +251,7 @@ const speculationRules = JSON.stringify({
     <a href="#main-content" class="skip-link">{strings.skipToContent}</a>
     <div class="relative min-h-dvh">
       <slot />
-      <SiteFooter locale={locale} path={path} hasFootBar={hasFootBar} />
+      <slot name="footer"><SiteFooter locale={locale} path={path} hasFootBar={hasFootBar} /></slot>
     </div>
     {jsonLdSources.map((source) => (
       <script is:inline type="application/ld+json" set:html={source} />

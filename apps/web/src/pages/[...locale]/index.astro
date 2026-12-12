@@ -1,20 +1,25 @@
 ---
-import chevronDown from "lucide-static/icons/chevron-down.svg?raw";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import CopyCommand from "@/components/CopyCommand.astro";
-import Divider from "@/components/Divider.astro";
-import Icon from "@/components/Icon.astro";
-import MobileFootBar from "@/components/MobileFootBar.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
 import SkillCatalog from "@/components/SkillCatalog.astro";
-import { categoryMetadata, SITE_REPO } from "@/data/catalog";
-import { getInstallCommand } from "@/data/skill-catalog";
-import { extractToc } from "@/data/skill-toc";
-import { skillContent } from "@/data/skills.content.generated";
-import { skillCategories, skillsData } from "@/data/skills.generated";
+import CopyCommand from "@/components/CopyCommand.astro";
+import Icon from "@/components/Icon.astro";
+import SkateHero from "@/components/SkateHero.astro";
+import arrow from "lucide-static/icons/arrow-up-right.svg?raw";
+import up from "lucide-static/icons/arrow-up.svg?raw";
+import plus from "lucide-static/icons/plus.svg?raw";
+import languages from "lucide-static/icons/languages.svg?raw";
+import chevron from "lucide-static/icons/chevron-down.svg?raw";
+import menu from "lucide-static/icons/menu.svg?raw";
+import flag from "@/assets/home/flag.svg?raw";
+import github from "@/assets/home/github.svg?raw";
+import route from "@/assets/home/route.svg?raw";
+import { AUTHOR_SITE_URL, MODS_REPO, SITE_REPO } from "@/data/catalog";
 import { getHomeSeo } from "@/data/seo";
-import { DEFAULT_LOCALE, LOCALES, localeHref, type Locale } from "@/i18n/config";
+import { getInstallCommand } from "@/data/skill-catalog";
+import { skillsData } from "@/data/skills.generated";
+import { DEFAULT_LOCALE, LOCALES, localeHref, localeNames, localeTags, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
+import "@/styles/home.css";
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({
@@ -24,223 +29,87 @@ export function getStaticPaths() {
   }));
 }
 
-// An English skill keeps the example readable on every locale. Rendered
-// headings sit one level below the source, so depth 0 is a Markdown "#".
-const EXAMPLE_SLUG = "use-modern-go";
-
 const { locale } = Astro.props as { locale: Locale };
 const seo = getHomeSeo(locale);
-const strings = ui[locale];
-const latestUpdate = skillsData.reduce(
-  (latest, skill) => (skill.lastModified > latest ? skill.lastModified : latest),
-  "",
-);
-const example = skillsData.find((skill) => skill.slug === EXAMPLE_SLUG);
-if (!example) throw new Error(`Unknown example skill: ${EXAMPLE_SLUG}`);
-const exampleHeadings = extractToc(skillContent[EXAMPLE_SLUG]).slice(0, 6);
-const installPanels = [
-  { id: "install-all", label: strings.home.installAll, command: getInstallCommand(skillsData, "all"), skill: undefined },
-  { id: "install-one", label: strings.home.installOne, command: getInstallCommand(skillsData, "skill", EXAMPLE_SLUG), skill: EXAMPLE_SLUG },
-];
-const categoryTiles = skillCategories.map((category) => ({
-  category,
-  title: categoryMetadata[category].webTitle[locale],
-  description: categoryMetadata[category].webDescription[locale],
-  count: skillsData.filter((skill) => skill.category === category).length,
-}));
-const sectionHeading = "text-title text-ink";
-const sectionIntro = "mt-2.5 max-w-[60ch] text-body text-ink-muted";
+const { header, home, faq } = ui[locale];
+const example = "use-modern-go";
 ---
-
-<BaseLayout
-  locale={locale}
-  path="/"
-  title={seo.title}
-  description={seo.description}
-  ogType={seo.ogType}
-  structuredData={seo.structuredData}
-  hasFootBar
->
-  <SiteHeader variant="home" locale={locale} path="/" />
+<BaseLayout locale={locale} path="/" title={seo.title} description={seo.description}
+  ogType={seo.ogType} structuredData={seo.structuredData}>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="/favicon.svg" alt="" />xingkaixin<span>/</span>skills</a>
+      <nav id="nav">
+        <a href="#skills">{home.skillsHeading}</a>
+        <a href="#guide">{home.howHeading}</a>
+        <a href="#faq">{header.faq}</a>
+      </nav>
+      <div class="tools">
+        <details id="languages">
+          <summary id="lang" aria-label={header.language}>
+            <Icon svg={languages} /><span>{localeNames[locale]}</span><Icon svg={chevron} />
+          </summary>
+          <div id="langs">
+            {LOCALES.map(option => (
+              <a href={localeHref(option)} hreflang={localeTags[option]} lang={localeTags[option]}
+                aria-current={option===locale ? "page" : undefined}>{localeNames[option]}</a>
+            ))}
+          </div>
+        </details>
+        <a class="github" href={SITE_REPO} data-track-outbound="github-repo" aria-label={header.repository}>
+          <Fragment set:html={github} /><span>GitHub</span><Icon svg={arrow} />
+        </a>
+        <button id="mobile" aria-label={home.menu} aria-expanded="false" aria-controls="nav"><Icon svg={menu} /></button>
+      </div>
+    </div>
+    <div id="progress"></div>
+  </header>
 
   <main id="main-content">
-    <section aria-labelledby="hero-heading" class="relative px-6 sm:px-10">
-      <div class="mx-auto grid max-w-6xl gap-14 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div class="min-w-0">
-          <p class="lm-badge" data-sketch data-radius="999">
-            <span class="h-1.5 w-1.5 rounded-full bg-vermilion"></span>
-            {strings.home.badge(skillsData.length, latestUpdate)}
-          </p>
-          <h1
-            id="hero-heading"
-            class:list={[
-              "mt-5 text-display text-balance text-ink sm:text-hero",
-              // A `ch` is the width of "0", so a full-width character spends
-              // two of them; CJK headings need the wider measure.
-              locale === "en" ? "max-w-[15ch]" : "max-w-[22ch]",
-            ]}
-          >
-            {strings.home.heading.split(/(Agent Skills)/).map((part) =>
-              part === "Agent Skills" ? (
-                <span class="lm-mark whitespace-nowrap" data-sketch="underline">{part}</span>
-              ) : (
-                <span>{part}</span>
-              ),
-            )}
-          </h1>
-          <p class="mt-5 max-w-[52ch] text-subheading text-ink-muted sm:leading-7">
-            {strings.home.intro}
-          </p>
-
-          <div class="mt-8 max-w-[36rem]" data-install-tabs>
-            <div class="seg-group" role="tablist" aria-label={strings.home.installScope}>
-              {installPanels.map((panel, index) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`${panel.id}-tab`}
-                  class="seg-button pressable"
-                  data-sketch="wash"
-                  aria-selected={index === 0 ? "true" : "false"}
-                  aria-controls={panel.id}
-                >
-                  {panel.label}
-                </button>
-              ))}
-            </div>
-            {installPanels.map((panel, index) => (
-              <div id={panel.id} role="tabpanel" aria-labelledby={`${panel.id}-tab`} class="mt-2.5" hidden={index > 0}>
-                <CopyCommand command={panel.command} locale={locale} skill={panel.skill} />
-              </div>
-            ))}
-            <p class="mt-3 text-small text-ink-subtle">{strings.home.installNote}</p>
-          </div>
-        </div>
-
-        <figure class="lm-card m-0 min-w-0" data-sketch data-radius="8">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-5 pt-3.5 pb-2">
-            <a href={localeHref(locale, `/skills/${EXAMPLE_SLUG}`)} class="min-w-0 truncate font-mono text-caption text-ink-muted hover:text-ink">
-              skills/{example.category}/{EXAMPLE_SLUG}/SKILL.md
-            </a>
-            <span class="text-small text-ink-subtle">{strings.home.exampleLabel}</span>
-          </div>
-          <Divider tone="strong" />
-          <div class="px-5 pt-4 pb-5 font-mono text-code text-ink" lang="en">
-            <span class="block text-ink-subtle">---</span>
-            <span class="block"><span class="text-accent">name</span>: {example.name}</span>
-            <span class="block"><span class="text-accent">description</span>: {example.description}</span>
-            <span class="block text-ink-subtle">---</span>
-            <span class="mt-5 block">
-              {exampleHeadings.map((heading) => (
-                <span class:list={["block", heading.depth === 0 ? "text-ink" : "text-ink-muted"]}>
-                  {"#".repeat(heading.depth + 1)} {heading.label}
-                </span>
-              ))}
-            </span>
-          </div>
-          <Divider />
-          <figcaption class="px-5 pt-2 pb-4 text-small text-ink-muted">
-            {strings.home.exampleCaption}
-          </figcaption>
-        </figure>
-      </div>
-      <Divider class="absolute inset-x-0 bottom-0" />
-    </section>
-
-    <section id="categories" aria-labelledby="categories-heading" class="px-6 pt-20 sm:px-10 sm:pt-24">
-      <div class="mx-auto max-w-6xl">
-        <h2 id="categories-heading" class={sectionHeading}>{strings.home.categoriesHeading}</h2>
-        <p class={sectionIntro}>{strings.home.categoriesIntro(skillCategories.length)}</p>
-        <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {categoryTiles.map((tile) => (
-            <li>
-              <a
-                href={localeHref(locale, `/categories/${tile.category}`)}
-                class="lm-card category-tile pressable h-full gap-2 p-4.5"
-                data-sketch
-                data-radius="8"
-              >
-                <span class="flex items-baseline justify-between gap-3">
-                  <span class="text-subheading text-ink">{tile.title}</span>
-                  <span class="shrink-0 text-small text-ink-subtle">{tile.count}</span>
-                </span>
-                <span class="line-clamp-3 text-small text-ink-muted">{tile.description}</span>
-              </a>
-            </li>
+    <SkateHero locale={locale} />
+    <div class="wrap">
+      <SkillCatalog locale={locale} />
+      <section id="guide">
+        <h2>{home.howHeading}</h2>
+        <div id="steps">
+          {home.steps.map((step,index)=>(
+            <article><b>0{index+1}</b><h3>{step.title}</h3><p class="desc">{step.body}</p></article>
           ))}
-        </ul>
-      </div>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-heading" class="cv-auto px-6 pt-20 pb-24 sm:px-10">
-      <div class="mx-auto max-w-6xl">
-        <h2 id="skills-heading" class={sectionHeading}>{strings.home.skillsHeading}</h2>
-        <p class={sectionIntro}>{strings.home.skillsIntro}</p>
-        <div class="mt-5">
-          <SkillCatalog skills={skillsData} categories={skillCategories} locale={locale} />
+          <Fragment set:html={route} />
         </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="how-heading" class="cv-auto relative bg-surface-muted/60 px-6 py-20 sm:px-10 sm:py-24">
-      <Divider class="absolute inset-x-0 top-0" />
-      <div class="mx-auto max-w-6xl">
-        <h2 id="how-heading" class={sectionHeading}>{strings.home.howHeading}</h2>
-        <ol class="mt-9 grid gap-4 md:grid-cols-3">
-          {strings.home.steps.map((step, index) => (
-            <li class="lm-card p-6" data-sketch data-radius="8">
-              <span class="text-small text-accent">{String(index + 1).padStart(2, "0")}</span>
-              <h3 class="mt-3 text-subheading text-ink">{step.title}</h3>
-              <p class="mt-2 text-body text-ink-muted">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <Divider class="absolute inset-x-0 bottom-0" />
-    </section>
-
-    <section id="faq" aria-labelledby="faq-heading" class="cv-auto px-6 py-20 sm:px-10 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-wrap gap-12">
-        <div class="flex-[1_1_16rem]">
-          <h2 id="faq-heading" class={sectionHeading}>{strings.home.faqHeading}</h2>
-          <p class={sectionIntro}>
-            {strings.home.faqMore}{" "}
-            <a href={`${SITE_REPO}/issues`} data-track-outbound="github-issues" class="text-accent underline-offset-4 hover:underline">{strings.home.faqIssue}</a>
-          </p>
+        <CopyCommand inline class="terminal" command={getInstallCommand(skillsData,"skill",example)} skill={example} locale={locale} />
+      </section>
+      <section id="faq">
+        <div>
+          <h2>{home.faqHeading}</h2>
+          <a href={SITE_REPO+"/issues"} data-track-outbound="github-issues">GitHub Issues <Icon svg={arrow} /></a>
         </div>
-        <div class="min-w-0 flex-[999_1_32rem]">
-          <Divider />
-          {strings.faq.map((item, index) => (
-            <>
-              <details class="faq-item" open={index === 0}>
-                <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-subheading text-ink">
-                  {item.question}
-                  <Icon svg={chevronDown} class="faq-chevron h-4 w-4 text-ink-subtle" />
-                </summary>
-                <p class="max-w-[68ch] pb-5 text-body text-ink-muted">{item.answer}</p>
-              </details>
-              <Divider />
-            </>
+        <div>
+          {faq.map(item=>(
+            <details>
+              <summary>{item.question}<Icon svg={plus} /></summary>
+              <p class="desc">{item.answer}</p>
+            </details>
           ))}
         </div>
+      </section>
+      <div id="finish" aria-hidden="true">
+        <svg viewBox="0 0 1200 240" preserveAspectRatio="none" id="trailEnd">
+          <path d="M1 211 Q130 211 197 160 C243 125 190 87 155 119 S230 221 405 201 S550 63 638 95 S534 222 975 211" stroke="var(--blue)" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 13"/>
+        </svg>
+        <div id="lastRide"></div>
+        <Fragment set:html={flag} />
       </div>
-    </section>
+    </div>
   </main>
-  <MobileFootBar mode="home" locale={locale} />
+  <footer class="wrap" slot="footer">
+    <a class="brand" href="#top"><img src="/favicon.svg" alt=""/>xingkaixin<span>/</span>skills</a>
+    <a href={MODS_REPO} data-track-outbound="claude-mods">{header.mods}<Icon svg={arrow} /></a>
+    <a href={locale === "zh" ? AUTHOR_SITE_URL : AUTHOR_SITE_URL + "en/"} data-track-outbound="blog">Blog<Icon svg={arrow} /></a>
+    <a href="#top">{home.up}<Icon svg={up} /></a>
+  </footer>
 </BaseLayout>
 
 <script>
-  const tabs = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-install-tabs] [role=tab]"),
-  );
-
-  for (const tab of tabs) {
-    tab.addEventListener("click", () => {
-      for (const other of tabs) {
-        const selected = other === tab;
-        other.setAttribute("aria-selected", String(selected));
-        document.getElementById(other.getAttribute("aria-controls")!)!.hidden = !selected;
-      }
-    });
-  }
+  import "@/scripts/home";
 </script>
