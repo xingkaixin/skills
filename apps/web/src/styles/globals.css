@@ -184,6 +184,19 @@ summary,
   stroke-width: 1.5;
 }
 
+.sound-toggle .sound-off,
+.sound-toggle[aria-pressed="false"] .sound-on {
+  display: none;
+}
+
+.sound-toggle[aria-pressed="false"] .sound-off {
+  display: inline-flex;
+}
+
+.sound-toggle[aria-pressed="false"] {
+  color: var(--color-ink-subtle);
+}
+
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;

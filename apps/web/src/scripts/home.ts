@@ -1,13 +1,20 @@
 import { createMotion } from "./skate";
+import { playSound } from "./sound";
 const $ = (id: string) => document.getElementById(id)!;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const lang = document.querySelector<HTMLDetailsElement>("#languages")!;
 const nav = $("nav");
 function menu(open: boolean) {
+  if (nav.classList.contains("open") === open) return;
   nav.classList.toggle("open", open);
   $("mobile").setAttribute("aria-expanded", String(open));
+  playSound("accordionToggle", { open });
 }
 $("mobile").addEventListener("click", () => menu(!nav.classList.contains("open")));
+lang.addEventListener("toggle", () => playSound("accordionToggle", { open: lang.open }));
+document.querySelectorAll<HTMLDetailsElement>("#faq details").forEach((item) => {
+  item.addEventListener("toggle", () => playSound("accordionToggle", { open: item.open }));
+});
 document.addEventListener("click", (event) => {
   if (!(event.target instanceof Element)) return;
   if (!event.target.closest("#mobile")) menu(false);
@@ -78,6 +85,7 @@ document.addEventListener("pointermove", (e) => {
     "px)";
 });
 function jump() {
+  playSound("skateOllie");
   if (reduce.matches) return;
   const timing = { duration: 710, easing: "cubic-bezier(.32,0,.19,1)" };
   $("ollie").animate(

@@ -1,0 +1,57 @@
+---
+import volumeOn from "lucide-static/icons/volume-2.svg?raw";
+import volumeOff from "lucide-static/icons/volume-x.svg?raw";
+import Icon from "@/components/Icon.astro";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+  sketch?: boolean;
+}
+
+const { locale, class: className = "", sketch = false } = Astro.props;
+const { soundMute, soundUnmute } = ui[locale].header;
+---
+
+<button
+  type="button"
+  class:list={["sound-toggle", className]}
+  data-sound-toggle
+  data-label-mute={soundMute}
+  data-label-unmute={soundUnmute}
+  data-sketch={sketch ? "" : undefined}
+  data-wash={sketch ? "" : undefined}
+  aria-pressed="true"
+  aria-label={soundMute}
+  title={soundMute}
+>
+  <Icon svg={volumeOn} class="sound-on h-4 w-4" />
+  <Icon svg={volumeOff} class="sound-off h-4 w-4" />
+</button>
+
+<script>
+  import { isSoundEnabled, onSoundChange, toggleSound } from "@/scripts/sound";
+
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sound-toggle]"));
+
+  function sync(enabled: boolean) {
+    for (const button of buttons) {
+      const label = enabled ? button.dataset.labelMute! : button.dataset.labelUnmute!;
+      button.setAttribute("aria-pressed", String(enabled));
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    }
+  }
+
+  if (buttons.length > 0) {
+    sync(isSoundEnabled());
+    onSoundChange(sync);
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        toggleSound();
+      });
+    }
+  }
+</script>

@@ -906,7 +906,8 @@ html:has(dialog[open]) {
     width: 30px;
     margin-right: 2px;
   }
-  .github {
+  .github,
+  .sound-toggle {
     border: none;
     width: 32px;
   }

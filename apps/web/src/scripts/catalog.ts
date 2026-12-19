@@ -1,4 +1,5 @@
 import { CATALOG_SEARCH_EVENT, matchesSkillQuery, type CatalogSearchState } from "@/data/skill-query";
+import { playSound } from "./sound";
 const root = document.querySelector<HTMLElement>("[data-catalog]");
 
 if (root) {
@@ -165,6 +166,7 @@ if (root) {
     )
       return;
     event.preventDefault();
+    playSound("searchOpen");
     root.scrollIntoView({ behavior: "instant" });
     search.focus({ preventScroll: true });
     search.select();
@@ -173,18 +175,24 @@ if (root) {
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      playSound("chipTick");
       const fromTape = link.hasAttribute("data-tape");
       selectCategory(link.dataset.category!, fromTape);
       if (fromTape) root.scrollIntoView({ behavior: "instant" });
     });
   });
-  root.querySelector("#clear")!.addEventListener("click", () => selectCategory("all", true));
+  root.querySelector("#clear")!.addEventListener("click", () => {
+    playSound("chipTick");
+    selectCategory("all", true);
+  });
   more.addEventListener("click", () => {
+    playSound("chipTick");
     limit += pageSize;
     render(false);
   });
   sort.addEventListener("click", () => {
     state.sort = state.sort === "recent" ? "az" : "recent";
+    playSound("sortFlip", { direction: state.sort });
     limit = pageSize;
     reorder();
     render(true);

@@ -7,6 +7,7 @@ import Icon from "@/components/Icon.astro";
 import SiteBrand from "@/components/SiteBrand.astro";
 import SearchIcon from "@/components/SearchIcon.astro";
 import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+import SoundToggle from "@/components/SoundToggle.astro";
 import { MODS_REPO, SITE_REPO } from "@/data/catalog";
 import { localeHref, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -83,6 +84,7 @@ const homeLinks = [
         <Icon svg={arrowUpRight} class="h-3 w-3" />
       </a>
       <LanguageSwitcher locale={locale} path={path} />
+      <SoundToggle locale={locale} class="lm-btn pressable w-11 px-0" sketch />
       <a href={SITE_REPO} data-track-outbound="github-repo" class="lm-btn pressable" data-sketch data-wash>
         <Icon svg={gitBranch} class="h-4 w-4" />
         <span class="sr-only sm:not-sr-only">{strings.header.repository}</span>
@@ -116,6 +118,8 @@ const homeLinks = [
 </header>
 
 <script>
+  import { playSound } from "@/scripts/sound";
+
   const header = document.querySelector<HTMLElement>("[data-site-header]");
   const toggle = header?.querySelector<HTMLButtonElement>("[data-mobile-search-toggle]");
   const form = header?.querySelector<HTMLFormElement>("[data-mobile-search-form]");
@@ -130,7 +134,10 @@ const homeLinks = [
     toggle.setAttribute("aria-label", open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!);
     openIcon.hidden = open;
     closeIcon.hidden = !open;
-    if (open) mobileInput.focus();
+    if (open) {
+      playSound("searchOpen");
+      mobileInput.focus();
+    }
   };
 
   // ⌘K / Ctrl-K focuses whichever search field is currently visible.
@@ -148,6 +155,7 @@ const homeLinks = [
     if (!input) return;
 
     event.preventDefault();
+    playSound("searchOpen");
     input.focus();
     input.select();
   });

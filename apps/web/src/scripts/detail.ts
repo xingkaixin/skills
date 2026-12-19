@@ -1,4 +1,5 @@
 import { matchesSkillQuery } from "@/data/skill-query";
+import { playSound } from "./sound";
 
 const header = document.querySelector("header")!;
 const command = document.querySelector<HTMLElement>(".command")!;
@@ -20,6 +21,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 let burst: number;
 function celebrate() {
   clearTimeout(burst);
+  playSound("inspectorYay");
   art.classList.add("yay");
   burst = window.setTimeout(() => art.classList.remove("yay"), 1550);
 }
@@ -41,7 +43,15 @@ document.addEventListener("pointermove", (event) => {
 
 const sheet = document.querySelector<HTMLDialogElement>("#sheet")!;
 const finder = document.querySelector<HTMLDialogElement>("#finder")!;
+let muteNextClose = false;
 for (const dialog of [sheet, finder]) {
+  dialog.addEventListener("close", () => {
+    if (muteNextClose) {
+      muteNextClose = false;
+      return;
+    }
+    playSound("sheetClose");
+  });
   dialog
     .querySelector("[data-close]")!
     .addEventListener("click", () => dialog.close());
@@ -58,11 +68,15 @@ for (const dialog of [sheet, finder]) {
   });
 }
 const languages = document.querySelector<HTMLDetailsElement>("#languages")!;
+languages.addEventListener("toggle", () =>
+  playSound("accordionToggle", { open: languages.open }),
+);
 document.addEventListener("click", (event) => {
   if (!languages.contains(event.target as Node)) languages.open = false;
 });
 document.getElementById("outline")!.addEventListener("click", () => {
   sheet.showModal();
+  playSound("cardDeal");
   sheet.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
 });
 
@@ -80,11 +94,15 @@ function filter() {
   results.scrollTop = 0;
 }
 function openSearch() {
-  sheet.close();
+  if (sheet.open) {
+    muteNextClose = true;
+    sheet.close();
+  }
   languages.open = false;
   query.value = "";
   filter();
   finder.showModal();
+  playSound("searchOpen");
   query.focus();
 }
 document.getElementById("search")!.addEventListener("click", openSearch);
@@ -176,6 +194,7 @@ function update() {
   highlight(prose.hidden ? -1 : index);
 }
 function showSource(show: boolean) {
+  if (prose.hidden !== show) playSound("chipTick", { toneShift: show ? -1 : 1 });
   prose.hidden = show;
   source.hidden = !show;
   raw.setAttribute("aria-pressed", String(show));
@@ -184,6 +203,12 @@ function showSource(show: boolean) {
 }
 preview.addEventListener("click", () => showSource(false));
 raw.addEventListener("click", () => showSource(true));
+prose.addEventListener("change", (event) => {
+  const input = event.target;
+  if (input instanceof HTMLInputElement && input.type === "checkbox") {
+    playSound("taskCheck", { checked: input.checked });
+  }
+});
 for (const nav of navs) {
   nav.addEventListener("click", (event) => {
     if (!(event.target as Element).closest("a")) return;

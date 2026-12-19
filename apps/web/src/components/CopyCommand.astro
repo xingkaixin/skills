@@ -11,10 +11,11 @@ interface Props {
   command: string;
   locale: Locale;
   skill?: string;
+  sound?: "default" | "none";
   class?: string;
 }
 
-const { inline, command, locale, skill, class: className = "" } = Astro.props;
+const { inline, command, locale, skill, sound = "default", class: className = "" } = Astro.props;
 const strings = ui[locale].copy;
 const [prefix, target] = command.split(" --skill ");
 ---
@@ -24,6 +25,7 @@ const [prefix, target] = command.split(" --skill ");
     type="button" class:list={["command", className]} data-sketch data-radius="12"
     data-copy={command} data-copy-label={strings.action} data-copy-done={strings.done}
     data-copy-failed={strings.failed} data-install-skill={skill ?? "all"} data-install-locale={locale}
+    data-copy-sound={sound === "none" ? "none" : undefined}
     title={ui[locale].skill.copyInstall}
   >
     <span class="prompt" aria-hidden="true">$</span>
@@ -45,6 +47,7 @@ const [prefix, target] = command.split(" --skill ");
     data-copy-failed={strings.failed}
     data-install-skill={skill ?? "all"}
     data-install-locale={locale}
+    data-copy-sound={sound === "none" ? "none" : undefined}
   >
     <span data-copy-text>{strings.action}</span>
   </button>
@@ -52,6 +55,8 @@ const [prefix, target] = command.split(" --skill ");
 )}
 
 <script>
+  import { playSound } from "@/scripts/sound";
+
   const RESET_DELAY = 1400;
 
   // Delegated so it covers both install commands and build-time code blocks.
@@ -71,6 +76,7 @@ const [prefix, target] = command.split(" --skill ");
     try {
       await navigator.clipboard.writeText(text);
     } catch {
+      playSound("copyFail");
       button.dataset.feedback = "failed";
       label.textContent = button.getAttribute("data-copy-failed") ?? button.getAttribute("data-copy-label");
       window.setTimeout(() => {
@@ -80,6 +86,7 @@ const [prefix, target] = command.split(" --skill ");
       return;
     }
 
+    if (button.dataset.copySound !== "none") playSound("copySuccess");
     button.dataset.feedback = "done";
     button.dispatchEvent(new Event("copied"));
     label.textContent = button.getAttribute("data-copy-done");

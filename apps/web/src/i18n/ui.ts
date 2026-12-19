@@ -29,6 +29,8 @@ const en = {
     repository: "GitHub",
     mods: "Claude Code Mods",
     language: "Language",
+    soundMute: "Mute interaction sounds",
+    soundUnmute: "Enable interaction sounds",
   },
   home: {
     heading: "Agent Skills for Claude Code and Codex",
@@ -157,6 +159,8 @@ const zh: UiStrings = {
     repository: "GitHub",
     mods: "Claude Code Mods",
     language: "语言",
+    soundMute: "关闭交互音效",
+    soundUnmute: "开启交互音效",
   },
   home: {
     heading: "适用于 Claude Code 和 Codex 的 Agent Skills",
@@ -283,6 +287,8 @@ const ja: UiStrings = {
     repository: "GitHub",
     mods: "Claude Code Mods",
     language: "言語",
+    soundMute: "効果音をオフにする",
+    soundUnmute: "効果音をオンにする",
   },
   home: {
     heading: "Claude Code と Codex のための Agent Skills",

@@ -4,6 +4,7 @@ import CopyCommand from "@/components/CopyCommand.astro";
 import Icon from "@/components/Icon.astro";
 import SkillProse from "@/components/SkillProse.astro";
 import SkillToc from "@/components/SkillToc.astro";
+import SoundToggle from "@/components/SoundToggle.astro";
 import { relatedSkills } from "@/data/related-skills";
 import { getSkillSeo } from "@/data/seo";
 import { SITE_REPO, SITE_URL } from "@/data/catalog";
@@ -101,6 +102,7 @@ const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
           ))}
         </div>
       </details>
+      <SoundToggle locale={locale} />
       <a class="github" href={SITE_REPO} data-track-outbound="github-repo" aria-label={header.repository}>
         <Fragment set:html={github} /><span>GitHub</span><Icon svg={arrow} />
       </a>
@@ -122,7 +124,7 @@ const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
             <path d="M2 11 Q74 -2 137 5 Q81 4 22 14" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
           </svg></span></h1>
           <p id="desc">{skill.displayDescription[locale]}</p>
-          <CopyCommand inline command={installCommand} locale={locale} skill={skill.slug} />
+          <CopyCommand inline command={installCommand} locale={locale} skill={skill.slug} sound="none" />
           <div class="meta">
             <a id="repo" href={skill.sourceRepo} data-track-outbound="skill-source-repo">
               <Fragment set:html={github} />{formatRepoLabel(skill.sourceRepo)}<Icon svg={arrow} />

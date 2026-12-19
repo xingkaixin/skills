@@ -1,3 +1,5 @@
+import { playSound } from "./sound";
+
 const sheet = document.querySelector<HTMLDialogElement>("#sheet")!;
 const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>("#cards .tile"));
 const detail = sheet.querySelector<HTMLElement>("#detail")!;
@@ -18,7 +20,8 @@ function openSkill(card: HTMLAnchorElement) {
   command.querySelector("code")!.textContent = card.dataset.command!;
   delete command.dataset.feedback;
   sheet.querySelector<HTMLAnchorElement>("#read")!.href = card.href;
-  if (!sheet.open) sheet.showModal();
+  const redraw = sheet.open;
+  if (!redraw) sheet.showModal();
   else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     detail.animate(
       [
@@ -28,6 +31,7 @@ function openSkill(card: HTMLAnchorElement) {
       { duration: 300, easing: "ease-out" },
     );
   }
+  playSound("cardDeal", { redraw });
 }
 
 for (const link of document.querySelectorAll<HTMLAnchorElement>("#cards .tile, #handout a")) {
@@ -44,6 +48,7 @@ function draw() {
 document.querySelector("#roll")!.addEventListener("click", draw);
 sheet.querySelector("#again")!.addEventListener("click", draw);
 sheet.querySelector("#close")!.addEventListener("click", () => sheet.close());
+sheet.addEventListener("close", () => playSound("sheetClose"));
 sheet.addEventListener("click", (event) => {
   if (event.target !== sheet) return;
   const box = sheet.getBoundingClientRect();

@@ -4,6 +4,7 @@ import SkillCatalog from "@/components/SkillCatalog.astro";
 import CopyCommand from "@/components/CopyCommand.astro";
 import Icon from "@/components/Icon.astro";
 import SkateHero from "@/components/SkateHero.astro";
+import SoundToggle from "@/components/SoundToggle.astro";
 import arrow from "lucide-static/icons/arrow-up-right.svg?raw";
 import up from "lucide-static/icons/arrow-up.svg?raw";
 import plus from "lucide-static/icons/plus.svg?raw";
@@ -56,6 +57,7 @@ const example = "use-modern-go";
             ))}
           </div>
         </details>
+        <SoundToggle locale={locale} />
         <a class="github" href={SITE_REPO} data-track-outbound="github-repo" aria-label={header.repository}>
           <Fragment set:html={github} /><span>GitHub</span><Icon svg={arrow} />
         </a>

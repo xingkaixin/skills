@@ -44,9 +44,15 @@ const { locale, path } = Astro.props;
 </details>
 
 <script>
+  import { playSound } from "@/scripts/sound";
+
   const switcher = document.querySelector<HTMLDetailsElement>("[data-language-switcher]");
 
   if (switcher) {
+    switcher.addEventListener("toggle", () =>
+      playSound("accordionToggle", { open: switcher.open }),
+    );
+
     document.addEventListener("click", (event) => {
       if (event.target instanceof Node && !switcher.contains(event.target)) {
         switcher.open = false;
