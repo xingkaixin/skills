@@ -61,7 +61,7 @@ const skillTitleTemplates: Record<Locale, (slug: string, heading: string) => str
 };
 
 const skillDescriptionTemplates: Record<Locale, (summary: string) => string> = {
-  en: (summary) => `${summary} Install for Claude Code & Codex with npx skills add.`,
+  en: (summary) => `${summary} Install via npx skills add.`,
   zh: (summary) => `${summary}适用于 Claude Code / Codex，一行 npx 命令安装。`,
   ja: (summary) => `${summary}Claude Code・Codex 対応、npx で導入可能。`,
 };
