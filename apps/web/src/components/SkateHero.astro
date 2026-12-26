@@ -46,7 +46,10 @@ const tape = [...categories].sort((a, b) => Number(b.key === "backend") - Number
     <section class="hero wrap" aria-labelledby="hero-heading">
       <div class="intro">
         <h1 id="hero-heading" aria-label={home.heading}>
-          <span>Agent</span><span class="sr-only"> Skills</span><Fragment set:html={skills} />
+          <span class="eyebrow">Claude Code &amp; Codex</span>{" "}
+          <span class="title-row">
+            <span class="word-agent">Agent</span><span class="sr-only"> Skills</span><Fragment set:html={skills} />
+          </span>
         </h1>
         <p id="blurb">
           {locale === "zh" ? (

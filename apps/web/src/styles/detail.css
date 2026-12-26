@@ -213,6 +213,31 @@ summary::-webkit-details-marker {
   z-index: 1;
   padding: 28px 0;
 }
+#zhLink {
+  min-height: 34px;
+  padding: 0 12px;
+  margin-bottom: 14px;
+  gap: 6px;
+  border: 1px solid #c7d6f6;
+  border-radius: 999px;
+  background: var(--pale);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+#zhLink .icon {
+  width: 15px;
+  height: 15px;
+}
+#zhLink .icon:last-child {
+  transition: transform 0.2s var(--ease);
+}
+#zhLink:hover {
+  border-color: var(--blue);
+}
+#zhLink:hover .icon:last-child {
+  transform: translateX(2px);
+}
 h1 {
   font-size: clamp(41px, 4.6vw, 65px);
   letter-spacing: -0.045em;
@@ -471,6 +496,13 @@ aside {
   margin: 20px 0 0;
   color: var(--muted);
   font-size: 14px;
+}
+#languageNote a {
+  display: inline;
+  min-height: 0;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 #prose {
   font-size: 17px;
@@ -993,6 +1025,10 @@ html:has(dialog[open]) {
   }
   .lead {
     padding: 15px 0 0;
+  }
+  #zhLink {
+    min-height: 36px;
+    margin-bottom: 10px;
   }
   h1 {
     font-size: clamp(36px, 10vw, 49px);

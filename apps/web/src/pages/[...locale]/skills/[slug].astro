@@ -78,6 +78,7 @@ const install = { locale, slug: skill.slug, text: installCommand };
 const share = { locale, text: pageUrl };
 const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
   : skill.contentLanguage === "zh-CN" ? labels.writtenInChinese : labels.writtenInEnglish;
+const zhHref = skill.contentLanguage === "zh-CN" && locale !== "zh" ? localeHref("zh", path) : null;
 ---
 <BaseLayout locale={locale} path={path} title={seo.title} description={seo.description}
   ogType={seo.ogType} structuredData={seo.structuredData}>
@@ -120,6 +121,11 @@ const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
       </nav>
       <section id="hero">
         <div class="lead">
+          {zhHref && (
+            <a id="zhLink" href={zhHref} hreflang="zh-CN" lang="zh-CN">
+              <Icon svg={languages} /><span>{labels.chineseVersion}</span><Icon svg={right} />
+            </a>
+          )}
           <h1 class:list={{long: title.length > (locale === "en" ? 20 : 9)}}>{title.slice(0, -suffix.length)}<span>{suffix}<svg viewBox="0 0 140 16" preserveAspectRatio="none" fill="none" aria-hidden="true">
             <path d="M2 11 Q74 -2 137 5 Q81 4 22 14" pathLength="1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" />
           </svg></span></h1>
@@ -147,7 +153,11 @@ const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
           </div>
           <SkillAction action="copyFile" locale={locale} />
         </div>
-        {bodyLanguageNote && <p id="languageNote">{bodyLanguageNote}</p>}
+        {bodyLanguageNote && (
+          <p id="languageNote">
+            {bodyLanguageNote}{zhHref && <>{" "}<a href={zhHref} hreflang="zh-CN">{labels.viewChinesePage}</a></>}
+          </p>
+        )}
         <div lang={skill.contentLanguage}>
           <SkillProse html={body} locale={locale} />
           <pre id="source-file" hidden>{source}</pre>

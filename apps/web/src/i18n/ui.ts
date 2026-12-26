@@ -33,7 +33,7 @@ const en = {
     soundUnmute: "Enable interaction sounds",
   },
   home: {
-    heading: "Agent Skills for Claude Code and Codex",
+    heading: "Claude Code & Codex Agent Skills",
     intro:
       "Reusable instructions that teach your coding agent how to review code, ship iOS and desktop apps, deploy to Cloudflare, and write clearly. Install the whole catalog with one command, or add only the skill you need.",
     skillsHeading: "Skills",
@@ -101,6 +101,8 @@ const en = {
     moreIn: (category: string) => `More in ${category}`,
     writtenInChinese: "This SKILL.md is written in Chinese. Your agent follows it the same way and still answers in your language.",
     writtenInEnglish: "This SKILL.md is written in English. Your agent follows it the same way and still answers in your language.",
+    chineseVersion: "中文版",
+    viewChinesePage: "View Chinese page (中文版)",
   },
   copy: {
     action: "Copy",
@@ -231,6 +233,8 @@ const zh: UiStrings = {
     moreIn: (category: string) => `${category} 分类下的更多 skill`,
     writtenInChinese: "本 skill 的 SKILL.md 用中文写成。Agent 照样按它执行，并用你的语言回复。",
     writtenInEnglish: "本 skill 的 SKILL.md 用英文写成。Agent 照样按它执行，并用你的语言回复。",
+    chineseVersion: "中文版",
+    viewChinesePage: "查看中文版",
   },
   copy: {
     action: "复制",
@@ -359,6 +363,8 @@ const ja: UiStrings = {
     moreIn: (category: string) => `${category} の他のスキル`,
     writtenInChinese: "この SKILL.md は中国語で書かれています。エージェントは同じように手順に従い、あなたの言語で応答します。",
     writtenInEnglish: "この SKILL.md は英語で書かれています。エージェントは同じように手順に従い、あなたの言語で応答します。",
+    chineseVersion: "中文版",
+    viewChinesePage: "中国語ページを見る（中文版）",
   },
   copy: {
     action: "コピー",
