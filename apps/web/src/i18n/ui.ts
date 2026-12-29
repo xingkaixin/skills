@@ -33,6 +33,7 @@ const en = {
     soundUnmute: "Enable interaction sounds",
   },
   home: {
+    eyebrow: "Claude Code & Codex",
     heading: "Claude Code & Codex Agent Skills",
     intro:
       "Reusable instructions that teach your coding agent how to review code, ship iOS and desktop apps, deploy to Cloudflare, and write clearly. Install the whole catalog with one command, or add only the skill you need.",
@@ -103,6 +104,11 @@ const en = {
     writtenInEnglish: "This SKILL.md is written in English. Your agent follows it the same way and still answers in your language.",
     chineseVersion: "中文版",
     viewChinesePage: "View Chinese page (中文版)",
+    whenToUse: "When to use this skill",
+    loadingSource: "Loading SKILL.md…",
+    loadSourceFailed: "Could not load SKILL.md. Try again or view it on GitHub.",
+    relatedCategories: "Related categories",
+    categoryFaqHeading: "Common questions",
   },
   copy: {
     action: "Copy",
@@ -165,6 +171,7 @@ const zh: UiStrings = {
     soundUnmute: "开启交互音效",
   },
   home: {
+    eyebrow: "Claude Code 与 Codex 技能目录",
     heading: "适用于 Claude Code 和 Codex 的 Agent Skills",
     intro:
       "可复用的指令集，教你的编程 Agent 审查代码、发布 iOS 与桌面应用、部署到 Cloudflare，以及写出清楚的文字。一条命令安装整个目录，也可以只装需要的那一个。",
@@ -235,6 +242,11 @@ const zh: UiStrings = {
     writtenInEnglish: "本 skill 的 SKILL.md 用英文写成。Agent 照样按它执行，并用你的语言回复。",
     chineseVersion: "中文版",
     viewChinesePage: "查看中文版",
+    whenToUse: "适用场景与触发时机",
+    loadingSource: "正在加载 SKILL.md…",
+    loadSourceFailed: "无法加载 SKILL.md，请重试或前往 GitHub 查看。",
+    relatedCategories: "相关分类",
+    categoryFaqHeading: "常见问题",
   },
   copy: {
     action: "复制",
@@ -295,6 +307,7 @@ const ja: UiStrings = {
     soundUnmute: "効果音をオンにする",
   },
   home: {
+    eyebrow: "Claude Code・Codex スキルカタログ",
     heading: "Claude Code と Codex のための Agent Skills",
     intro:
       "コードレビュー、iOS・デスクトップアプリのリリース、Cloudflare へのデプロイ、わかりやすい文章の書き方をコーディングエージェントに教える、再利用できる手順集です。カタログ全体を一つのコマンドで導入することも、必要なスキルだけを追加することもできます。",
@@ -365,6 +378,11 @@ const ja: UiStrings = {
     writtenInEnglish: "この SKILL.md は英語で書かれています。エージェントは同じように手順に従い、あなたの言語で応答します。",
     chineseVersion: "中文版",
     viewChinesePage: "中国語ページを見る（中文版）",
+    whenToUse: "このスキルを使う場面",
+    loadingSource: "SKILL.md を読み込み中…",
+    loadSourceFailed: "SKILL.md を読み込めませんでした。再試行するか GitHub で確認してください。",
+    relatedCategories: "関連カテゴリ",
+    categoryFaqHeading: "よくある質問",
   },
   copy: {
     action: "コピー",
