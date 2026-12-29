@@ -492,6 +492,25 @@ aside {
   border-radius: 0;
   min-height: 24px;
 }
+#whenToUse {
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--blue);
+  background: var(--white);
+  border-radius: 0 10px 10px 0;
+}
+#whenToUse h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+}
+#whenToUse p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+}
 #languageNote {
   margin: 20px 0 0;
   color: var(--muted);

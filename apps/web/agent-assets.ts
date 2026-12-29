@@ -1,8 +1,9 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
-import { SITE_NAME, SITE_REPO, SITE_URL } from "./src/data/catalog.ts";
-import { skillsData } from "./src/data/skills.generated.ts";
+import { categoryMetadata, SITE_NAME, SITE_REPO, SITE_URL } from "./src/data/catalog.ts";
+import { skillCategories, skillsData } from "./src/data/skills.generated.ts";
+import { skillTitles } from "./src/data/skill-titles.ts";
 import { LOCALES, localeHref } from "./src/i18n/config.ts";
 import { ui } from "./src/i18n/ui.ts";
 import { getInstallCommand } from "./src/data/skill-catalog.ts";
@@ -88,6 +89,11 @@ export default function agentAssets(): AstroIntegration {
           await writeFile(target, content);
         };
         const json = (path: string, value: unknown) => write(path, `${JSON.stringify(value, null, 2)}\n`);
+        for (const skill of skillsData) {
+          const sourcePath = `skills/${skill.category}/${skill.slug}/SKILL.md`;
+          const source = await readFile(fileURLToPath(new URL(`../../${sourcePath}`, import.meta.url)), "utf8");
+          await write(`/raw/skills/${skill.slug}.md`, source);
+        }
         for (const locale of LOCALES) {
           const strings = ui[locale];
           const home = localeHref(locale);
@@ -99,6 +105,18 @@ export default function agentAssets(): AstroIntegration {
             `## ${strings.home.faqHeading}`,
             ...strings.faq.map((item) => `### ${item.question}\n\n${item.answer}`),
           ].join("\n\n") + "\n");
+          for (const category of skillCategories) {
+            const metadata = categoryMetadata[category];
+            const catSkills = skillsData.filter((skill) => skill.category === category);
+            const faqs = metadata.webFaqs?.[locale] ?? [];
+            await write(`/markdown${localeHref(locale, `/categories/${category}`)}.md`, [
+              `# ${metadata.webTitle[locale]}`,
+              metadata.webDescription[locale],
+              metadata.webGuide[locale],
+              ...catSkills.map((skill) => `## [${skillTitles[skill.slug]?.[locale] ?? skill.slug}](${SITE_URL}${localeHref(locale, `/skills/${skill.slug}`)})\n\n${skill.displayDescription[locale]}\n\n\`\`\`sh\n${getInstallCommand(skillsData, "skill", skill.slug)}\n\`\`\``),
+              ...(faqs.length > 0 ? [`## ${strings.skill.categoryFaqHeading}`, ...faqs.map((item) => `### ${item.question}\n\n${item.answer}`)] : []),
+            ].join("\n\n") + "\n");
+          }
           for (const skill of skillsData) {
             const sourcePath = `skills/${skill.category}/${skill.slug}/SKILL.md`;
             const source = await readFile(fileURLToPath(new URL(`../../${sourcePath}`, import.meta.url)), "utf8");

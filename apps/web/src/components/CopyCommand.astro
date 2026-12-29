@@ -59,6 +59,25 @@ const [prefix, target] = command.split(" --skill ");
 
   const RESET_DELAY = 1400;
 
+  async function resolveCopyText(button: HTMLElement): Promise<string> {
+    const direct = button.getAttribute("data-copy");
+    if (direct !== null) return direct;
+    if (button.hasAttribute("data-copy-file")) {
+      const sourceEl = document.getElementById("source-file");
+      if (!sourceEl) return "";
+      if (sourceEl.dataset.loaded === "true" || !sourceEl.dataset.sourceUrl) {
+        return sourceEl.textContent ?? "";
+      }
+      const res = await fetch(sourceEl.dataset.sourceUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      sourceEl.textContent = text;
+      sourceEl.dataset.loaded = "true";
+      return text;
+    }
+    return button.closest(".code-block")?.querySelector("pre code")?.textContent ?? "";
+  }
+
   // Delegated so it covers both install commands and build-time code blocks.
   document.addEventListener("click", async (event) => {
     const button = (event.target as Element | null)?.closest<HTMLElement>("[data-copy], [data-copy-code], [data-copy-file]");
@@ -66,15 +85,16 @@ const [prefix, target] = command.split(" --skill ");
 
     // The label has its own element: the button also holds the drawn layer.
     const label = button.querySelector("[data-copy-text]")!;
-    const text =
-      button.getAttribute("data-copy") ??
-      (button.hasAttribute("data-copy-file")
-        ? document.getElementById("source-file")?.textContent
-        : button.closest(".code-block")?.querySelector("pre code")?.textContent) ??
-      "";
 
     try {
-      await navigator.clipboard.writeText(text);
+      const sourceEl = button.hasAttribute("data-copy-file") ? document.getElementById("source-file") : null;
+      const needsAsyncFetch = Boolean(sourceEl && sourceEl.dataset.loaded !== "true" && sourceEl.dataset.sourceUrl);
+      if (needsAsyncFetch && typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+        const blobPromise = resolveCopyText(button).then((text) => new Blob([text], { type: "text/plain" }));
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": blobPromise })]);
+      } else {
+        await navigator.clipboard.writeText(await resolveCopyText(button));
+      }
     } catch {
       playSound("copyFail");
       button.dataset.feedback = "failed";
