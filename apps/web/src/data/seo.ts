@@ -1,7 +1,7 @@
-import { AUTHOR_SITE_URL, categoryMetadata, SITE_NAME, SITE_URL } from "@/data/catalog";
+import { AUTHOR_SITE_URL, categoryMetadata, SITE_NAME, SITE_REPO, SITE_URL } from "@/data/catalog";
 import { skillsData } from "@/data/skills.generated";
 import type { SkillRecord } from "@/data/skill-record";
-import { localeHref, type Locale } from "@/i18n/config";
+import { localeHref, localeTags, type Locale } from "@/i18n/config";
 import { skillTitles } from "@/data/skill-titles";
 import { ui } from "@/i18n/ui";
 
@@ -23,7 +23,7 @@ export interface PageSeo {
 }
 
 const homeTitles: Record<Locale, string> = {
-  en: "Claude Code & Codex Agent Skills — Reusable SKILL.md Catalog",
+  en: "Claude Code & Codex Agent Skills — Install via npx",
   zh: "Claude Code 与 Codex Agent Skills 目录 — 一行命令安装",
   ja: "Claude Code・Codex 向け Agent Skills カタログ",
 };
@@ -45,31 +45,26 @@ export function getHomeSeo(locale: Locale): PageSeo {
   };
 }
 
-const skillTitleTemplates: Record<Locale, (slug: string, heading: string) => string> = {
-  en: (slug, heading) =>
-    heading === slug
-      ? `${slug} — Claude Code & Codex Skill`
-      : `${slug}: ${heading} — Claude Code & Codex Skill`,
-  zh: (slug, heading) =>
-    heading === slug
-      ? `${slug} — Claude Code / Codex 技能`
-      : `${slug}：${heading} — Claude Code / Codex 技能`,
-  ja: (slug, heading) =>
-    heading === slug
-      ? `${slug} — Claude Code・Codex スキル`
-      : `${slug}：${heading} — Claude Code・Codex スキル`,
+const skillTitleTemplates: Record<Locale, (heading: string) => string> = {
+  en: (heading) => {
+    const withSkill = `${heading} — Claude Code & Codex Skill`;
+    if (!/\bskills?\b/i.test(heading) && withSkill.length <= 60) return withSkill;
+    return `${heading} — Claude Code & Codex`;
+  },
+  zh: (heading) => `${heading} — Claude Code / Codex 技能`,
+  ja: (heading) => `${heading} — Claude Code・Codex スキル`,
 };
 
 const skillDescriptionTemplates: Record<Locale, (summary: string) => string> = {
   en: (summary) => `${summary} Install via npx skills add.`,
-  zh: (summary) => `${summary}适用于 Claude Code / Codex，一行 npx 命令安装。`,
-  ja: (summary) => `${summary}Claude Code・Codex 対応、npx で導入可能。`,
+  zh: (summary) => `${summary}支持 Claude Code / Codex，npx 一行安装。`,
+  ja: (summary) => `${summary}Claude Code・Codex 対応、npx で導入。`,
 };
 
 export function getSkillSeo(skill: SkillRecord, locale: Locale): PageSeo {
   const heading = skillTitles[skill.slug]?.[locale] ?? skill.slug;
   return {
-    title: skillTitleTemplates[locale](skill.slug, heading),
+    title: skillTitleTemplates[locale](heading),
     description: skillDescriptionTemplates[locale](skill.displayDescription[locale]),
     ogType: "article",
     structuredData: [
@@ -84,37 +79,57 @@ export function getCategorySeo(category: string, locale: Locale): PageSeo {
   const metadata = categoryMetadata[category];
   const url = absolute(locale, `/categories/${category}`);
   const skills = skillsData.filter((skill) => skill.category === category);
+  const langTag = localeTags[locale];
+  const structuredData: JsonLdNode[] = [siteEntity(locale), {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: metadata.webTitle[locale],
+    description: metadata.webDescription[locale],
+    inLanguage: langTag,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: skills.length,
+      itemListElement: skills.map((skill, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: skillTitles[skill.slug]?.[locale] ?? skill.slug,
+        url: absolute(locale, `/skills/${skill.slug}`),
+      })),
+    },
+  }, {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Skills", item: absolute(locale) },
+      { "@type": "ListItem", position: 2, name: metadata.webTitle[locale], item: url },
+    ],
+  }];
+  const faqs = metadata.webFaqs?.[locale];
+  if (faqs && faqs.length > 0) {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: langTag,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
   return {
-    title: `${metadata.webTitle[locale]} | Claude Code & Codex`,
+    title: `${metadata.webTitle[locale]} — Claude Code & Codex`,
     description: metadata.webDescription[locale],
     ogType: "website",
-    structuredData: [siteEntity(locale), {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": `${url}#collection`,
-      url,
-      name: metadata.webTitle[locale],
-      description: metadata.webDescription[locale],
-      inLanguage: locale,
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: {
-        "@type": "ItemList",
-        numberOfItems: skills.length,
-        itemListElement: skills.map((skill, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: skillTitles[skill.slug]?.[locale] ?? skill.slug,
-          url: absolute(locale, `/skills/${skill.slug}`),
-        })),
-      },
-    }, {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Skills", item: absolute(locale) },
-        { "@type": "ListItem", position: 2, name: metadata.webTitle[locale], item: url },
-      ],
-    }],
+    structuredData,
   };
 }
 
@@ -130,7 +145,7 @@ function createHomeStructuredData(locale: Locale): JsonLdNode {
     url: absolute(locale),
     name: homeTitle(locale),
     description: ui[locale].siteDescription,
-    inLanguage: locale,
+    inLanguage: localeTags[locale],
     isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: {
       "@type": "ItemList",
@@ -151,7 +166,7 @@ function createFaqStructuredData(locale: Locale): JsonLdNode {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${absolute(locale)}#faq`,
-    inLanguage: locale,
+    inLanguage: localeTags[locale],
     isPartOf: { "@id": `${SITE_URL}/#website` },
     mainEntity: ui[locale].faq.map((item) => ({
       "@type": "Question",
@@ -171,9 +186,11 @@ function createSkillStructuredData(skill: SkillRecord, locale: Locale): JsonLdNo
     "@type": "TechArticle",
     "@id": `${url}#article`,
     url,
+    mainEntityOfPage: url,
     headline: skillTitles[skill.slug]?.[locale] ?? skill.slug,
     description: skill.displayDescription[locale],
-    inLanguage: locale,
+    image: new URL("/og-image.png", SITE_URL).href,
+    inLanguage: localeTags[locale],
     datePublished: skill.firstAdded,
     dateModified: skill.lastModified,
     author: { "@id": `${SITE_URL}/#publisher` },
@@ -224,13 +241,14 @@ function siteEntity(locale: Locale): JsonLdNode {
         "@id": `${SITE_URL}/#publisher`,
         name: "XingKaiXin",
         url: AUTHOR_SITE_URL,
+        sameAs: ["https://github.com/xingkaixin", SITE_REPO],
       },
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        inLanguage: locale,
+        inLanguage: localeTags[locale],
         publisher: { "@id": `${SITE_URL}/#publisher` },
       },
     ],

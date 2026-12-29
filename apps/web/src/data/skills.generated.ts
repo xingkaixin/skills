@@ -8,8 +8,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when designing, reviewing, or refactoring a command-line interface that AI agents will invoke — covers non-interactive execution, resource/command layering, unified verbs, output trimming for token budgets, idempotency, and self-correcting error messages. Trigger this when building a new CLI, wrapping an API as a CLI, or auditing an existing CLI for agent usability.",
     "displayDescription": {
       "en": "Design CLIs AI agents can drive: resource-verb layering, non-interactive defaults, lean output, and self-correcting errors.",
-      "zh": "把命令行设计成 agent 用得顺手的样子：资源与动词分层、非交互默认、精简输出省 token、错误消息能自我纠偏。",
-      "ja": "AI エージェントが扱える CLI を設計する。リソースと動詞の階層化、非対話デフォルト、トークンを節約する出力、リトライを導くエラーメッセージ。"
+      "zh": "设计 AI Agent 顺手的 CLI：资源动词分层、非交互默认、精简输出省 token、错误消息可自我纠偏。",
+      "ja": "AI エージェント向けの CLI を設計。リソース階層、非対話デフォルト、省トークン出力、自己修正を導くエラー設計。"
     },
     "category": "backend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -40,8 +40,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Analyzes article structure, identifies positions requiring visual aids, generates illustration prompts with Type × Style approach with an optional palette override. Outputs prompt files only — no image generation. Use when user asks to \"illustrate article\", \"add images\", \"generate images for article\", or \"为文章配图\".",
     "displayDescription": {
       "en": "Find where an article needs visuals and write image prompts by type, style, and palette, including diagrams and ink notes.",
-      "zh": "找出文章需要配图的位置，按信息类型、视觉风格和可选调色板生成绘图提示词，支持教学图解和墨线笔记风格。",
-      "ja": "記事で図解が必要な箇所を見つけ、情報タイプ、ビジュアルスタイル、任意の配色で画像プロンプトを作る。教育向け図解や黒インクのビジュアルノートにも対応。"
+      "zh": "找出文章需配图的位置，按类型、风格与调色板生成绘图提示词，支持教学图解和墨线笔记。",
+      "ja": "記事の図解箇所を特定し、情報タイプ・スタイル・配色で画像プロンプトを作成。図解や黒インク調に対応。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/jimliu/baoyu-skills",
@@ -56,8 +56,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when generating a changelog, bumping a version, or publishing a release for a project that maintains Chinese + English changelogs (CHANGELOG.md / CHANGELOG_zh.md / docs/zh + docs/en). Covers commit-range analysis, user-facing wording rules, single-source versioning per language stack (Python hatchling, Go ldflags, npm multi-platform, frontend package.json), tag/CI publishing, and recovery from partially failed releases.",
     "displayDescription": {
       "en": "Ship releases with Chinese and English changelogs in sync: commit analysis, version bumps per stack, and half-fail recovery.",
-      "zh": "以中文为源、英文为译，同步维护双语 changelog，并走完版本号更新、打 tag 发布，以及发布中途失败后的补救。",
-      "ja": "中国語を原文、英語を訳文として changelog を同期させ、バージョン更新からタグ公開、失敗したリリースの復旧までを通す。"
+      "zh": "同步维护中英文更新日志（Changelog），覆盖 commit 分析、多语言版本号更新、打 tag 发布与失败恢复。",
+      "ja": "中英の changelog を同期し、バージョン更新・タグ公開・リリース失敗時の復旧までを一貫して進める。"
     },
     "category": "ci",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -72,8 +72,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when deploying a site to Cloudflare or migrating one off Vercel — static sites to Pages, Next.js via vinext to Workers, full-stack apps to Workers with D1/KV/Durable Objects. Covers wrangler config split (dev/deploy/e2e), secret management, CI with artifact handoff and HOME-isolated wrangler E2E, analytics replacement, and a root-cause pitfall table (charset mojibake, assets-only worker 404, D1 migration naming, bundle guards).",
     "displayDescription": {
       "en": "Deploy or migrate sites to Cloudflare (Pages, Next.js via vinext, Workers with D1/KV) with wrangler splits and pitfall guides.",
-      "zh": "把站点搬上 Cloudflare：纯静态走 Pages，Next.js 走 vinext，带后端走 Workers 加 D1/KV，附 wrangler 配置拆分与踩坑根因表。",
-      "ja": "サイトを Cloudflare へ移す。静的サイトは Pages、Next.js は vinext、バックエンド込みは Workers と D1/KV。wrangler 設定の分割と落とし穴つき。"
+      "zh": "部署或从 Vercel 迁移到 Cloudflare（Pages、Next.js/vinext、Workers + D1/KV），含 wrangler 拆分与排坑表。",
+      "ja": "Cloudflare への移行・デプロイ（Pages、Next.js/vinext、Workers+D1/KV）。wrangler 分割と注意点つき。"
     },
     "category": "deploy",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -88,8 +88,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when reviewing a pull request, diff, or code change, or when giving feedback on someone else's code. Provides a layered review pass (design → call-sites → naming → run-it → verify) plus rules for what to skip, how to phrase feedback with Socratic questions, and when to say no.",
     "displayDescription": {
       "en": "Review diffs in layers (design, call sites, naming, then run it), plus what to skip and how to deliver tough feedback.",
-      "zh": "分层做 code review：先看设计，再看调用点，然后是命名，最后真的跑一遍。附带哪些该略过、难开口的意见怎么说。",
-      "ja": "差分を層ごとにレビューする。まず設計、次に呼び出し箇所、命名、そして実際に動かす。省くべき指摘と、言いにくい指摘の伝え方も。"
+      "zh": "分层做代码审查：设计、调用点、命名、实跑验证，附略过项与高质量评审意见写法。",
+      "ja": "設計・呼び出し箇所・命名・実行確認の順で差分をレビュー。省く指摘と伝え方の指針つき。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -104,8 +104,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when auditing a codebase and tracking improvement findings over time — writing numbered improvement-proposal documents with prioritized, evidence-backed findings, verifying findings read-only against current code before fixing (\"ground truth first\"), fixing one finding at a time with a verification gate, writing status back into the document, and raising test coverage with parallel per-module subagents.",
     "displayDescription": {
       "en": "Audit a codebase via numbered proposals: evidence-backed findings, read-only recheck before fixing, one fix at a time.",
-      "zh": "用编号提案文档承载代码库审查：写带证据的 findings，动手前只读核对是否仍成立，一次只修一条，改完回写状态。",
-      "ja": "番号付きの改善提案書でコードベース監査を回す。根拠付きの指摘、着手前の再確認、一件ずつの修正、状態の書き戻し。"
+      "zh": "用编号提案开展代码库审查：带证据记录问题、修复前核对现状、逐项修复验证并回写状态。",
+      "ja": "番号付き提案書でコードベースを監査。根拠付き指摘、着手前の再確認、1件ずつの修正と状態更新。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -120,8 +120,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when parsing, exporting, visualizing, or computing token/cost stats from local coding-agent session files (Codex rollout jsonl, Claude Code project jsonl, Kimi context/wire jsonl, OpenCode/zcode SQLite, Pi tree jsonl). Covers storage paths per agent, message schemas, assistant message ordering/dedup rules, a unified export schema, cache-aware cost calculation, and streaming-parse performance rules for 100-400MB files.",
     "displayDescription": {
       "en": "Parse local Codex, Claude Code, Kimi, OpenCode, and Pi session files: paths, schemas, unified export, and cache-aware cost.",
-      "zh": "解析各家 coding agent 的本地会话文件（Codex、Claude Code、Kimi、OpenCode、Pi）：存储路径、消息结构、统一导出格式与含缓存的成本计算。",
-      "ja": "各種 coding agent のローカルセッションを解析する。Codex や Claude Code などの保存先、メッセージ構造、統一エクスポート形式、キャッシュ込みのコスト計算。"
+      "zh": "解析 Codex、Claude Code、Kimi、OpenCode、Pi 本地会话文件：路径、消息结构、统一导出与缓存成本计算。",
+      "ja": "Codex・Claude Code 等のローカルセッション解析。保存先、構造、統一出力、キャッシュ込みコスト計算。"
     },
     "category": "backend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -136,8 +136,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Generates cover image prompts for articles with 5 dimensions (type, palette, rendering, text, mood) combining 11 color palettes and 8 rendering styles. Outputs a structured prompt file for downstream image generation. Use when user asks to \"generate cover image prompt\" or \"create cover prompt\".",
     "displayDescription": {
       "en": "Turn an article into a cover-image prompt across 11 palettes and 8 rendering styles, keeping color notes out of visible text.",
-      "zh": "把文章转成封面图提示词，调整类型、配色、渲染、文字和情绪。支持 11 种调色板和 8 种渲染风格，并约束颜色说明不作为图中文字出现。",
-      "ja": "記事から表紙画像のプロンプトを作り、タイプ、配色、描画、文字、ムードを調整する。11 種類の配色と 8 種類の描画スタイルに対応し、色指定が画像内の文字にならないよう指示する。"
+      "zh": "把文章转成封面图提示词，涵盖 11 种调色板与 8 种渲染风格，避免色号混入画面文字。",
+      "ja": "記事から表紙画像のプロンプトを作成。11種の配色と8種の描画スタイルに対応し、色指定の文字化を防ぐ。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/jimliu/baoyu-skills",
@@ -152,8 +152,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when writing an implementation plan that another session or agent will execute verbatim, or when executing such a plan. Enforces \"decision complete\" handoff: explore code before asking questions, split unknowns into discoverable facts vs user preferences, an eight-section plan template (conclusion-first summary, root cause with file:line evidence, confirmed decisions, minimal-change steps, interface changes, tests, explicit assumptions), and an execute-side verify-before-edit protocol.",
     "displayDescription": {
       "en": "Write an implementation plan any agent can run without asking: explore first, separate facts from choices, state assumptions.",
-      "zh": "写出别人拿来就能直接执行、不必再做决策的实施计划：先查代码再提问，区分可查证的事实与用户偏好，把假设全部写明。",
-      "ja": "他のエージェントが判断を挟まず実行できる実装計画を書く。聞く前に調べ、確認できる事実と好みの問題を分け、前提をすべて明示する。"
+      "zh": "写出 Agent 可直接照搬执行的开发计划：先查代码、区分事实与偏好，并写明所有假设。",
+      "ja": "エージェントが迷わず実行できる実装計画を書く。事前調査、事実と好みの分離、前提の明示を徹底。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -168,8 +168,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when generating multi-screen UI with an AI coding agent (Claude Code, Cursor) and the screens come out visually inconsistent — different blues, radii, spacing per screen. Provides a workflow that turns a design system into a reusable *input contract* so every screen references one source of truth instead of guessing pixel-by-pixel. Trigger when building more than one screen, a dashboard, or any product where visual coherence across screens matters.",
     "displayDescription": {
       "en": "Stop AI screens from inventing a new blue every time. Feed the agent a design system as a token contract instead of pixels.",
-      "zh": "让 AI 生成的每一屏不再各自发明一种蓝。把设计系统作为 token 契约喂给它，而不是每次重新描述像素。",
-      "ja": "AI が画面ごとに違う青を発明するのを止める。毎回ピクセルを説明する代わりに、デザインシステムをトークン契約として渡す。"
+      "zh": "把设计系统作为 token 契约喂给 AI，避免每屏样式漂移，保持多页面 UI 视觉一致。",
+      "ja": "デザインシステムをトークン契約として AI に渡し、画面ごとの色・余白ブレを防いで UI を統一する。"
     },
     "category": "design",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -184,8 +184,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when packaging, signing, notarizing, or securing an Electron desktop app — electron-vite + electron-builder monorepo setup, macOS Developer ID signing and notarization pitfalls (identity naming, timestamp slowness, Team API keys), CI/local build split, and secret storage architecture (safeStorage/Keychain, main-process-only secrets, SQLite is not a secret store).",
     "displayDescription": {
       "en": "Package, sign, and notarize an Electron app for distribution outside the store, keeping credentials in a real secret store.",
-      "zh": "把 Electron 应用打包、签名、公证，做站外分发，并把密钥放进真正的密钥存储里——不是 SQLite。",
-      "ja": "Electron アプリをパッケージ化し、署名と公証を経てストア外配布する。秘密情報は SQLite ではなく然るべき保管先へ。"
+      "zh": "完成 Electron 应用打包、macOS 签名公证与站外分发，并用系统密钥链安全存储凭据。",
+      "ja": "Electron アプリのパッケージ化・署名・公証とストア外配布。認証情報は安全な秘密保管先へ。"
     },
     "category": "desktop",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -200,8 +200,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when translating English prose into Chinese and the goal is natural, readable Chinese rather than literal word-for-word output. Applies the 信/达/雅 (faithful/fluent/elegant) framework with concrete transformation rules for sentence restructuring, register, and de-translationese. Do not use for code, terse UI strings, or technical reference tables where literal precision matters more than flow.",
     "displayDescription": {
       "en": "Translate English prose into natural Chinese using the faithful/fluent/elegant framework and rules to cut translationese.",
-      "zh": "把英文译成读起来像中文原生写作的中文：以信达雅为判准，配一套消除翻译腔的具体改写规则。",
-      "ja": "英文を、もともと中国語で書かれたように読める中国語に訳す。信・達・雅を基準に、翻訳調を消す具体的な書き換え規則を添えて。"
+      "zh": "以信达雅为标准将英文译为地道中文，内置一套消除翻译腔的具体句式改写规则。",
+      "ja": "信・達・雅の基準と翻訳調を消す書き換え規則で、英文を自然な中国語に翻訳する。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -216,8 +216,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when writing, reviewing, or suggesting an error message, toast, failure state, or empty/exception copy in any product, UI, or code. Applies the four anti-patterns to avoid and five principles to follow, distinguishes generic vs. unclear failures, and scores each message against a nine-point checklist.",
     "displayDescription": {
       "en": "Write error messages that explain what happened, why, and how to fix it, with four anti-patterns and a nine-point check.",
-      "zh": "写出能回答「发生了什么、为什么、怎么办」的错误消息：四个要避开的反模式，加一份九点自查清单。",
-      "ja": "何が起きたか、なぜか、どう直すかに答えるエラーメッセージを書く。避けるべき四つのアンチパターンと九項目のチェックつき。"
+      "zh": "写出说清「发生什么、为什么、怎么办」的错误提示：4 类反模式与 9 点自查清单。",
+      "ja": "原因と対処法が伝わるエラーメッセージを書く。4つのアンチパターンと9項目チェックつき。"
     },
     "category": "design",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -232,8 +232,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when a frontend must handle large files or streaming data — 50-300MB JSONL parsing, huge document rendering, LLM streaming UIs. Covers benchmark-driven optimization (append-only worker buffers, incremental aggregation, virtual-list/observer conflicts), a first-principles WASM adoption test, streaming UI protocols (init/append chart deltas, stable component references, single in-progress view), and known runtime pitfalls (Bun idleTimeout).",
     "displayDescription": {
       "en": "Keep frontends fast on 50-300MB files and streams: benchmarked fixes for O(n²) batching, full recomputes, and virtual lists.",
-      "zh": "让前端扛住 50–300MB 大文件与流式数据：以 benchmark 驱动，解掉 O(n²) 批次合并、全量重派生、虚拟列表冲突这几类根因。",
-      "ja": "50〜300MB のファイルやストリーミングデータに耐えるフロントエンドにする。ベンチマーク駆動で二乗のバッチ結合や全再計算を潰す。"
+      "zh": "应对 50–300MB 大文件与流式渲染：benchmark 驱动排查 O(n²) 合并、全量重算与虚拟列表瓶颈。",
+      "ja": "50〜300MB のファイルやストリーム描画を高速化。ベンチマーク駆動で O(n²) 結合や再計算を解消。"
     },
     "category": "frontend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -264,8 +264,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when building on-device visual recognition on iOS — camera viewfinder capture, Vision foreground segmentation (VNGenerateForegroundInstanceMaskRequest), color/classification pipelines, CoreML/LiteRT model evaluation on Mac, and synthetic (AI-generated) datasets for indie developers without real data. Covers WYSIWYG crop geometry, per-instance mask selection, evaluation-set design, distillation-based training routes, and model/privacy boundaries.",
     "displayDescription": {
       "en": "Build on-device iOS vision recognition: viewfinder crop math, Vision foreground masks, classification, and synthetic evals.",
-      "zh": "在 iOS 上做端侧视觉识别：取景框裁切的几何映射、Vision 前景分割、分类与主色，以及用合成数据评估模型。",
-      "ja": "iOS で端末内の画像認識を作る。ファインダーの切り出し幾何、Vision の前景分割、分類と主要色、合成データでのモデル評価。"
+      "zh": "iOS 端侧视觉识别：取景框裁切映射、Vision 前景分割、分类主色提取与合成数据评估。",
+      "ja": "iOS 端末内画像認識の実装。切り出し幾何、Vision 前景分割、分類と主要色、合成データ評価。"
     },
     "category": "ios",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -280,8 +280,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when building iOS recording features that integrate with Live Activities (Dynamic Island), the Action Button (App Intents), background audio, or realtime ASR over WebSocket. Covers the hard iOS boundaries (first mic activation must be foreground, Action Button assignment is unreadable, Live Activity is not a streaming channel), an intent state machine with audioSessionPrimed fallback, Dynamic Island debugging, and two ASR protocol paradigms (OpenAI-Realtime JSON vs binary frame).",
     "displayDescription": {
       "en": "Integrate iOS recording with Live Activities, Action Button, and background audio, built around four hard platform limits.",
-      "zh": "把 iOS 录音接进灵动岛、Action Button 与后台录音：先认清四条决定整个产品设计的系统硬边界。",
-      "ja": "iOS の録音を Live Activity、アクションボタン、バックグラウンド再生につなぐ。設計全体を左右する四つの制約から始める。"
+      "zh": "将 iOS 录音接入灵动岛、Action Button 与后台音频，绕开 4 条决定架构的系统硬边界。",
+      "ja": "iOS 録音を Live Activity・アクションボタン・バックグラウンド再生へ連携。4つのOS制約を整理。"
     },
     "category": "ios",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -296,8 +296,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when building WidgetKit extensions or shipping an iOS app to the App Store — App Group data sharing (widgets cannot rely on the main app bundle), timeline/config refresh pitfalls, simulator-vs-device icon debugging, Info.plist encryption exemption (ITSAppUsesNonExemptEncryption in every bundle), TestFlight flow, screenshot rules (no fake status bars), review-rejection root-cause analysis (Kids Category, 2.3.10, 5.1.1 BYOK disclosure), and localization via system settings.",
     "displayDescription": {
       "en": "Ship a WidgetKit extension through App Review: App Group sharing, refresh pitfalls, encryption flags, and rejection lessons.",
-      "zh": "做 WidgetKit 扩展并把 App 送过审：App Group 数据共享、刷新的坑、加密豁免声明，以及真实被拒案例的根因。",
-      "ja": "WidgetKit 拡張を作り、審査を通す。App Group によるデータ共有、更新の落とし穴、暗号化の申告、実際のリジェクト事例の分析。"
+      "zh": "WidgetKit 扩展开发与 App Store 过审指南：App Group 共享、刷新排坑、加密豁免与被拒案例。",
+      "ja": "WidgetKit 拡張と App Store 審査対策。App Group 共有、更新の罠、暗号化申告、リジェクト事例。"
     },
     "category": "ios",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -312,8 +312,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when working through a backlog of issues one by one — picking up an issue, refining its design, implementing, opening a PR, updating issue status after merge, and moving to the next. Covers local file-based .issues/ trackers (meta.yaml, status-as-directory), design-confirm-implement loops, branch/commit conventions, draft PRs with CI follow-up, and parallelizing independent issues with subagents.",
     "displayDescription": {
       "en": "Work a backlog end to end: pick an issue, settle design, implement, open the PR, update status on merge, and repeat.",
-      "zh": "把 backlog 一条条走完：领取 issue、敲定设计、实现、提 PR、合并后更新状态，然后继续下一条。",
-      "ja": "バックログを一件ずつ回す。issue を取り、設計を固め、実装し、PR を出し、マージ後に状態を更新して次へ進む。"
+      "zh": "端到端推进 backlog：认领 issue、敲定设计、实现提 PR、合并更新状态，循环执行。",
+      "ja": "バックログを一貫処理。issue 取得、設計確定、実装・PR 作成、マージ後の状態更新まで回す。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -328,8 +328,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Local Markdown issue tracking system for managing feature requests, bugs, and version iterations within project repositories. Use when the user says \"创建 issue\", \"新建需求\", \"建 bug\", \"issue\", \"需求跟踪\", \"版本迭代\", \"milestone\", \"里程碑\", \"看板\", \"issue 状态\", \"关联 PR\", \"更新进度\", \"归档\", \"backlog\", or wants to create, update, query, move, or visualize issues stored in the local .issues/ directory. Also trigger when the user asks to generate an HTML view of an issue, check PR status, move issues between milestones or status lanes, initialize issue tracking for a project, or produce a summary of current iteration progress. Trigger even if the user just says \"开个 issue\" or references an issue ID like \"RD-400\".",
     "displayDescription": {
       "en": "Track issues in repo Markdown (milestones, status lanes, PR links, and an HTML board) without Linear or GitHub Issues.",
-      "zh": "用仓库内的 Markdown 管理 issue：里程碑、状态泳道、PR 关联、HTML 看板，不依赖 Linear 或 GitHub Issues。",
-      "ja": "リポジトリ内の Markdown で issue を管理する。マイルストーン、ステータス区分、PR 紐付け、HTML ボード。外部サービスは不要。"
+      "zh": "用仓库内 Markdown 管需求与缺陷：里程碑、状态泳道、PR 关联与 HTML 看板，零外部依赖。",
+      "ja": "リポジトリ内 Markdown で課題管理。マイルストーン・状態区分・PR 紐付け・HTML ボード対応。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -344,8 +344,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Write KLIP (Kevin's Lightweight Improvement Proposal) documents for Fin-Agent and related projects. Use when user says \"写klip\", \"klip\", \"KLIP\",\"improvement proposal\", \"设计文档\", \"技术方案\", \"RFC\", \"proposal\",or wants to produce a structured technical design/evaluation/migration document for a software project. Also trigger when user asks to document a technical decision, evaluate a technology migration, design a new feature, or review codebase optimization opportunities.",
     "displayDescription": {
       "en": "Write a KLIP: a structured technical design doc carrying one decision from motivation through to acceptance criteria.",
-      "zh": "撰写 KLIP：一种结构化技术设计文档，把一个技术决策从背景动机一路写到验收标准。",
-      "ja": "KLIP を書く。技術的な意思決定を、背景と動機から受け入れ基準まで一貫して記述する構造化された設計文書。"
+      "zh": "撰写 KLIP 结构化技术设计文档，把单一决策从背景动机完整写到验收标准。",
+      "ja": "KLIP を書く。技術的意思決定を背景・動機から受け入れ基準まで一貫してまとめる設計書。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -360,8 +360,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when organizing a monorepo, splitting a single repo into packages, evaluating an architecture migration, or reviewing structural decisions. Covers the layered apps/packages paradigm (single contract layer, one-way dependency DAG, bottom-up extraction order), ten recurring architecture principles (single data source with no fallback forks, execution-location correctness, cost-vs-pain gating for rewrites), named anti-patterns, and native-module/packaging pitfalls.",
     "displayDescription": {
       "en": "Keep a monorepo clean: a one-way dependency graph over apps and packages, ten core principles, and key anti-patterns.",
-      "zh": "把 monorepo 组织成不会失控的样子：apps 与 packages 之上的单向依赖图、十条反复出现的原则，以及值得命名的反模式。",
-      "ja": "崩れない monorepo の組み方。apps と packages にまたがる一方向の依存グラフ、繰り返し現れる十の原則、名前を付けるべきアンチパターン。"
+      "zh": "保持 monorepo 整洁可控：apps/packages 单向依赖图、10 条架构原则与常见反模式清单。",
+      "ja": "崩れない monorepo 設計。apps/packages の単方向依存グラフ、10の原則、主なアンチパターン。"
     },
     "category": "backend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -376,8 +376,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when deciding where React state should live or planning a state-management migration — useState vs useRef vs useMemo vs Context vs Zustand vs React Query. Provides a decision tree, a useRef semantic classification (most refs should NOT migrate), Zustand/React Query responsibility boundaries, progressive migration strategy, and persist-based draft state patterns.",
     "displayDescription": {
       "en": "Choose where React state belongs via a decision tree: useState, useRef, useMemo, Context, Zustand, or React Query.",
-      "zh": "按语义给每份 React 状态找对归属：useState、useRef、useMemo、Context、Zustand 还是 React Query，用决策树而不是惯性。",
-      "ja": "React の状態をどこに置くかを決める。useState、useRef、useMemo、Context、Zustand、React Query を、習慣ではなく決定木で選ぶ。"
+      "zh": "用决策树选对 React 状态归属：useState、useRef、useMemo、Context、Zustand 与 React Query。",
+      "ja": "React 状態の配置を決定木で選ぶ。useState・useRef・Context・Zustand・React Query の使い分け。"
     },
     "category": "frontend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -392,8 +392,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Save the Cat 方法论改编的 AI 辅助开发类公众号写作自检清单。用于从选题到发布前的全流程写作辅助——选题打磨、标题测试、开场钩子、Beat Sheet 结构检查、论点锋利度审视、快评结构、发布前精简。只要用户提到\"公众号文章\"\"快评\"\"技术写作\"\"选题\"\"标题\"\"开头不够抓人\"\"文章平淡\"\"审稿\"\"改稿\"\"发布前看看\"这类词，或者贴出一段草稿/半成品让你看看，就触发这个 skill。凯哥（Kevin）写 AI 开发类内容时用这套方法，对\"正确但无聊\"\"万金油结尾\"\"泛泛而谈\"零容忍。",
     "displayDescription": {
       "en": "Save the Cat checklist for tech writing: sharpen the topic, test the headline, fix flat openings, and cut before publishing.",
-      "zh": "改编自 Save the Cat 的技术写作自检清单：打磨选题、测试标题、救活平淡的开场，发布前再砍一刀。",
-      "ja": "Save the Cat を技術記事向けに翻案したチェックリスト。題材を絞り、見出しを試し、退屈な冒頭を直し、公開前に削る。"
+      "zh": "Save the Cat 技术写作自检清单：打磨选题、测试标题、改写平淡开场，发布前精简收束。",
+      "ja": "Save the Cat 流の技術記事チェックリスト。題材絞り、見出し検証、冒頭改善、公開前の削減。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -408,8 +408,8 @@ export const skillsData: SkillRecord[] = [
     "description": "使用本仓库的 ds CLI + Python 生成稳定结构的 A 股数据报告。只要用户想“给一个股票名称/代码生成报告”“批量前先验证单个标的报告流程”“按当前仓库固定模板重跑报告”，就应该使用这个 skill，即使用户没有明确提到 skill 名称。默认依赖本地 `ds` 已安装并登录、`python3` 可用。",
     "displayDescription": {
       "en": "Generate a fixed-format HTML report for a single A-share stock through this repository's ds CLI data pipeline.",
-      "zh": "给定一只 A 股标的，走本仓库的 ds CLI 采集链路拉数，生成统一版式的 HTML 报告。",
-      "ja": "A 株の銘柄を一つ指定し、このリポジトリの ds CLI のデータ取得経路を通して、定型の HTML レポートを生成する。"
+      "zh": "给定 A 股标的，通过 ds CLI 采集财务与行情数据，生成固定版式的 HTML 股票研究报告。",
+      "ja": "A 株銘柄を指定し、ds CLI 経由でデータ取得して定型 HTML の株式調査レポートを生成。"
     },
     "category": "finance",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -424,8 +424,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when building a macOS menu-bar (tray) app with Tauri v2, especially one that observes external CLI agents via hooks — covers native window layering with objc2 (transparent windows, NSStatusWindowLevel, flipped coordinates), Unix-socket IPC from hook bridge binaries, multi-agent event normalization, and non-intrusive interaction design.",
     "displayDescription": {
       "en": "Build a macOS Tauri v2 menu-bar app watching coding agents: objc2 window layering, Unix-socket hooks, and unified events.",
-      "zh": "用 Tauri v2 做 macOS 菜单栏应用，并监听外部 coding agent：经 objc2 处理原生窗口层级，用 Unix socket 桥接 hook，统一多 agent 事件。",
-      "ja": "Tauri v2 で macOS のメニューバーアプリを作り、外部の coding agent を監視する。objc2 によるウィンドウ階層、Unix ソケット連携、イベント正規化。"
+      "zh": "用 Tauri v2 开发 macOS 菜单栏 Agent 监控应用：objc2 窗口层级、Unix socket hook 与事件归一化。",
+      "ja": "Tauri v2 で macOS メニューバー監視アプリを構築。objc2 階層制御、Unix ソケット連携、イベント統合。"
     },
     "category": "desktop",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -440,8 +440,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when bootstrapping a new project or aligning an existing one to house conventions — frontend/fullstack (bun+vite+react+tailwind v4+shadcn+oxlint/oxfmt), browser extensions (WXT/MV3), Python CLI (uv+hatchling+Typer+just), Go CLI (mise+golangci-lint+just). Provides drop-in config templates, script naming conventions per stack, icon/zip pipelines, and the concise AGENTS.md format (readable in one minute).",
     "displayDescription": {
       "en": "Bootstrap projects on house conventions across web, browser extension, Python CLI, and Go CLI with drop-in configs.",
-      "zh": "按既定惯例初始化新项目：Web、浏览器插件、Python CLI、Go CLI 四条技术栈主线，配可直接拷贝的配置与脚本命名。",
-      "ja": "決めごとに沿って新規プロジェクトを立ち上げる。Web、ブラウザ拡張、Python CLI、Go CLI の四系統に、そのまま使える設定とスクリプト命名。"
+      "zh": "初始化 Web、浏览器插件、Python CLI、Go CLI 四类技术栈项目，附开箱即用配置与脚本约定。",
+      "ja": "Web・ブラウザ拡張・Python/Go CLI の新規構築テンプレート。そのまま使える設定とスクリプト規約つき。"
     },
     "category": "backend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -456,8 +456,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when analyzing a long-form article, podcast transcript, talk, paper, or a complex decision in depth — and a flat summary is not enough. Runs the source through three deliberate lenses (Challenger, Builder, Practitioner) to surface weaknesses, extensions, and actionable takeaways. Do not use for quick factual lookups, short texts, or when the user only wants a plain summary.",
     "displayDescription": {
       "en": "Read long articles or talks through three lenses (Challenger, Builder, Practitioner) instead of a flat summary.",
-      "zh": "读长文或演讲时不做平铺总结，而是依次戴上挑战者、建设者、实践者三副眼镜，对同一批观点做三重加工。",
-      "ja": "長文や講演を要約で終わらせず、挑戦者・構築者・実践者という三つの視点を順に通して読み解く。"
+      "zh": "用挑战者、建设者、实践者三重透镜精读长文与演讲，取代浮于表面的平铺摘要。",
+      "ja": "長文や講演を挑戦者・構築者・実践者の3視点で精読し、平板な要約を超える洞察を引き出す。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -472,8 +472,8 @@ export const skillsData: SkillRecord[] = [
     "description": "去除中文写作中的 AI 腔：扫描 30 个固定模式并改写，保留原意与语气。Use for /unslop-zh、'去 AI 腔'、'把这段过一遍 unslop'。",
     "displayDescription": {
       "en": "Remove AI tells from Chinese prose: scan 30 fixed patterns, from buzzwords to dash overuse, and rewrite in the original voice.",
-      "zh": "去掉中文文本里的 AI 腔：按 30 条固定规则扫描黑话动词、欧化句式、破折号滥用等痕迹，再保留原意与语气改写。",
-      "ja": "中国語の文章から AI っぽさを消す。流行語の動詞、欧化した文法、ダッシュの多用など 30 の定型パターンを洗い出し、元の意味と語調のまま書き直す。"
+      "zh": "去除中文文本 AI 腔：按 30 条规则扫描黑话动词、欧化句式与破折号滥用，保留原意与语气改写。",
+      "ja": "中国語テキストの AI 調を除去。30の定型パターンを検出し、元の意味と語調を保って書き直す。"
     },
     "category": "writing",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -488,8 +488,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Apply modern Go syntax guidelines based on project's Go version. Use when user ask for modern Go code guidelines.",
     "displayDescription": {
       "en": "Write Go for your project's target version, using stdlib slices, maps, and cmp instead of the legacy patterns they replaced.",
-      "zh": "按项目实际的 Go 版本写代码：该用 slices、maps、cmp 的地方就别再写老写法，也不越级用更新版本的特性。",
-      "ja": "プロジェクトが対象とする Go のバージョンに合わせて書く。slices や maps、cmp を使い、置き換えられた古い書き方は避ける。"
+      "zh": "按目标 Go 版本写现代代码：优先用标准库 slices、maps、cmp 替代过时写法，不越级用高版本特性。",
+      "ja": "対象 Go バージョンに合わせて slices・maps・cmp 等の標準機能を使い、古い書き方を刷新する。"
     },
     "category": "backend",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -504,8 +504,8 @@ export const skillsData: SkillRecord[] = [
     "description": "设计、修改或评审 UI、网页、海报、演示稿和文档的视觉层级、分组、对齐、字体与配色。根据《写给大家看的设计书》把视觉原则转为具体布局决策，并检查实际成品。适用于页面杂乱、重点不清、图文脱节、字体冲突或跨页面不一致；不替代用户研究、交互逻辑或现有设计系统。",
     "displayDescription": {
       "en": "Apply grouping, alignment, contrast, typography, and color to UIs, posters, slides, and docs, then inspect and refine.",
-      "zh": "将分组、对齐、重复、对比、字体与配色用于界面、海报、演示稿和文档，并检查实际成品，修正层级与布局问题。",
-      "ja": "グループ化、整列、反復、コントラスト、書体、配色を UI、ポスター、スライド、文書に適用し、実際の仕上がりを確認して階層とレイアウトを改善する。"
+      "zh": "用分组、对齐、对比、字体与配色评审 UI、网页、海报和文档，检查成品并修正层级问题。",
+      "ja": "グループ化・整列・対比・書体・配色で UI や資料を設計し、仕上がりの階層とレイアウトを改善。"
     },
     "category": "design",
     "sourceRepo": "https://github.com/xingkaixin/skills",
@@ -520,8 +520,8 @@ export const skillsData: SkillRecord[] = [
     "description": "Use when creating, rewriting, reviewing, or testing an agent skill (a SKILL.md package for Claude Code, Codex, or any agent) — covers picking the skill type, writing directive instructions, engineering the description as a routing contract, splitting deterministic work into scripts, and building an eval harness to verify it. Trigger when someone says \"write a skill\", \"improve this skill\", \"why doesn't my skill trigger\", \"test/eval this skill\", or is designing reusable operational workflows for an agent.",
     "displayDescription": {
       "en": "Build an agent skill that triggers and delivers: pick the type, write directive steps, tune description routing, and eval.",
-      "zh": "写出真的会被触发、也真的有产出的 agent skill：选类型、写指令式正文、把 description 当路由契约来设计，最后做评估验证。",
-      "ja": "確実に呼び出され、成果を出す agent skill を作る。種類を選び、指示型の本文を書き、description をルーティング契約として設計し、評価する。"
+      "zh": "编写高触发、有产出的 Agent Skill：选类型、写指令步骤、打磨路由描述并做评估验证。",
+      "ja": "確実に発火し成果を出す Agent Skill を設計。種類選定、指示文、ルーティング記述と評価まで網羅。"
     },
     "category": "workflow",
     "sourceRepo": "https://github.com/xingkaixin/skills",
