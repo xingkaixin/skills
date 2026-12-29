@@ -19,7 +19,18 @@ await writeFile(new URL("worker.config.json", worker), JSON.stringify({
   assets: {
     htmlHandling: "drop-trailing-slash",
     notFoundHandling: "404-page",
-    runWorkerFirst: ["/", "/skills/*", "/zh", "/zh/skills/*", "/ja", "/ja/skills/*", "/.well-known/api-catalog"],
+    runWorkerFirst: [
+      "/",
+      "/skills/*",
+      "/categories/*",
+      "/zh",
+      "/zh/skills/*",
+      "/zh/categories/*",
+      "/ja",
+      "/ja/skills/*",
+      "/ja/categories/*",
+      "/.well-known/api-catalog",
+    ],
   },
   env: { ASSETS: { type: "assets" }, VERSION: { type: "version-metadata" } },
   manifest: {

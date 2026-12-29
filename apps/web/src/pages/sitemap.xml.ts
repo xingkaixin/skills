@@ -16,14 +16,29 @@ export const GET: APIRoute = () =>
     },
   });
 
+function latestDate(dates: string[]): string {
+  return dates.reduce((latest, current) => (current > latest ? current : latest), "");
+}
+
 function renderSitemap(): string {
-  const paths = [
-    "/",
-    ...skillCategories.map((category) => `/categories/${category}`),
-    ...skillsData.map((skill) => `/skills/${skill.slug}`),
+  const siteLastmod = latestDate(skillsData.map((skill) => skill.lastModified));
+  const entries = [
+    { path: "/", lastmod: siteLastmod },
+    ...skillCategories.map((category) => ({
+      path: `/categories/${category}`,
+      lastmod: latestDate(
+        skillsData
+          .filter((skill) => skill.category === category)
+          .map((skill) => skill.lastModified),
+      ),
+    })),
+    ...skillsData.map((skill) => ({
+      path: `/skills/${skill.slug}`,
+      lastmod: skill.lastModified,
+    })),
   ];
-  const urls = paths.flatMap((path) =>
-    LOCALES.map((locale) => sitemapUrl(path, locale)),
+  const urls = entries.flatMap(({ path, lastmod }) =>
+    LOCALES.map((locale) => sitemapUrl(path, locale, lastmod)),
   );
 
   return [
@@ -35,7 +50,7 @@ function renderSitemap(): string {
   ].join("\n");
 }
 
-function sitemapUrl(path: string, locale: Locale): string {
+function sitemapUrl(path: string, locale: Locale, lastmod: string): string {
   const alternates = [
     ...LOCALES.map((alternate) =>
       alternateLink(localeTags[alternate], absolute(path, alternate)),
@@ -46,6 +61,7 @@ function sitemapUrl(path: string, locale: Locale): string {
   return [
     "  <url>",
     `    <loc>${escapeXml(absolute(path, locale))}</loc>`,
+    ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
     ...alternates,
     "  </url>",
   ].join("\n");

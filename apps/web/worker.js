@@ -4,11 +4,36 @@ const discoveryLinks = [
   '</api-docs.md>; rel="service-doc"; type="text/markdown"',
 ].join(", ");
 
-const PAGE_PATTERN = /^(\/|\/(zh|ja)|(?:\/(zh|ja))?\/skills\/[^/]+)$/;
+const PAGE_PATTERN = /^(\/|\/(zh|ja)|(?:\/(zh|ja))?\/(?:skills|categories)\/[^/]+)$/;
 // `private` keeps Cloudflare's default URL-only CDN cache from mixing Accept
 // variants, while max-age + SWR enables BFCache and instant repeat navigations.
 const PAGE_CACHE_CONTROL = "private, max-age=60, stale-while-revalidate=600";
 const EDGE_CACHE_CONTROL = "public, max-age=300";
+
+const LEGACY_REDIRECTS = {
+  "/skills/react-view-transitions": "/categories/frontend",
+  "/skills/modular-go": "/skills/use-modern-go",
+};
+
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+};
+
+function applySecurityHeaders(headers) {
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    headers.set(name, value);
+  }
+}
+
+function resolveLegacyRedirect(path) {
+  const match = path.match(/^(\/(?:zh|ja))?(\/skills\/[^/]+)$/);
+  if (!match) return null;
+  const [, localePrefix = "", skillPath] = match;
+  const target = LEGACY_REDIRECTS[skillPath];
+  return target ? `${localePrefix}${target}` : null;
+}
 
 export function prefersMarkdown(accept = "") {
   if (!accept || !accept.toLowerCase().includes("text/markdown")) return false;
@@ -25,12 +50,17 @@ export function prefersMarkdown(accept = "") {
 
 function withVariantHeaders(source, method, isPage, isMarkdown) {
   const response = new Response(method === "HEAD" ? null : source.body, source);
+  applySecurityHeaders(response.headers);
   response.headers.set("Link", discoveryLinks);
   if (isPage) {
-    response.headers.set("Vary", "Accept");
-    response.headers.set("Cache-Control", PAGE_CACHE_CONTROL);
-    if (isMarkdown && response.status === 200) {
-      response.headers.set("Content-Type", "text/markdown; charset=utf-8");
+    if (response.status === 200) {
+      response.headers.set("Vary", "Accept");
+      response.headers.set("Cache-Control", PAGE_CACHE_CONTROL);
+      if (isMarkdown) {
+        response.headers.set("Content-Type", "text/markdown; charset=utf-8");
+      }
+    } else if (response.status >= 400) {
+      response.headers.set("Cache-Control", "no-store");
     }
   } else if (response.status === 200) {
     response.headers.set("Content-Type", 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"');
@@ -57,6 +87,16 @@ export default {
     const readable = request.method === "GET" || request.method === "HEAD";
     if (!readable || (!isPage && path !== "/.well-known/api-catalog")) {
       return env.ASSETS.fetch(request);
+    }
+
+    const legacyTarget = isPage ? resolveLegacyRedirect(path) : null;
+    if (legacyTarget) {
+      const headers = new Headers({
+        Location: new URL(legacyTarget, url.origin).href,
+        "Cache-Control": "public, max-age=86400",
+      });
+      applySecurityHeaders(headers);
+      return new Response(null, { status: 301, headers });
     }
 
     const wantMarkdown = isPage && prefersMarkdown(request.headers.get("Accept") ?? "");
