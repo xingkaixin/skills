@@ -70,15 +70,17 @@ const { skill: labels, home, header, catalog } = strings;
 const suffix = locale === "en" ? title.split(" ").at(-1)! : title.slice(-2);
 const catalogHref = localeHref(locale) + "#skills";
 const pageUrl = new URL(localeHref(locale, path), SITE_URL).href;
-const sources = import.meta.glob<string>("../../../../../../skills/*/*/SKILL.md", {
-  query: "?raw", import: "default", eager: true,
-});
-const source = sources[`../../../../../../skills/${skill.category}/${skill.slug}/SKILL.md`];
 const install = { locale, slug: skill.slug, text: installCommand };
 const share = { locale, text: pageUrl };
 const bodyLanguageNote = localeTags[locale] === skill.contentLanguage ? null
   : skill.contentLanguage === "zh-CN" ? labels.writtenInChinese : labels.writtenInEnglish;
 const zhHref = skill.contentLanguage === "zh-CN" && locale !== "zh" ? localeHref("zh", path) : null;
+const descHasCjk = /[\u3040-\u30ff\u3400-\u9fff]/.test(skill.description);
+const localizedGuide =
+  ((locale === "en" && !descHasCjk) || (locale === "zh" && descHasCjk)) &&
+  skill.description.length > skill.displayDescription[locale].length + 20
+    ? skill.description
+    : null;
 ---
 <BaseLayout locale={locale} path={path} title={seo.title} description={seo.description}
   ogType={seo.ogType} structuredData={seo.structuredData}>
@@ -153,6 +155,12 @@ const zhHref = skill.contentLanguage === "zh-CN" && locale !== "zh" ? localeHref
           </div>
           <SkillAction action="copyFile" locale={locale} />
         </div>
+        {localizedGuide && (
+          <section id="whenToUse" aria-labelledby="when-to-use-heading">
+            <h2 id="when-to-use-heading">{labels.whenToUse}</h2>
+            <p>{localizedGuide}</p>
+          </section>
+        )}
         {bodyLanguageNote && (
           <p id="languageNote">
             {bodyLanguageNote}{zhHref && <>{" "}<a href={zhHref} hreflang="zh-CN">{labels.viewChinesePage}</a></>}
@@ -160,7 +168,13 @@ const zhHref = skill.contentLanguage === "zh-CN" && locale !== "zh" ? localeHref
         )}
         <div lang={skill.contentLanguage}>
           <SkillProse html={body} locale={locale} />
-          <pre id="source-file" hidden>{source}</pre>
+          <pre
+            id="source-file"
+            data-source-url={`/raw/skills/${skill.slug}.md`}
+            data-loading={labels.loadingSource}
+            data-error={labels.loadSourceFailed}
+            hidden
+          ></pre>
         </div>
       </div>
       <aside>
@@ -208,12 +222,7 @@ const zhHref = skill.contentLanguage === "zh-CN" && locale !== "zh" ? localeHref
       <input id="query" type="search" placeholder={header.searchSkills} aria-label={header.searchSkills} autocomplete="off" autofocus />
       <button data-close aria-label={header.closeSearch}><Icon svg={close} /></button>
     </div>
-    <div id="results">
-      {skillsData.map(item => (
-        <a href={localeHref(locale, `/skills/${item.slug}`)} data-search={Object.values(skillTitles[item.slug] ?? {}).join(" ") + " " + item.displayDescription[locale]}>
-          <strong>{skillTitles[item.slug]?.[locale] ?? item.slug}</strong><small>{item.slug}</small>
-        </a>
-      ))}
+    <div id="results" data-finder-locale={locale}>
       <p hidden>{catalog.empty}</p>
     </div>
   </dialog>

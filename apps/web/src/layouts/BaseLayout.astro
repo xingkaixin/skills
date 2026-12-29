@@ -62,6 +62,7 @@ const speculationRules = JSON.stringify({
           { href_matches: "/*" },
           { not: { href_matches: "/api/*" } },
           { not: { href_matches: "/markdown/*" } },
+          { not: { href_matches: "/raw/*" } },
         ],
       },
       eagerness: "moderate",

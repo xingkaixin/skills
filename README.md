@@ -1,6 +1,10 @@
 # Skills
 
-这是一个按分类维护并发布 AI agent skills 的仓库。
+这是一个按分类维护并发布 AI Agent Skills（适用于 Claude Code、Codex 等）的仓库。
+
+- 在线技能目录：[skills.xingkaixin.me](https://skills.xingkaixin.me/)（[中文版](https://skills.xingkaixin.me/zh) · [日本語](https://skills.xingkaixin.me/ja)）
+- 一行命令安装全部技能：`npx skills add xingkaixin/skills`
+- 按分类浏览：[UI 与前端设计](https://skills.xingkaixin.me/zh/categories/design) · [写作与翻译](https://skills.xingkaixin.me/zh/categories/writing) · [代码审查与工作流](https://skills.xingkaixin.me/zh/categories/workflow) · [React 与前端性能](https://skills.xingkaixin.me/zh/categories/frontend) · [后端与 CLI](https://skills.xingkaixin.me/zh/categories/backend) · [Git 与发布](https://skills.xingkaixin.me/zh/categories/ci) · [Cloudflare 部署](https://skills.xingkaixin.me/zh/categories/deploy) · [iOS](https://skills.xingkaixin.me/zh/categories/ios) · [桌面应用](https://skills.xingkaixin.me/zh/categories/desktop) · [股票研究](https://skills.xingkaixin.me/zh/categories/finance)
 
 `skills/{category}` 是分类成员关系的唯一事实来源。Web catalog、Claude
 marketplace 和 Codex marketplace 都由同一套 publication 模块生成。

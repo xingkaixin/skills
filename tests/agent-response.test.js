@@ -23,7 +23,17 @@ const env = {
 };
 
 test("localized pages negotiate Markdown and separate cache variants", async () => {
-  for (const path of ["/", "/zh", "/ja/", "/skills/example", "/zh/skills/example", "/ja/skills/example"]) {
+  for (const path of [
+    "/",
+    "/zh",
+    "/ja/",
+    "/skills/example",
+    "/zh/skills/example",
+    "/ja/skills/example",
+    "/categories/design",
+    "/zh/categories/design",
+    "/ja/categories/design",
+  ]) {
     const response = await worker.fetch(new Request(`https://example.com${path}?q=test`, { headers: { Accept: "text/markdown" } }), env);
     assert.equal(response.status, 200);
     assert.match(response.headers.get("Content-Type"), /^text\/markdown/);
@@ -31,6 +41,9 @@ test("localized pages negotiate Markdown and separate cache variants", async () 
     assert.match(response.headers.get("Cache-Control"), /^private,/);
     assert.doesNotMatch(response.headers.get("Cache-Control"), /no-store/);
     assert.match(response.headers.get("Link"), /rel="api-catalog"/);
+    assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
+    assert.equal(response.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
+    assert.equal(response.headers.get("X-Frame-Options"), "DENY");
     assert.match(await response.text(), /^# Skill/);
   }
   const html = await worker.fetch(new Request("https://example.com/"), env);
@@ -113,6 +126,14 @@ test("HEAD, missing skills, catalog MIME, and unrelated assets retain their sema
   assert.match(head.headers.get("Content-Type"), /^text\/markdown/);
   const missing = await worker.fetch(new Request("https://example.com/skills/missing", { headers: { Accept: "text/markdown" } }), env);
   assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get("Cache-Control"), "no-store");
+  assert.equal(missing.headers.get("Vary"), null);
+  const redirectEn = await worker.fetch(new Request("https://example.com/skills/react-view-transitions"), env);
+  assert.equal(redirectEn.status, 301);
+  assert.equal(redirectEn.headers.get("Location"), "https://example.com/categories/frontend");
+  const redirectZh = await worker.fetch(new Request("https://example.com/zh/skills/modular-go"), env);
+  assert.equal(redirectZh.status, 301);
+  assert.equal(redirectZh.headers.get("Location"), "https://example.com/zh/skills/use-modern-go");
   const catalog = await worker.fetch(new Request("https://example.com/.well-known/api-catalog", { method: "HEAD" }), env);
   assert.match(catalog.headers.get("Content-Type"), /^application\/linkset\+json/);
   assert.match(catalog.headers.get("Link"), /rel="api-catalog"/);

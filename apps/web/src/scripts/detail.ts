@@ -82,7 +82,54 @@ document.getElementById("outline")!.addEventListener("click", () => {
 
 const query = document.querySelector<HTMLInputElement>("#query")!;
 const results = document.getElementById("results")!;
-const items = Array.from(results.querySelectorAll("a"));
+const finderLocale = (results.dataset.finderLocale ?? "en") as "en" | "zh" | "ja";
+const emptyResult = results.querySelector("p")!;
+let items: HTMLAnchorElement[] = Array.from(results.querySelectorAll("a"));
+let finderLoaded = items.length > 0;
+let finderPromise: Promise<void> | null = null;
+
+interface FinderEntry {
+  slug: string;
+  titles: Record<"en" | "zh" | "ja", string>;
+  descriptions: Record<"en" | "zh" | "ja", string>;
+}
+
+function skillHref(slug: string) {
+  return finderLocale === "en" ? `/skills/${slug}` : `/${finderLocale}/skills/${slug}`;
+}
+
+function ensureFinderItems() {
+  if (finderLoaded) return Promise.resolve();
+  if (finderPromise) return finderPromise;
+  finderPromise = fetch("/api/finder.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<FinderEntry[]>;
+    })
+    .then((entries) => {
+      const frag = document.createDocumentFragment();
+      items = entries.map((entry) => {
+        const a = document.createElement("a");
+        a.href = skillHref(entry.slug);
+        a.dataset.search = `${Object.values(entry.titles).join(" ")} ${entry.descriptions[finderLocale] ?? ""}`;
+        const strong = document.createElement("strong");
+        strong.textContent = entry.titles[finderLocale] ?? entry.slug;
+        const small = document.createElement("small");
+        small.textContent = entry.slug;
+        a.append(strong, small);
+        frag.append(a);
+        return a;
+      });
+      results.insertBefore(frag, emptyResult);
+      finderLoaded = true;
+      filter();
+    })
+    .catch(() => {
+      finderPromise = null;
+    });
+  return finderPromise;
+}
+
 function filter() {
   for (const link of items) {
     link.hidden = !matchesSkillQuery(
@@ -90,7 +137,7 @@ function filter() {
       query.value,
     );
   }
-  results.querySelector("p")!.hidden = items.some((link) => !link.hidden);
+  emptyResult.hidden = !finderLoaded || items.some((link) => !link.hidden);
   results.scrollTop = 0;
 }
 function openSearch() {
@@ -100,12 +147,16 @@ function openSearch() {
   }
   languages.open = false;
   query.value = "";
+  void ensureFinderItems();
   filter();
   finder.showModal();
   playSound("searchOpen");
   query.focus();
 }
-document.getElementById("search")!.addEventListener("click", openSearch);
+const searchButton = document.getElementById("search")!;
+searchButton.addEventListener("click", openSearch);
+searchButton.addEventListener("pointerenter", () => void ensureFinderItems(), { once: true });
+searchButton.addEventListener("focus", () => void ensureFinderItems(), { once: true });
 query.addEventListener("input", filter);
 query.addEventListener("keydown", (event) => {
   const first = items.find((link) => !link.hidden);
@@ -193,16 +244,47 @@ function update() {
     if (meter.textContent !== percent) meter.textContent = percent;
   highlight(prose.hidden ? -1 : index);
 }
+let sourcePromise: Promise<string> | null = null;
+function ensureSourceLoaded() {
+  if (source.dataset.loaded === "true") return Promise.resolve(source.textContent ?? "");
+  if (sourcePromise) return sourcePromise;
+  const url = source.dataset.sourceUrl;
+  if (!url) return Promise.resolve(source.textContent ?? "");
+  if (!source.textContent) source.textContent = source.dataset.loading ?? "";
+  sourcePromise = fetch(url)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.text();
+    })
+    .then((text) => {
+      source.textContent = text;
+      source.dataset.loaded = "true";
+      return text;
+    })
+    .catch((err) => {
+      sourcePromise = null;
+      source.textContent = source.dataset.error ?? "";
+      throw err;
+    });
+  return sourcePromise;
+}
+
 function showSource(show: boolean) {
   if (prose.hidden !== show) playSound("chipTick", { toneShift: show ? -1 : 1 });
   prose.hidden = show;
   source.hidden = !show;
   raw.setAttribute("aria-pressed", String(show));
   preview.setAttribute("aria-pressed", String(!show));
+  if (show) void ensureSourceLoaded().then(update, update);
   update();
 }
 preview.addEventListener("click", () => showSource(false));
 raw.addEventListener("click", () => showSource(true));
+raw.addEventListener("pointerenter", () => void ensureSourceLoaded().catch(() => {}), { once: true });
+raw.addEventListener("focus", () => void ensureSourceLoaded().catch(() => {}), { once: true });
+const copyFileBtn = document.querySelector<HTMLElement>("[data-copy-file]");
+copyFileBtn?.addEventListener("pointerenter", () => void ensureSourceLoaded().catch(() => {}), { once: true });
+copyFileBtn?.addEventListener("focus", () => void ensureSourceLoaded().catch(() => {}), { once: true });
 prose.addEventListener("change", (event) => {
   const input = event.target;
   if (input instanceof HTMLInputElement && input.type === "checkbox") {
