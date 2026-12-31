@@ -1,0 +1,451 @@
+{
+  "sourceHash": "75e506953f099579",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "literal-vs-yijing-prose",
+      "title": {
+        "en": "From Rigid Literalism to Native Chinese (译境)",
+        "zh": "从僵硬直译到原生中文「译境」",
+        "ja": "硬直した直訳から自然な中国語「訳境」へ"
+      },
+      "summary": {
+        "en": "Preserve every bit of meaning while rebuilding sentence rhythm, plain diction, and reader-facing tone for Chinese.",
+        "zh": "信息零增减，但按中文语感重组语序、换掉书面洋腔、贴合原文第二人称口吻。",
+        "ja": "原文の意味は一字も損なわず、中国語として自然な語順・平易な語彙・語調へ組み替える。"
+      },
+      "before": {
+        "label": {
+          "en": "Literal Translationese",
+          "zh": "直译（反例，僵硬）",
+          "ja": "直訳（悪い例・硬直）"
+        },
+        "format": "prose",
+        "meta": "EN → ZH",
+        "content": {
+          "en": "Source: Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成为了被 agents 用来与我们进行沟通的占主导地位的文件格式。它是简单的、可移植的、并且对你来说是易于编辑的。",
+          "zh": "原文：Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成为了被 agents 用来与我们进行沟通的占主导地位的文件格式。它是简单的、可移植的、并且对你来说是易于编辑的。",
+          "ja": "原文：Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成为了被 agents 用来与我们进行沟通的占主导地位的文件格式。它是简单的、可移植的、并且对你来说是易于编辑的。"
+        },
+        "highlight": "被 agents 用来与我们进行沟通的占主导地位的文件格式",
+        "note": {
+          "en": "Stacks 被…进行…的 modifiers, translates \"dominant\" stiffly, and keeps English predicate padding.",
+          "zh": "层层堆叠“被……进行……的”修饰链，直译 dominant 且保留英文系表长尾。",
+          "ja": "「被…进行…的」の修飾が重なり、dominant の直訳と英語由来の述語構造が不自然。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Natural Chinese (译境)",
+          "zh": "译境（正例，地道）",
+          "ja": "訳境（良い例・自然）"
+        },
+        "format": "prose",
+        "meta": "EN → ZH",
+        "content": {
+          "en": "Source: Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成了 agent 跟我们沟通的主流文件格式。它简单、可移植，你改起来也方便。",
+          "zh": "原文：Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成了 agent 跟我们沟通的主流文件格式。它简单、可移植，你改起来也方便。",
+          "ja": "原文：Markdown has become the dominant file format used by agents to communicate with us. It's simple, portable, and easy for you to edit.\n\nMarkdown 已经成了 agent 跟我们沟通的主流文件格式。它简单、可移植，你改起来也方便。"
+        },
+        "highlight": "你改起来也方便",
+        "note": {
+          "en": "Cuts 被/进行 chains, simplifies \"dominant\" to 主流, and matches \"easy for you\" in second person.",
+          "zh": "去掉“被/进行”翻译腔，dominant 化俗为“主流”，末句转第二人称呼应 easy for you。",
+          "ja": "「被」「进行」の連鎖を外し、dominant を平易な「主流」へ、easy for you を二人称の語感で自然に表現。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "de-translationese-rules",
+      "title": {
+        "en": "Concrete De-Translationese Rewrite Rules",
+        "zh": "常见翻译腔病灶与句式修法",
+        "ja": "翻訳調パターン別の具体的な書き換え規則"
+      },
+      "summary": {
+        "en": "Apply mechanical checks at the word and clause level to turn stiff calques into parataxis and active Chinese verbs.",
+        "zh": "从词与句两层逐条消病灶：减“的”、转主动、动词化、拆嵌套、先条件后结果。",
+        "ja": "語と句のレベルで機械的に点検し、受身・名詞化・入れ子修飾を能動的な中国語短文へ直す。"
+      },
+      "before": {
+        "label": {
+          "en": "Translationese Symptoms",
+          "zh": "翻译腔症状",
+          "ja": "翻訳調の症状"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "的-chain",
+              "zh": "滥用「的」",
+              "ja": "「的」過多"
+            },
+            "text": {
+              "en": "一个复杂的难以解决的问题",
+              "zh": "一个复杂的难以解决的问题",
+              "ja": "一个复杂的难以解决的问题"
+            }
+          },
+          {
+            "tag": {
+              "en": "Passive",
+              "zh": "滥用被动",
+              "ja": "受身過多"
+            },
+            "text": {
+              "en": "这个方案被广泛地采用了",
+              "zh": "这个方案被广泛地采用了",
+              "ja": "这个方案被广泛地采用了"
+            }
+          },
+          {
+            "tag": {
+              "en": "Nominal",
+              "zh": "名词堆叠",
+              "ja": "名詞化"
+            },
+            "text": {
+              "en": "对性能的优化的实现 / 进行一次分析",
+              "zh": "对性能的优化的实现 / 进行一次分析",
+              "ja": "对性能的优化的实现 / 进行一次分析"
+            }
+          },
+          {
+            "tag": {
+              "en": "Nested",
+              "zh": "关系嵌套",
+              "ja": "入れ子修飾"
+            },
+            "text": {
+              "en": "那个我昨天见过的写了这本书的人",
+              "zh": "那个我昨天见过的写了这本书的人",
+              "ja": "那个我昨天见过的写了这本书的人"
+            }
+          },
+          {
+            "tag": {
+              "en": "If-last",
+              "zh": "条件后置",
+              "ja": "条件の後置"
+            },
+            "text": {
+              "en": "The chance of someone actually reading your spec is much higher if it's in a format they enjoy.",
+              "zh": "The chance of someone actually reading your spec is much higher if it's in a format they enjoy.",
+              "ja": "The chance of someone actually reading your spec is much higher if it's in a format they enjoy."
+            }
+          }
+        ],
+        "note": {
+          "en": "Also drop redundant plural 们 (开发者们) and halve paired conjunctions (由于……因此……).",
+          "zh": "同时去掉冗余复数“们”（如开发者们），并精简成对直译的“由于……因此……”。",
+          "ja": "冗長な複数「们」の削除や、「由于…因此…」のような対接続詞の省略も併せて行う。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Native Chinese Fixes",
+          "zh": "地道中文修法",
+          "ja": "自然な中国語への修正"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Split",
+              "zh": "减的拆分",
+              "ja": "短文分割"
+            },
+            "text": {
+              "en": "问题很复杂，难以解决",
+              "zh": "问题很复杂，难以解决",
+              "ja": "问题很复杂，难以解决"
+            }
+          },
+          {
+            "tag": {
+              "en": "Active",
+              "zh": "转主动",
+              "ja": "能動化"
+            },
+            "text": {
+              "en": "这个方案得到广泛采用",
+              "zh": "这个方案得到广泛采用",
+              "ja": "这个方案得到广泛采用"
+            }
+          },
+          {
+            "tag": {
+              "en": "Verb",
+              "zh": "动词化",
+              "ja": "動詞化"
+            },
+            "text": {
+              "en": "优化性能 / 分析一下",
+              "zh": "优化性能 / 分析一下",
+              "ja": "优化性能 / 分析一下"
+            }
+          },
+          {
+            "tag": {
+              "en": "Unnest",
+              "zh": "拆从句",
+              "ja": "複文解消"
+            },
+            "text": {
+              "en": "那个人我昨天见过，就是写这本书的",
+              "zh": "那个人我昨天见过，就是写这本书的",
+              "ja": "那个人我昨天见过，就是写这本书的"
+            }
+          },
+          {
+            "tag": {
+              "en": "If-first",
+              "zh": "条件前置",
+              "ja": "条件の前置"
+            },
+            "text": {
+              "en": "如果你的 spec 用的是别人乐意读的格式，真正有人去读它的概率就高得多。",
+              "zh": "如果你的 spec 用的是别人乐意读的格式，真正有人去读它的概率就高得多。",
+              "ja": "如果你的 spec 用的是别人乐意读的格式，真正有人去读它的概率就高得多。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Front-loads the condition per Chinese syntax, keeps \"spec\" intact, and renders \"actually\" as 真正.",
+          "zh": "按中文习惯先条件后结果，保留 spec 术语，用“真正”点出 actually 的对比语气。",
+          "ja": "中国語らしく条件節を前に出し、spec は原語のまま、actually の対比を「真正」で生かす。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "xin-da-ya-workflow",
+      "title": {
+        "en": "Six-Step Pass Under 信 > 达 > 雅",
+        "zh": "遵循「信 > 达 > 雅」的六步译法",
+        "ja": "「信 > 達 > 雅」で進める翻訳フロー"
+      },
+      "summary": {
+        "en": "Restructure for Chinese fluency, then run two separate verification gates: a blind read for flow and a back-check for fidelity.",
+        "zh": "先整段吃透再按中文重组，最后分两道关校对：遮住原文读顺畅度，再对照原文查忠实度。",
+        "ja": "段落全体を掴んで中国語構文へ組み替え、原文を隠した通読と原文照合の2関門で仕上げる。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "01–02",
+            "zh": "01–02",
+            "ja": "01–02"
+          },
+          "title": {
+            "en": "Read full paragraph & anchor intent",
+            "zh": "通读整段并定位灵魂",
+            "ja": "段落を通読し核となる意図を掴む"
+          },
+          "detail": {
+            "en": "Grasp the paragraph's core message, attitude, and tonal weight before translating the first word.",
+            "zh": "先抓住整段的意思、态度和语气重心，以“这句话真正要传达什么”为锚，绝不逐词开头。",
+            "ja": "先頭の単語から訳さず、段落全体の主張・態度・語気の重心を先に押さえる。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "03",
+            "zh": "03",
+            "ja": "03"
+          },
+          "title": {
+            "en": "Restructure into Chinese syntax",
+            "zh": "按中文句法重组表达",
+            "ja": "中国語構文へ組み直す"
+          },
+          "detail": {
+            "en": "Split long English clauses into rhythmic short sentences, switch passives to active verbs, and drop filler.",
+            "zh": "长句化短且短句存神，定语从句拆开、被动转主动、名词动词化，同时保留原句节奏。",
+            "ja": "長文をリズムを保って短文に分け、受身を能動へ、名詞句を動詞へ変換する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "04",
+            "zh": "04",
+            "ja": "04"
+          },
+          "title": {
+            "en": "Scrub translationese tells",
+            "zh": "对照病灶表去翻译腔",
+            "ja": "翻訳調チェック表で磨き上げる"
+          },
+          "detail": {
+            "en": "Audit for excess 的, 被, 进行, redundant 们, stacked nouns, and nested clauses; keep plain diction over showy wording.",
+            "zh": "逐条清除“的/被/进行/关于……的/一个/们”等洋腔，词选简朴、书面但不端着。",
+            "ja": "「的」「被」「进行」「们」などの翻訳調を取り除き、気取らず簡潔な書き言葉に整える。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "05",
+            "zh": "05",
+            "ja": "05"
+          },
+          "title": {
+            "en": "Blind Chinese read-through (达 & 雅)",
+            "zh": "遮住原文回读校对（达与雅）",
+            "ja": "原文を伏せて中国語を通読（達・雅）"
+          },
+          "detail": {
+            "en": "Read only the Chinese output and ask: does it sound like native Chinese prose, or does any clause snag?",
+            "zh": "只看中文译文问自己：像不像中文母语者写的？哪里读起来堵就改道。",
+            "ja": "中国語だけを読み、母語話者の文章として引っかかりなく流れるか確認する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "06",
+            "zh": "06",
+            "ja": "06"
+          },
+          "title": {
+            "en": "Back-check fidelity (信 overrides all)",
+            "zh": "回查原文保真（信高于一切）",
+            "ja": "原文と再照合（信を最優先）"
+          },
+          "detail": {
+            "en": "Re-read against the English to verify zero added, omitted, or twisted meaning. Never trade 信 for 雅.",
+            "zh": "对照英文确认不增不减不走样；三质冲突时严守信 > 达 > 雅，绝不为“雅”牺牲“信”。",
+            "ja": "意味の増減や曲解が無いか原文で検証。衝突時は必ず「信 > 達 > 雅」を守る。"
+          },
+          "state": "gate"
+        }
+      ],
+      "callout": {
+        "en": "Output defaults to the Chinese translation alone without commentary unless the user asks for notes or side-by-side comparison.",
+        "zh": "默认只输出译文不加解释；除非用户要求对照或说明取舍，且保留原文 Markdown 结构。",
+        "ja": "既定では訳文のみを出力（解説なし）。原文の段落構造と Markdown 書式はそのまま保つ。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "translation-scope-boundary",
+      "title": {
+        "en": "Where Literary Translation Applies — and Stops",
+        "zh": "适用范围与不译边界",
+        "ja": "適用範囲と非適用・原語保持の境界"
+      },
+      "summary": {
+        "en": "Use full syntactic restructuring on prose, keep established technical tokens untouched, and avoid rewriting literal reference strings.",
+        "zh": "散文与文章做深度中文重组，确立的技术术语与代码块原样保留，字面精度优先的内容不走这套改写。",
+        "ja": "散文や記事には全面適用し、定着した技術用語やコードは保持、逐語精度が優先される領域には使わない。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Input Type",
+        "zh": "输入内容",
+        "ja": "入力の種類"
+      },
+      "toLabel": {
+        "en": "Handling Rule",
+        "zh": "处理规则",
+        "ja": "扱い方"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "English essays, articles, or readable prose",
+            "zh": "英文文章、博客、长文散文",
+            "ja": "英語の記事・エッセイ・散文"
+          },
+          "target": {
+            "en": "Full 信/达/雅 rewrite",
+            "zh": "完整「译境」改写",
+            "ja": "信・達・雅で全面翻訳"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Restructure clauses, remove translationese, and match tone without distorting meaning.",
+            "zh": "按母语习惯拆句重组、去翻译腔，做到结构可变、信息不变的“活的对应”。",
+            "ja": "構造を組み替えて翻訳調を消し、意味を保ったまま自然な中国語へ移す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Established terms (API, spec, framework names)",
+            "zh": "已确立的技术术语（API、spec、框架名）",
+            "ja": "定着した技術用語（API・spec・フレームワーク名）"
+          },
+          "target": {
+            "en": "Keep EN or standard term",
+            "zh": "保留英文或通行译名",
+            "ja": "原語または定訳を保持"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Use plain wording for general jargon when accurate, but never force awkward translations on established terms.",
+            "zh": "一般行话在不失准前提下化俗，真正确立的技术名词直接保留，不生硬硬翻。",
+            "ja": "一般専門語は正確さを保って平易化し、確立済みの技術固有名詞は無理に訳さない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Ambiguous source, puns, or hard trade-offs",
+            "zh": "原文歧义、双关或无法两全的取舍",
+            "ja": "原文の曖昧さ・言葉遊び・判断が割れる箇所"
+          },
+          "target": {
+            "en": "Stay faithful + brief note",
+            "zh": "优先忠实并简注一句",
+            "ja": "忠実訳＋一言注記"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Do not take sides for the author; add one short note so the user can make the final call.",
+            "zh": "不自作主张替作者表态，简短标注一句交由用户定夺。",
+            "ja": "訳者が勝手に断定せず、短い注記を添えてユーザーの判断に委ねる。"
+          }
+        },
+        {
+          "when": {
+            "en": "Code blocks, commands, or identifiers",
+            "zh": "代码块内的代码、命令与标识符",
+            "ja": "コードブロック・コマンド・識別子"
+          },
+          "target": {
+            "en": "Never translate",
+            "zh": "原样不译",
+            "ja": "翻訳しない"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Keep Markdown headings, lists, links, and fenced code tokens verbatim.",
+            "zh": "完整保留原文标题、列表、链接与代码块内的所有技术标识符。",
+            "ja": "見出し・箇条書き・リンク・コード内トークンをそのまま残す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Terse UI strings or literal reference tables",
+            "zh": "极短 UI 文案或技术参数对照表",
+            "ja": "短い UI 文言や逐語的な仕様参照表"
+          },
+          "target": {
+            "en": "Do not use this skill",
+            "zh": "不适用本 skill",
+            "ja": "本スキル対象外"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Where word-for-word literal precision matters more than prose flow, skip literary restructuring.",
+            "zh": "字面精确高于行文流畅的场景，不做文学化意合重组。",
+            "ja": "文章の滑らかさより厳密な逐語対応が重要な場面には適用しない。"
+          }
+        }
+      ]
+    }
+  ]
+}

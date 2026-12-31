@@ -1,0 +1,357 @@
+{
+  "sourceHash": "829c34c8535eecf5",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "four-layer-review-pass",
+      "title": {
+        "en": "Four-Layer Review Order",
+        "zh": "四层递进审查顺序",
+        "ja": "4層レビューの進め方"
+      },
+      "summary": {
+        "en": "Reviews system design and untouched lines before naming and local execution so structural flaws surface before nitpicks.",
+        "zh": "先大局设计、再调用点与未改动行、再命名、最后本地实跑，避免一上来陷进语法细节。",
+        "ja": "全体設計・未変更行・命名・ローカル実行の順に確認し、細かな指摘より先に構造上の欠陥を拾う。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Layer 1",
+            "zh": "第 1 层",
+            "ja": "第 1 層"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Big Picture & Design Only on Pass 1",
+            "zh": "第一遍只看大局与设计",
+            "ja": "初回パスは全体設計だけを見る"
+          },
+          "detail": {
+            "en": "Check how the change fits the wider system, affects planned work, solves the real problem, or needs a cleaner abstraction; weigh docs, tests, and data types equally with code.",
+            "zh": "评估改动如何融入系统、是否影响后续计划、有没有更好的抽象，先不钻细节；把文档、测试、数据类型与代码同等看待。",
+            "ja": "システム全体への収まり、今後の予定への影響、より良い抽象の有無を細部より先に確認。ドキュメント・テスト・型もコードと同等に扱う。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Layer 2",
+            "zh": "第 2 层",
+            "ja": "第 2 層"
+          },
+          "title": {
+            "en": "Call-Sites & Unchanged Lines",
+            "zh": "检查调用点与「没被改的行」",
+            "ja": "呼び出し箇所と「未変更の行」"
+          },
+          "detail": {
+            "en": "Read lines that were NOT touched—missed updates in docs, tests, and call-sites often hide bugs, breaking changes, and security issues.",
+            "zh": "重点看那些没被改动的相关行与全部 call-sites：遗漏同步的调用点、文档或测试常藏着 bug、破坏性变更和安全隐患。",
+            "ja": "変更されていない関連行とすべての呼び出し元を確認する。ドキュメント・テスト・呼び出し側の更新漏れがバグや破壊的変更を生む。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Layer 3",
+            "zh": "第 3 层",
+            "ja": "第 3 層"
+          },
+          "title": {
+            "en": "Naming as Concept Building Blocks",
+            "zh": "把命名当核心构建块审查",
+            "ja": "概念の土台として命名を精査"
+          },
+          "detail": {
+            "en": "Spend real time flagging vague or temporary names—bad names hint at deeper smells and multiply cognitive load where declarations sit far from uses.",
+            "zh": "坏名字往往暗示深层设计问题，在声明与使用相隔甚远的大型代码库里会把认知负担放大一个数量级，值得认真推敲。",
+            "ja": "悪い名前は設計の歪みの兆候であり、宣言と参照が離れた大規模コードでは認知負荷を何倍にも膨らませる。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Layer 4",
+            "zh": "第 4 层",
+            "ja": "第 4 層"
+          },
+          "state": "fallback",
+          "title": {
+            "en": "Check Out, Run & Try to Break It",
+            "zh": "拉取分支亲自跑并尝试破坏",
+            "ja": "手元で実行して壊してみる"
+          },
+          "detail": {
+            "en": "When possible, check out the branch, run code/tests/linters, poke at UI changes and error messages to break them, then revert and put findings in comments.",
+            "zh": "有条件就 checkout 分支运行代码、测试与 linter，尤其对 UI 和错误消息主动尝试弄坏它，之后 revert 并把发现写进评审评论。",
+            "ja": "可能ならブランチを取得してコード・テスト・リンターを動かし、UI やエラー表示を実際に崩してみてから revert しコメントに書く。"
+          }
+        }
+      ],
+      "loopLabel": {
+        "en": "Review is iterative across passes—design first, details later—never a single rubber-stamp",
+        "zh": "审查是多轮迭代而非一次性盖章：首轮看设计，后续再进细节",
+        "ja": "レビューは一度の承認ではなく反復作業。初回は設計、次で細部を確認"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "naming-clarity-compare",
+      "title": {
+        "en": "Cryptic vs. Clear Naming",
+        "zh": "临时缩写 vs 语义命名",
+        "ja": "曖昧な仮名 vs 明確な命名"
+      },
+      "summary": {
+        "en": "Replaces throwaway abbreviations and numbered temps with domain-aligned names and shadowing so each step explains itself.",
+        "zh": "把随意缩写与编号变量改成贴合业务字段的语义命名并善用 shadowing，直接削减阅读负担。",
+        "ja": "場当たり的な略語や連番変数をフィールド名に揃えた shadowing へ改め、各行の意図を一目で読めるようにする。"
+      },
+      "before": {
+        "label": {
+          "en": "Bad naming",
+          "zh": "坏命名（临时/随意）",
+          "ja": "悪い命名（略語・連番）"
+        },
+        "format": "code",
+        "meta": "rust",
+        "code": "let usr = player.username.trim().to_lowercase();\nlet updated_score = player.score + bonus_points;\nlet l = if level_up { player.level + 1 } else { player.level };\nlet l2 = if l > 100 { 100 } else { l };",
+        "highlight": "let l2 = if l > 100",
+        "note": {
+          "en": "Cryptic temps (`usr`, `l`, `l2`) obscure intent and force readers to track intermediate aliases.",
+          "zh": "临时缩写和编号名（usr、l、l2）看不出用途，逼读者人肉追踪中间变量。",
+          "ja": "略語や連番（usr・l・l2）は用途が読めず、読み手に中間変数の追跡を強いる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Clear naming",
+          "zh": "好命名（意图对齐）",
+          "ja": "良い命名（意図と一致）"
+        },
+        "format": "code",
+        "meta": "rust",
+        "code": "let username = player.username.trim().to_lowercase();\nlet score = player.score + bonus_points;\nlet level = if level_up { player.level + 1 } else { player.level };\nlet level = if level > 100 { 100 } else { level };",
+        "highlight": "let level = if level > 100",
+        "note": {
+          "en": "Each name matches the underlying field and uses shadowing to express the clamping step cleanly.",
+          "zh": "名字描述每步含义，用 shadowing 表达封顶意图，最终变量名与字段名自然对齐。",
+          "ja": "構造体フィールドと名前を揃え、shadowing で上限クランプの意図を素直に表す。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "socratic-feedback-compare",
+      "title": {
+        "en": "Blunt Directives vs. Socratic Feedback",
+        "zh": "生硬挑错 vs 苏格拉底式提问",
+        "ja": "一方的指摘 vs 問いかけ"
+      },
+      "summary": {
+        "en": "Replaces bare commands with why-focused reasoning, alternatives, and open questions that guide authors toward better designs.",
+        "zh": "把命令式挑错换成讲清 why、给替代方案和苏格拉底式提问，用沟通建立共同理解。",
+        "ja": "命令口調の指摘を理由説明・代替案・ソクラテス式質問へ変え、著者の気づきと合意形成を促す。"
+      },
+      "before": {
+        "label": {
+          "en": "Blunt & unhelpful",
+          "zh": "生硬挑错",
+          "ja": "一方的な指摘"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Blunt",
+              "zh": "断言",
+              "ja": "断定"
+            },
+            "text": {
+              "en": "\"This is wrong. Don't do this.\" — states a verdict with zero explanation or alternative.",
+              "zh": "「this is wrong」「Don't do this」——只给结论，不解释理由也不给替代方案。",
+              "ja": "「これは間違い」「こうするな」と結論だけ投げ、理由も代替案も示さない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "How",
+              "zh": "指挥",
+              "ja": "指示"
+            },
+            "text": {
+              "en": "Dictates exact edits without sharing why the current design will hurt maintainability later.",
+              "zh": "只指挥怎么改（how），不说明为什么这样写会在未来埋下问题（why）。",
+              "ja": "どう直すか（how）だけ命じ、なぜ将来問題になるか（why）を共有しない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Debt",
+              "zh": "妥协",
+              "ja": "先送り"
+            },
+            "text": {
+              "en": "\"Let's merge now and fix it later\" — sugarcoats a flawed change and accumulates technical debt.",
+              "zh": "为了显得友好而「先合并以后再修」，把有隐患的改动放进主干累积技术债。",
+              "ja": "角を立てないために「まずマージして後で直す」と妥協し、技術的負債を溜める。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "With skill",
+          "zh": "使用后",
+          "ja": "導入後"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Why",
+              "zh": "讲清原因",
+              "ja": "理由提示"
+            },
+            "text": {
+              "en": "Say \"I would do it this way\" with a concrete alternative, doc links, and why the current approach fails later.",
+              "zh": "用「I would do it this way」替代指责，给出替代方案、链接文档，并说清未来为何会出问题。",
+              "ja": "「自分ならこうする」と代替案やドキュメントを示し、将来破綻する理由を丁寧に伝える。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Socratic",
+              "zh": "苏格拉底",
+              "ja": "質問形式"
+            },
+            "text": {
+              "en": "Ask questions that unlock better design: \"Will this break existing workflows?\", \"Which alternatives have you considered?\", \"What happens if you call this function with an empty array?\"",
+              "zh": "用苏格拉底式提问引导思考：「这样做会破坏现有流程吗？」「还考虑过哪些方案？」「传空数组调用会怎样？」「不设此值时用户看到什么报错？」",
+              "ja": "「既存フローを壊さないか？」「他の代替案は？」「空配列を渡すと何が起きる？」「未設定時にユーザーへ何のエラーが出る？」と問いかける。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Say No",
+              "zh": "果断说不",
+              "ja": "明確に却下"
+            },
+            "text": {
+              "en": "Reject code objectively without sugarcoating, propose a better path, and add genuine praise (\"I like this\", \"great idea\") where earned.",
+              "zh": "不达标时客观拒绝不粉饰，给出下一步方案；同时不吝啬正面评价，牢记拒绝的是代码不是人。",
+              "ja": "基準未満なら曖昧にせず客観的に却下して代替案を示す。良い点には素直な称賛も添え、人ではなくコードを評する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Only leave comments you would gladly receive yourself, and never fear asking \"dumb\" questions—they expose missing docs.",
+          "zh": "只留下你自己也乐于收到的评论；不懂就问「蠢」问题，它常能暴露缺失文档或不自解释的设计。",
+          "ja": "自分が受け取って嬉しいコメントだけ残し、素朴な疑問もためらわず聞いてドキュメント不足をあぶり出す。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "review-triage-routing",
+      "title": {
+        "en": "What to Skip, Ask, or Reject",
+        "zh": "跳过、发问与说不的边界",
+        "ja": "省略・質問・却下の判断"
+      },
+      "summary": {
+        "en": "Filters out formatter noise and personal taste so review attention stays on correctness, clarity, and team standards.",
+        "zh": "把格式杂音和个人偏好滤出评审，把精力集中在逻辑正确性、可维护性与团队规范沉淀。",
+        "ja": "整形や好みの議論を手放し、正しさ・保守性・チーム規約の整備へレビュー負荷を集中する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Situation in diff",
+        "zh": "审查中遇到的问题",
+        "ja": "差分で見つけた点"
+      },
+      "toLabel": {
+        "en": "Reviewer action",
+        "zh": "处理动作",
+        "ja": "取るべき行動"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Whitespace, indentation, or style rules",
+            "zh": "空白、缩进或纯代码格式问题",
+            "ja": "空白・インデント・体裁の揺れ"
+          },
+          "target": {
+            "en": "Skip (Formatter)",
+            "zh": "交给 Formatter",
+            "ja": "Formatter 任せ"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Apply the two-question filter: does this affect behavior or confuse future developers? If neither, let it go.",
+            "zh": "用两问过滤：这会影响功能吗？会让未来开发者困惑吗？若都不会，直接放手不吹毛求疵。",
+            "ja": "機能に影響するか、将来の開発者を混乱させるかの2点で判断し、どちらでもなければ手放す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Subjective taste with equal code quality",
+            "zh": "不影响质量的主观写法偏好",
+            "ja": "品質差のない主観的な好み"
+          },
+          "target": {
+            "en": "Let Go",
+            "zh": "不争偏好",
+            "ja": "議論しない"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Avoid preference wars and spend that bandwidth on logic, architecture fit, and maintainability.",
+            "zh": "避免无益的个人偏好之争，把精力留给逻辑、设计与可维护性。",
+            "ja": "好みの押し付け合いを避け、ロジック・設計・保守性の確認に時間を使う。"
+          }
+        },
+        {
+          "when": {
+            "en": "Confusing code or unfamiliar technique",
+            "zh": "看不懂的逻辑或陌生技巧",
+            "ja": "理解できない箇所や未知の手法"
+          },
+          "target": {
+            "en": "Ask & Learn",
+            "zh": "发问并学习",
+            "ja": "質問して学ぶ"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Ask openly—you are rarely the only one confused, so the question either uncovers missing docs or teaches you a new pattern.",
+            "zh": "坦诚发问：你多半不是唯一看不懂的人，既能暴露文档缺失，也能顺便学到新模式或库。",
+            "ja": "素直に質問すればドキュメント不足や説明不足が見つかり、同時に新しいパターンや手法を学べる。"
+          }
+        },
+        {
+          "when": {
+            "en": "Repeatedly rejecting the same issue",
+            "zh": "对同一类问题反复说「不」",
+            "ja": "同じ問題を何度も却下している"
+          },
+          "target": {
+            "en": "Codify Guide",
+            "zh": "沉淀团队规范",
+            "ja": "規約へ明文化"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Write it into a style guide or team guideline backed by concrete reasons instead of repeating gut-feel rejections.",
+            "zh": "把反复拒绝的规则写成 style guide 或团队指南，用事实支撑直觉，不再每次靠口头重复。",
+            "ja": "直感的な却下を繰り返さず、根拠つきでスタイルガイドやチーム指針へ書き起こす。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Communicate availability up front when swamped—review is a human-in-the-loop bottleneck—and occasionally ask authors how to improve your feedback.",
+        "zh": "没空审或短期审不完时主动告知可用性，别让评审成为黑盒瓶颈；偶尔请作者评价你的反馈是否有帮助。",
+        "ja": "手が回らない時は事前に稼働状況を伝え、ときどき著者から自分のレビュー姿勢へのフィードバックをもらう。"
+      }
+    }
+  ]
+}

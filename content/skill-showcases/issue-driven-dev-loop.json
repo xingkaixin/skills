@@ -1,0 +1,448 @@
+{
+  "sourceHash": "6d5a5ac4744567e7",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "end-to-end-issue-loop",
+      "title": {
+        "en": "End-to-End Issue Development Loop",
+        "zh": "端到端 Issue 驱动开发循环",
+        "ja": "エンドツーエンドの Issue 駆動開発ループ"
+      },
+      "summary": {
+        "en": "Work through a backlog systematically: sequence by contract boundaries, settle design in code, open a draft PR, follow CI, and close after merge.",
+        "zh": "围绕本地 .issues/ 串起完整闭环：按契约边界排依赖、确认设计再编码、提 draft PR 跟 CI、确认合并后收尾。",
+        "ja": "ローカル .issues/ を軸に、契約境界で順序付けし、設計確定・実装・draft PR・CI 対応・マージ後クローズまで回す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "01",
+            "zh": "01",
+            "ja": "01"
+          },
+          "title": {
+            "en": "Read constraints & order backlog by contract",
+            "zh": "读约束并按「契约边界」排依赖顺序",
+            "ja": "規約確認と契約境界ベースの優先順位付け"
+          },
+          "detail": {
+            "en": "Check AGENTS.md, git status on clean main, and all meta.yaml + design.md files; order issues by who defines the contract for whom, not by ID.",
+            "zh": "先读 AGENTS.md、确认干净 main，盘点全部 meta.yaml 与 design.md，按「谁为谁建契约边界」而非编号排序。",
+            "ja": "AGENTS.md とクリーンな main を確認し、全 meta.yaml / design.md を棚卸し。ID 順ではなく契約依存で順序を決める。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "设计门",
+            "ja": "設計関門"
+          },
+          "title": {
+            "en": "Refine, code-verify & confirm design.md",
+            "zh": "细化 design.md、代码核实后再确认",
+            "ja": "design.md を詰め、コード照合後に確定"
+          },
+          "detail": {
+            "en": "Mark open questions for user sign-off, verify assumptions against real code before writing back, and lock explicit decisions into design.md.",
+            "zh": "把不确定项标出请用户拍板，写回文档前先去代码核实防止写虚，全部固化进 design.md 确认后才动代码。",
+            "ja": "未決事項を合意し、書き戻す前に実コードと照合。すべての決定を design.md に残してから実装に入る。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "03",
+            "zh": "03",
+            "ja": "03"
+          },
+          "title": {
+            "en": "Implement, open draft PR & sync in-review/",
+            "zh": "分边界提交、开 draft PR 并同步 in-review/",
+            "ja": "実装・draft PR 作成・in-review/ へ即同期"
+          },
+          "detail": {
+            "en": "Use feat/{issue-id}-{slug} (log runtime output first for bugs), open a draft PR with Issue: ISS-42, and move the issue to in-review/ right away.",
+            "zh": "在独立分支按逻辑边界提交（修 bug 先插日志读运行输出），创建英文 draft PR 后立刻把 issue 移入 in-review/ 并写回 meta.yaml。",
+            "ja": "feat/{issue-id}-{slug} で実装（バグは実行ログを先に確認）。英語の draft PR を作り、直ちに in-review/ へ移動して meta.yaml を更新。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "CI Fix",
+            "zh": "跟 CI",
+            "ja": "CI 復旧"
+          },
+          "title": {
+            "en": "Fix CI failures & record reusable guardrails",
+            "zh": "读 CI 日志修复，普遍根因写进 AGENTS.md",
+            "ja": "CI ログで修正し、再発防止策を AGENTS.md へ"
+          },
+          "detail": {
+            "en": "Inspect failing logs, push focused local fixes, and capture generalizable root causes in AGENTS.md so later issues do not repeat them.",
+            "zh": "CI 失败时读日志本地定位并补 commit；若根因具有普遍性，把预防规则沉淀进 AGENTS.md。",
+            "ja": "失敗ログから原因を特定して修正をプッシュ。汎用的な原因は AGENTS.md に予防ルールとして残す。"
+          },
+          "state": "fallback"
+        },
+        {
+          "badge": {
+            "en": "Merge",
+            "zh": "收尾",
+            "ja": "完了"
+          },
+          "title": {
+            "en": "Confirm MERGED & move issue to done/",
+            "zh": "核实 MERGED 后移入 done/",
+            "ja": "MERGED を確認して done/ へ移動"
+          },
+          "detail": {
+            "en": "Verify state via gh pr view, set meta.yaml to done + merged + completed_at, move the folder to done/, and pull latest main.",
+            "zh": "用 gh pr view 确认已 MERGED，更新 meta.yaml 状态与 completed_at，移入 done/，切回 main 拉取最新代码。",
+            "ja": "gh pr view で MERGED を確認し、meta.yaml の状態・merged・completed_at を更新して done/ へ移動、main を最新化する。"
+          },
+          "state": "gate"
+        }
+      ],
+      "loopLabel": {
+        "en": "Pull main, move the next dependent issue into in-progress/, and repeat until the milestone archives into _archive/",
+        "zh": "拉取最新 main，按依赖顺序把下一个 issue 移入 in-progress/ 继续循环，里程碑发布后整体归档到 _archive/",
+        "ja": "最新 main を取得し、依存順で次の issue を in-progress/ へ移して反復。リリース後にマイルストーンごと _archive/ へ"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "status-as-directory-routing",
+      "title": {
+        "en": "Status-as-Directory & Execution Routing",
+        "zh": "状态即目录与并行分工路由",
+        "ja": "ディレクトリによる状態管理と実行ルーティング"
+      },
+      "summary": {
+        "en": "Every .issues/ state change moves a physical directory and updates meta.yaml together; parallel subagents only run on disjoint write scopes.",
+        "zh": "定位先查路径，流转双处同步；大批量 backlog 按文件写集是否重叠决定并行还是串行。",
+        "ja": "Issue の所在は毎回検索し、状態変更はディレクトリ移動と meta.yaml を同時更新。並列化は編集ファイルが重ならない場合のみ行う。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Situation",
+        "zh": "场景",
+        "ja": "状況"
+      },
+      "toLabel": {
+        "en": "Required action",
+        "zh": "执行动作",
+        "ja": "実行アクション"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Locating an issue like ISS-401",
+            "zh": "定位某个 issue（如 ISS-401）",
+            "ja": "ISS-401 などの issue を探すとき"
+          },
+          "target": {
+            "en": "find .issues -type d",
+            "zh": "先 find 全目录检索",
+            "ja": "find .issues -type d で検索"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Never assume which milestone or status folder holds an issue; search .issues/ first every time.",
+            "zh": "永远先执行 find .issues -type d -name \"ISS-401\"，不要凭印象假设它停留在哪个状态目录。",
+            "ja": "どのマイルストーンや状態フォルダにあるか推測せず、必ず毎回 .issues/ 配下を検索する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Draft PR opened or PR merged",
+            "zh": "已建 draft PR 或 PR 已合并",
+            "ja": "draft PR 作成またはマージ完了"
+          },
+          "target": {
+            "en": "mv folder + sync meta.yaml",
+            "zh": "移动目录 + 同步 meta.yaml",
+            "ja": "フォルダ移動＋meta.yaml 同期"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Physical folder location and meta.yaml status are dual-redundant; update both and append pull_requests[] in the same step.",
+            "zh": "目录位置与 meta.yaml 的 status 属双冗余，移动目录时必须同步 status、pull_requests[] 或 completed_at。",
+            "ja": "ディレクトリ位置と meta.yaml の status は二重管理。移動と同時に status・pull_requests[]・completed_at を更新する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Independent issues touching disjoint files",
+            "zh": "多个写入文件互不重叠的独立 issue",
+            "ja": "編集ファイルが重複しない独立 issue 群"
+          },
+          "target": {
+            "en": "Parallel worker subagents",
+            "zh": "子代理并行、主代理统一提交",
+            "ja": "サブエージェント並列実行＋親で統合"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Workers edit only assigned files and must never branch, commit, touch .issues/, or revert others; the parent reviews diffs and commits.",
+            "zh": "子代理禁止建分支、提交 commit、改 .issues/ 或回退他人改动；完成后由主代理审 diff 统一提交。",
+            "ja": "ワーカーは指定ファイルのみ編集し、ブランチ作成・コミット・.issues/ 変更を禁止。親が差分レビュー後に統合する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Issues editing the same file cluster",
+            "zh": "会修改同一批文件的多个 issue",
+            "ja": "同じファイル群を変更する issue 群"
+          },
+          "target": {
+            "en": "Serialize strictly",
+            "zh": "必须串行处理",
+            "ja": "必ず直列で処理"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Run one issue to merge or clean commit boundary before starting the next so two issues never mix in one commit.",
+            "zh": "按依赖串行推进，严格遵守一个逻辑边界一个 commit，绝不把两个 issue 混在一起。",
+            "ja": "依存順に1件ずつ完了させ、1つのコミットに複数 issue の変更を混ぜない。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Branch mode follows user instructions: use feat/{issue-id}-{slug} for one-PR-per-issue, or commit directly on main with Refs: ISS-xxx when directed.",
+        "zh": "分支策略按用户指令切换：一 issue 一 PR 用 feat/{issue-id}-{slug}；直接 main 模式不开分支，在 commit body 写 Refs: ISS-xxx 追溯。",
+        "ja": "ブランチ運用は指示に従う。1 issue 1 PR なら feat/{issue-id}-{slug}、直接 main 運用なら Refs: ISS-xxx を本文へ記載する。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "design-first-vs-rush-to-code",
+      "title": {
+        "en": "Rushing to Code vs. Design-Confirm-Implement",
+        "zh": "拿到就写代码 vs. 先定设计再落地",
+        "ja": "いきなり実装 vs. 設計確認してから実装"
+      },
+      "summary": {
+        "en": "Skipping backlog ordering, code-backed design checks, or runtime bug logging leads to rework and broken commits.",
+        "zh": "跳过依赖排序、代码核实和运行时日志，往往会在实现和评审阶段反复返工。",
+        "ja": "依存整理・実コード照合・実行ログ確認を省くと、手戻りと責務の混ざったコミットが増える。"
+      },
+      "before": {
+        "label": {
+          "en": "Rushing straight into code",
+          "zh": "拿到 issue 就写代码",
+          "ja": "確認せず実装へ直行"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Order",
+              "zh": "排序",
+              "ja": "順序"
+            },
+            "text": {
+              "en": "Pick issues mechanically by lowest ID or priority label without checking contract dependencies.",
+              "zh": "按编号或优先级机械拿任务，忽略前置契约边界。",
+              "ja": "契約依存を見ず、番号や優先度ラベルだけで機械的に着手する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Design",
+              "zh": "设计",
+              "ja": "設計"
+            },
+            "text": {
+              "en": "Leave unresolved decisions in chat messages and draft designs without verifying real code.",
+              "zh": "待确认项只留在对话里，不核对源码就写虚方案。",
+              "ja": "決定事項をチャットに放置し、実コードを確認せずに設計を書く。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Bugfix",
+              "zh": "修 Bug",
+              "ja": "バグ修正"
+            },
+            "text": {
+              "en": "Guess the root cause by reading code statically and edit immediately.",
+              "zh": "只靠静态阅读猜测根因，直接改代码碰运气。",
+              "ja": "静的読解だけで原因を推測し、そのままコードを書き換える。"
+            }
+          },
+          {
+            "tag": {
+              "en": "PR",
+              "zh": "提 PR",
+              "ja": "PR"
+            },
+            "text": {
+              "en": "Open a ready PR directly and leave the issue folder stuck in in-progress/.",
+              "zh": "直接开正式 PR，忘了把 issue 移到 in-review/ 并回写链接。",
+              "ja": "いきなり open PR を作り、issue フォルダを in-progress/ に放置する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Creates unverified assumptions, tangled commits, and stale tracker folders.",
+          "zh": "容易造成方案脱离代码、提交边界混乱与看板状态失真。",
+          "ja": "実態とズレた設計、境界の曖昧なコミット、古い進捗状態を生みやすい。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Issue-driven dev loop",
+          "zh": "Issue 驱动循环",
+          "ja": "Issue 駆動ループ"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Order",
+              "zh": "排序",
+              "ja": "順序"
+            },
+            "text": {
+              "en": "Derive execution order from which issue defines the contract boundary for the next.",
+              "zh": "按「谁为谁建立契约边界」推导依赖顺序并写出处理计划。",
+              "ja": "どちらが契約境界を定義するかで依存順を導き、処理計画を書く。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Design",
+              "zh": "设计",
+              "ja": "設計"
+            },
+            "text": {
+              "en": "Verify approved choices against the codebase, write them into design.md, then start coding.",
+              "zh": "拍板后先查代码核实再写回 design.md，确认后再动源码。",
+              "ja": "合意内容をコードで検証してから design.md へ確定記載し、承認後に実装する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Bugfix",
+              "zh": "修 Bug",
+              "ja": "バグ修正"
+            },
+            "text": {
+              "en": "Insert temporary marker logs like [ISS-42], run tests, and confirm real execution order first.",
+              "zh": "先插临时标记日志（如 [ISS-42]）跑测试读真实执行顺序，确认根因再改代码。",
+              "ja": "[ISS-42] のような一時ログを入れてテストを回し、実際の実行順を確認してから直す。"
+            }
+          },
+          {
+            "tag": {
+              "en": "PR",
+              "zh": "提 PR",
+              "ja": "PR"
+            },
+            "text": {
+              "en": "Open a draft PR with English summary + Issue: ISS-42, then move to in-review/ and update meta.yaml immediately.",
+              "zh": "默认建英文 draft PR（附 Issue: ISS-42），立刻移动目录至 in-review/ 并追加 pull_requests。",
+              "ja": "英語の draft PR（末尾に Issue: ISS-42）を作り、直ちに in-review/ へ移動し meta.yaml を更新する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Every decision, runtime observation, and PR link stays traceable inside the repo.",
+          "zh": "每个决策、根因证据与 PR 状态都在仓库内可追溯。",
+          "ja": "意思決定・実行根拠・PR 状態がすべてリポジトリ内で追跡可能になる。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "loop-pitfalls",
+      "title": {
+        "en": "Four Pitfalls That Break the Loop",
+        "zh": "四个最易踩的循环坑位",
+        "ja": "開発ループを壊す4つの落とし穴"
+      },
+      "summary": {
+        "en": "Check these four failure modes at kickoff and every transition so git history, issue folders, and PRs stay clean.",
+        "zh": "开工和每次状态切换时核对这四项，避免提交污染、状态漂移、语言混写或命令跑偏。",
+        "ja": "着手時と状態遷移ごとにこの4点を確認し、Git 履歴・フォルダ状態・PR 記述の破綻を防ぐ。"
+      },
+      "cases": [
+        {
+          "code": ".gitignore",
+          "symptom": {
+            "en": "Issue moves accidentally enter git commits — or get left untracked when they should be committed",
+            "zh": ".issues/ 目录移动被误提交进仓库，或本该随代码提交却被遗漏",
+            "ja": ".issues/ の移動が誤ってコミットされる、または必要なコミットから漏れる"
+          },
+          "cause": {
+            "en": "Different repositories either gitignore .issues/ (local-only) or track it in version control.",
+            "zh": "不同项目策略不同：有的忽略 .issues/ 只留本机，有的纳入 git 随代码一起提交。",
+            "ja": "リポジトリごとに .issues/ をローカル専用（ignore）にするか Git 管理するかが異なる。"
+          },
+          "fix": {
+            "en": "Probe .gitignore before starting work so you know whether .issues/ changes stay local or ship with commits.",
+            "zh": "开工前先检查 .gitignore，明确 .issues/ 是本机维护还是随改动一起 commit。",
+            "ja": "作業開始前に .gitignore を確認し、.issues/ をコミット対象に含めるかローカル維持かを決める。"
+          }
+        },
+        {
+          "code": "status-drift",
+          "symptom": {
+            "en": "meta.yaml still reads in-progress after the folder was moved to done/",
+            "zh": "目录已经移到 done/，但 meta.yaml 的 status 还是 in-progress",
+            "ja": "フォルダは done/ なのに meta.yaml の status が in-progress のまま"
+          },
+          "cause": {
+            "en": "Status is stored in both the directory path and meta.yaml, and only one copy was updated.",
+            "zh": "状态在目录位置和 meta.yaml 两处双冗余存储，只改了一边就会失步。",
+            "ja": "状態がディレクトリ位置と meta.yaml の両方にあり、片方しか更新していない。"
+          },
+          "fix": {
+            "en": "Always mv the folder and update meta.yaml status, pull_requests, and completed_at together.",
+            "zh": "把目录移动与 meta.yaml 字段更新绑成同一动作，确保双向一致。",
+            "ja": "フォルダ移動と meta.yaml（status・pull_requests・completed_at）を必ず同じ手順で更新する。"
+          }
+        },
+        {
+          "code": "lang-split",
+          "symptom": {
+            "en": "PR titles turn into Chinese or code identifiers get translated in design docs",
+            "zh": "PR 标题写成中文，或把代码字段、类型名翻译成中文",
+            "ja": "PR タイトルが中国語になったり、設計書内でコード識別子が翻訳されたりする"
+          },
+          "cause": {
+            "en": "Language responsibilities were mixed between internal issue docs and external Git/PR metadata.",
+            "zh": "没有守住固定的中英文分工边界。",
+            "ja": "issue 文書と Git/PR メタデータの言語使い分けが守られていない。"
+          },
+          "fix": {
+            "en": "Write issue docs, discussions, commit bodies, and reports in Chinese; commit subjects and PR titles/bodies in English; never translate code, types, fields, or paths.",
+            "zh": "issue 文档、讨论、commit body 与汇报用中文；commit subject、PR 标题与正文用英文；代码、类型、字段、路径永不翻译。",
+            "ja": "issue 文書・議論・commit 本文・報告は中国語、commit 件名と PR タイトル/本文は英語、コード識別子とパスは翻訳しない。"
+          }
+        },
+        {
+          "code": "AGENTS.md",
+          "symptom": {
+            "en": "Standard test or build commands fail in the repository",
+            "zh": "直接跑通用构建或测试命令报错",
+            "ja": "一般的なビルド・テストコマンドが失敗する"
+          },
+          "cause": {
+            "en": "Generic shell commands bypassed project-specific wrappers or prefixes required by the repo.",
+            "zh": "忽略了项目 AGENTS.md 规定的特殊命令前缀或运行环境。",
+            "ja": "プロジェクトの AGENTS.md が定める専用コマンド接頭辞や手順を無視している。"
+          },
+          "fix": {
+            "en": "Read AGENTS.md first and use the exact command prefixes and constraints it specifies.",
+            "zh": "开工第一步读 AGENTS.md，按仓库约定的命令前缀执行，不写死通用命令。",
+            "ja": "最初に AGENTS.md を読み、記載されたコマンド接頭辞や規約をそのまま使う。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ marketplace 都从该目录生成。
 - Web 视觉遵循 [Lanmo design system](https://claude.ai/artifact/D98HbwChc64HEYRSqMHSq8)。token 在 `apps/web/src/styles/globals.css`；站点不加载 React，手绘描边由 `apps/web/src/scripts/sketch.ts` 绘制。
 - Web 字体是按站点用字切分的子集。内容引入新字符后运行 `pnpm build` 和 `uv run scripts/subset-fonts.py`，否则该字符回退到楷体。
 - 不手工编辑 `*.generated.ts`、marketplace JSON 或 plugin manifest，用生成命令更新。
-- `SKILL.md` frontmatter 的 `description` 是 agent 路由文本，`content/skill-descriptions.json` 是 Web 展示文本，两者不混用。
+- `SKILL.md` frontmatter 的 `description` 是 agent 路由文本，`content/skill-descriptions.json` 是 Web 展示文本，`content/skill-showcases/<slug>.json` 是详情页三语功效图解，互不混用。
 
 ## 流程
 
@@ -20,8 +20,8 @@ marketplace 都从该目录生成。
 
 新增或修改 skill：
 
-1. 运行 `pnpm descriptions:status`
-2. 新增 skill 或能力含义变化时，按 `/skill-descriptions` 更新展示描述；只改错字、排版或章节结构时，确认描述仍准确后运行 `pnpm descriptions:touch <slug>`
+1. 运行 `pnpm descriptions:status` 和 `pnpm showcases:status`
+2. 新增 skill 或能力含义变化时，按 `/skill-descriptions` 更新展示描述并更新 `content/skill-showcases/<slug>.json`；只改错字、排版或章节结构时，确认准确后运行 `pnpm descriptions:touch <slug>` 和 `pnpm showcases:touch <slug>`
 3. 运行 `pnpm generate:web-data`
 4. 运行 `pnpm check`
 

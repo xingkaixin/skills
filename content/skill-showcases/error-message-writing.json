@@ -1,0 +1,360 @@
+{
+  "sourceHash": "6f42ab5a4f7035c6",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "anti-pattern-vs-five-principles",
+      "title": {
+        "en": "Four anti-patterns vs. five principles",
+        "zh": "踩满四坑 vs 遵循五原则",
+        "ja": "4つのNG例 vs 5原則の書き換え"
+      },
+      "summary": {
+        "en": "Rewrite flippant, blame-shifting jargon into calm copy that explains what happened, why, what is safe, and what to do next.",
+        "zh": "把轻佻、甩锅、黑话且泛化的提示，改写成说清现状与原因、安抚情绪、可执行并留退路的文案。",
+        "ja": "軽い口調・責任転嫁・専門用語を排し、事実・原因・安心材料・次の一手・出口を揃える。"
+      },
+      "before": {
+        "label": {
+          "en": "All 4 anti-patterns",
+          "zh": "反面范本（踩满四条）",
+          "ja": "4つのアンチパターン"
+        },
+        "format": "prose",
+        "meta": "high-stakes failure",
+        "content": {
+          "en": "Whoops! Something went wrong\nThe third-party you're trying to connect to isn't responding, so we can't fetch your data. Try again later.",
+          "zh": "哎呀！出了点问题\n你正在连接的第三方没有响应，所以我们无法 fetch 你的数据。请稍后再试。",
+          "ja": "おっと！何か問題が起きました\n接続先のサードパーティが応答していないため、データを fetch できません。しばらくしてからもう一度お試しください。"
+        },
+        "highlight": {
+          "en": "Whoops! Something went wrong",
+          "zh": "哎呀！出了点问题",
+          "ja": "おっと！何か問題が起きました"
+        },
+        "note": {
+          "en": "Hits all 4 traps: flippant tone, blaming a third party, dev jargon ('fetch'), and generic 'try again later'.",
+          "zh": "踩满 4 类反模式：语气轻佻、甩锅第三方、暴露技术黑话（fetch）、泛泛一句「稍后再试」。",
+          "ja": "4つのNGを全制覇：軽い口調、外部への責任転嫁、開発用語（fetch）、根拠のない一般化。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "All 5 principles",
+          "zh": "正面范本（五原则）",
+          "ja": "5原則を適用"
+        },
+        "format": "prose",
+        "meta": "account connection",
+        "content": {
+          "en": "Unable to connect your account\nYour changes were saved, but we could not connect your account due to a technical issue on our end. Please try connecting again. If the issue keeps happening, contact Customer Care.",
+          "zh": "无法连接你的账户\n你的更改已保存，但由于我们这边的技术问题，暂时无法连接你的账户。请重新尝试连接。如果问题持续出现，请联系客服。",
+          "ja": "アカウントを接続できませんでした\n変更内容は保存されていますが、こちら側の技術的な問題によりアカウントを接続できませんでした。もう一度接続をお試しください。問題が続く場合は、カスタマーサポートまでご連絡ください。"
+        },
+        "highlight": {
+          "en": "Your changes were saved",
+          "zh": "你的更改已保存",
+          "ja": "変更内容は保存されています"
+        },
+        "note": {
+          "en": "States what & why, reassures saved work, uses empathetic 'please', gives an action, and offers Customer Care.",
+          "zh": "说清 what 与 why、明确告知更改已保存、语气克制温和、给出重试动作并保留客服出路。",
+          "ja": "事実と原因を明示し、保存済みである安心感、丁寧なトーン、再試行手順、サポート導線を確保。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "blame-free-and-plain-language",
+      "title": {
+        "en": "Drop blame, jargon, and dead links",
+        "zh": "去甩锅、去黑话、去空泛链接",
+        "ja": "責任転嫁・専門用語・空リンクを排除"
+      },
+      "summary": {
+        "en": "Focus on the problem rather than who caused it, speak in user language, and point to concrete recovery actions.",
+        "zh": "聚焦问题本身而非指责用户或第三方，把技术黑话和空泛链接换成具体、可立即执行的指引。",
+        "ja": "誰のせいかではなく問題に焦点を当て、開発用語や曖昧リンクを具体的な回復手順へ置き換える。"
+      },
+      "before": {
+        "label": {
+          "en": "Blame & jargon",
+          "zh": "推责与黑话",
+          "ja": "責め・専門用語"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Blame",
+              "zh": "甩锅",
+              "ja": "責任転嫁"
+            },
+            "text": {
+              "en": "\"Stripe isn't responding right now.\"",
+              "zh": "「Stripe 当前没有响应。」",
+              "ja": "「現在 Stripe が応答していません。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Shame",
+              "zh": "指责",
+              "ja": "責める"
+            },
+            "text": {
+              "en": "\"You entered the wrong…\"",
+              "zh": "「你输错了……」",
+              "ja": "「入力が間違っています……」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Jargon",
+              "zh": "黑话",
+              "ja": "専門用語"
+            },
+            "text": {
+              "en": "\"Couldn't fetch data\" / \"Credentials denied\" / \"Null reference exception\"",
+              "zh": "「Couldn't fetch data」/「Credentials denied」/「Null reference exception」",
+              "ja": "「Couldn't fetch data」／「Credentials denied」／「Null reference exception」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Dead link",
+              "zh": "空链接",
+              "ja": "空リンク"
+            },
+            "text": {
+              "en": "Bare \"Click here\" or vague \"Try again later.\"",
+              "zh": "光秃秃的「点击这里」或泛泛一句「请稍后再试」。",
+              "ja": "単体の「こちらをクリック」や曖昧な「後でもう一度お試しください」。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Calm & actionable",
+          "zh": "平实且可执行",
+          "ja": "明確で実行可能"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Own it",
+              "zh": "共担",
+              "ja": "引き受ける"
+            },
+            "text": {
+              "en": "\"We're having trouble connecting to Stripe.\"",
+              "zh": "「我们连接 Stripe 时遇到了问题。」",
+              "ja": "「Stripe への接続に問題が発生しています。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Neutral",
+              "zh": "中性",
+              "ja": "中立"
+            },
+            "text": {
+              "en": "Focus on what failed, and use \"an issue on our end\" when space allows.",
+              "zh": "聚焦问题本身而不羞辱用户；空间允许时注明「我们这边的技术问题」。",
+              "ja": "ユーザーを責めずに事象を伝え、余白があれば「こちら側の問題」と明記する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Plain",
+              "zh": "平实",
+              "ja": "平易"
+            },
+            "text": {
+              "en": "Explain what failed and what to do in everyday words—never dump stack traces.",
+              "zh": "像跟朋友说话一样说明出了什么事、该怎么做，绝不把 stack trace 甩给用户。",
+              "ja": "スタックトレースを出さず、誰にでも伝わる日常語で状況と対処を書く。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Specific",
+              "zh": "具体",
+              "ja": "具体行動"
+            },
+            "text": {
+              "en": "\"Upload a file under 10MB.\" / \"Check your connection and try again.\" / \"Learn how to resolve this\"",
+              "zh": "「请上传小于 10MB 的文件。」/「检查网络连接后重试。」/「了解如何解决此问题」",
+              "ja": "「10MB 未満のファイルをアップロードしてください」／「接続を確認して再試行」／「解決方法を見る」"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "generic-vs-unclear-failures",
+      "title": {
+        "en": "Diagnose generic vs. unclear copy",
+        "zh": "区分「泛化」与「含糊不清」",
+        "ja": "「一般化」と「不明瞭」を診断"
+      },
+      "summary": {
+        "en": "Generic and unclear messages fail in opposite ways—never pad a generic error into longer prose, and trace over-reused fallbacks back to root causes.",
+        "zh": "泛化与含糊不清病因不同、疗法相反：别把空话写长，也别把一条兜底文案套用到几十个具体失败上。",
+        "ja": "原因も直し方も異なる。曖昧な文を引き延ばさず、原因の特定・語彙の書き換え・使い回しの解体を使い分ける。"
+      },
+      "cases": [
+        {
+          "code": "Generic",
+          "symptom": {
+            "en": "\"Something went wrong and this action could not be completed.\"",
+            "zh": "「出错了，无法完成此操作。」",
+            "ja": "「問題が発生し、この操作を完了できませんでした。」"
+          },
+          "cause": {
+            "en": "Hides information the system already knows—says nothing and leaves users stranded without trust.",
+            "zh": "系统其实知道原因却隐瞒不说，什么都没回答，把用户晾在原地并消耗信任。",
+            "ja": "システムが把握している原因を伝えず何も言わないため、ユーザーを立ち往生させる。"
+          },
+          "fix": {
+            "en": "Do not make it longer. Ask what actually failed underneath and state that specific failure.",
+            "zh": "不要把它写得更长，而是去查清后台到底出了什么错，直接把那个原因说出来。",
+            "ja": "文を長くするのではなく、裏で何が起きたかを特定してその具体的な失敗を書く。"
+          }
+        },
+        {
+          "code": "Unclear",
+          "symptom": {
+            "en": "\"Make sure you allow the requested permissions and try again.\"",
+            "zh": "「请确保你允许了请求的权限后重试。」",
+            "ja": "「要求された権限を許可してからもう一度お試しください。」"
+          },
+          "cause": {
+            "en": "Tries to explain using system vocabulary instead of human terms—leaves users confused, blamed, or gaslit.",
+            "zh": "试图解释却用了系统内部词汇，让用户困惑、觉得被指责甚至被否定。",
+            "ja": "説明しようとしてシステム側の用語を使い、ユーザーを混乱させ責めた印象を与える。"
+          },
+          "fix": {
+            "en": "Rewrite in the user's vocabulary so they immediately recognize which setting or step to change.",
+            "zh": "用用户的词汇重写，而非系统的词汇，让用户一眼知道该改哪里。",
+            "ja": "システム用語ではなく、ユーザーが画面上で認識できる言葉で書き直す。"
+          }
+        },
+        {
+          "code": "Over-reused",
+          "symptom": {
+            "en": "One generic fallback string reused across dozens of distinct failures",
+            "zh": "同一条泛化消息被复用到几十个不同的失败场景",
+            "ja": "1つの汎用メッセージを何十もの異なる失敗場面で使い回している"
+          },
+          "cause": {
+            "en": "A team process symptom, not a copywriting problem—generic fallbacks belong only to rare edge cases.",
+            "zh": "这是开发和产品流程问题，不是文案问题；泛化兜底只适用于罕见 edge case。",
+            "ja": "文章力ではなく開発プロセスの問題。汎用フォールバックは稀な例外専用。"
+          },
+          "fix": {
+            "en": "Ask why the user hit each path and split specific copy; if shipping a temporary fallback, schedule a 1-month post-launch review.",
+            "zh": "反问「用户为何触发这个、后台发生了什么」并拆分文案；新上线用兜底须约定一个月后复审。",
+            "ja": "経路ごとに発生理由を問い直して個別文案へ分け、暫定フォールバックは公開1か月後に見直す。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "nine-point-ship-gate",
+      "title": {
+        "en": "Nine-point pre-ship audit gate",
+        "zh": "上线前九点评分门槛",
+        "ja": "公開前の9項目チェック関門"
+      },
+      "summary": {
+        "en": "Check every error message against nine concrete criteria before release—three or more 'No' answers block shipping.",
+        "zh": "每条错误提示上线前逐项核对九点清单：只要有三条或以上为「否」，就必须重写后再上线。",
+        "ja": "公開前に9項目でエラー文言を採点し、3つ以上が「いいえ」ならリリースを止める。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "1–3",
+            "zh": "1–3 项",
+            "ja": "1–3"
+          },
+          "title": {
+            "en": "Plain what, honest why, zero jargon",
+            "zh": "平实说清 what、交代 why、零黑话",
+            "ja": "平易な事実・誠実な原因・専門用語なし"
+          },
+          "detail": {
+            "en": "Verify the copy clearly states what happened and why (or honestly admits a system issue) without developer-only jargon.",
+            "zh": "核对是否用平实语言讲清发生了什么、为什么（或诚实承认系统问题），且避开非开发者看不懂的黑话。",
+            "ja": "起きたことと原因（または自社側の問題）を、非開発者にも伝わる言葉で書いたか確認する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "4–5",
+            "zh": "4–5 项",
+            "ja": "4–5"
+          },
+          "title": {
+            "en": "Blame-free wording and explicit reassurance",
+            "zh": "不推卸责任，安抚用户什么仍安全",
+            "ja": "責任転嫁せず、無事なものを明示"
+          },
+          "detail": {
+            "en": "Confirm neither the user nor a third party is blamed, and reassure users about untouched drafts, data, or payments.",
+            "zh": "确认未指责用户或第三方，并告知草稿、数据或付款未受影响，防止恐慌和无效重做。",
+            "ja": "ユーザーや外部を責めていないか、下書き・データ・決済が無事である安心材料を示したか確認する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "6–8",
+            "zh": "6–8 项",
+            "ja": "6–8"
+          },
+          "title": {
+            "en": "Actionable next step, way out, matched tone",
+            "zh": "明确下一步、留出路、语气匹配风险",
+            "ja": "次の一手・出口・リスクに合う口調"
+          },
+          "detail": {
+            "en": "Tell users what to do next, provide support or an alternate path if they cannot fix it, and match tone to the stakes.",
+            "zh": "告诉用户下一步做什么；自己修不了时给客服或替代路径；资金和数据受影响时保持严肃。",
+            "ja": "具体的な次の操作、自力解決できない場合のサポート導線、影響の重さに合う口調を確認する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "上线门槛",
+            "ja": "合否基準"
+          },
+          "title": {
+            "en": "Item 9 + ship rule: ≥3 'No' blocks release",
+            "zh": "第 9 项专案核查：≥3 条为「否」禁止上线",
+            "ja": "項目9＋基準：3つ以上「いいえ」で差し戻し"
+          },
+          "detail": {
+            "en": "Confirm the copy was written for this specific failure rather than lazily reusing a generic message. Three or more 'No' answers mean it is not ready to ship.",
+            "zh": "确认这是针对当前具体失败写的而非图省事复用泛化文案；九条中三条及以上为「否」不得上线。",
+            "ja": "使い回しの汎用文でなく固有の失敗向けかを確認。9項目中3つ以上が「いいえ」なら公開不可。"
+          },
+          "state": "gate"
+        }
+      ],
+      "callout": {
+        "en": "An error is a moment of care, not cleanup—always try to answer what happened, why, and how to fix it.",
+        "zh": "出错的一刻是「关怀」的时刻，不是「打扫」的时刻——尽量回答发生了什么、为什么、怎么解决。",
+        "ja": "エラーの瞬間は「後始末」ではなく「配慮」の場。何が起き、なぜで、どう直すかを答える。"
+      }
+    }
+  ]
+}

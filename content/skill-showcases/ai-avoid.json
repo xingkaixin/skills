@@ -1,0 +1,279 @@
+{
+  "sourceHash": "4f2e623181ffa486",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "magic-adverbs-and-delve",
+      "title": {
+        "en": "Strip Magic Adverbs, \"Delve\", and Pompous Verbs",
+        "zh": "去掉魔法副词、\"Delve\" 类高频词与装腔动词",
+        "ja": "大げさな副詞・\"delve\" 系語彙・回りくどい動詞を削る"
+      },
+      "summary": {
+        "en": "Replace inflated words like \"quietly\", \"delve\", \"leverage\", \"landscape\", and \"serves as\" with plain verbs and concrete facts.",
+        "zh": "把 \"quietly\"、\"delve\"、\"leverage\"、\"landscape\" 和 \"serves as\" 换成直白动词与具体行为。",
+        "ja": "\"quietly\"・\"delve\"・\"leverage\"・\"landscape\"・\"serves as\" といった AI 定番語を平易な動詞と具体的な事実に置き換える。"
+      },
+      "before": {
+        "label": {
+          "en": "AI-inflated draft",
+          "zh": "AI 堆砌腔",
+          "ja": "誇張された AI 調"
+        },
+        "format": "prose",
+        "meta": "Word Choice",
+        "content": {
+          "en": "Let's delve into the complex landscape of modern release tooling. We certainly need to leverage these robust frameworks, as the scheduler serves as a quiet intelligence quietly orchestrating workflows, decisions, and interactions.",
+          "zh": "让我们深入探讨现代发布工具的复杂全景。我们当然需要充分利用这些稳健的框架，因为调度器充当着一种静默的智能，悄然编排着工作流、决策与交互。",
+          "ja": "現代のリリースツールの複雑なランドスケープを深く掘り下げてみましょう。スケジューラはワークフロー、意思決定、インタラクションを静かに統率する存在として機能するため、これらの堅牢なフレームワークを確実に活用する必要があります。"
+        },
+        "highlight": {
+          "en": "quietly orchestrating",
+          "zh": "悄然编排",
+          "ja": "静かに統率"
+        },
+        "note": {
+          "en": "Packs five tropes into two sentences: \"delve\", \"landscape\", \"leverage robust\", \"serves as\", and magic adverb \"quietly\".",
+          "zh": "两句话叠了五类高频套路：delve、landscape、leverage robust、serves as 与魔法副词 quietly。",
+          "ja": "2文に5つの定番癖（delve・landscape・leverage robust・serves as・静かに）が集中している。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Direct human prose",
+          "zh": "平实人话",
+          "ja": "自然な文章"
+        },
+        "format": "prose",
+        "meta": "Plain Prose",
+        "content": {
+          "en": "Our release pipeline runs on one job scheduler. It queues builds, executes checks, and stops a deploy when tests fail.",
+          "zh": "我们的发布流水线只靠一个任务调度器。它负责排队构建、运行检查，并在测试失败时中止部署。",
+          "ja": "私たちのリリース基盤は単一のジョブスケジューラで動いています。ビルドをキューに入れ、チェックを実行し、テストが落ちたらデプロイを止めます。"
+        },
+        "highlight": {
+          "en": "queues builds, executes checks",
+          "zh": "排队构建、运行检查",
+          "ja": "ビルドをキューに入れ、チェックを実行し"
+        },
+        "note": {
+          "en": "Drops ornate nouns and copula dodges to say what the component actually does.",
+          "zh": "删掉宏大名词和「充当」绕弯，直接说清组件实际干了什么。",
+          "ja": "仰々しい名詞や「〜として機能する」を避け、実際の動作だけを述べている。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "negative-parallelism-countdown",
+      "title": {
+        "en": "Cut Negative Parallelism and \"Not X. Not Y. Just Z.\"",
+        "zh": "删掉否定排比与「不是 X，不是 Y，而是 Z」",
+        "ja": "否定の対比と「X ではない。Y でもない。Z だ。」を削る"
+      },
+      "summary": {
+        "en": "Repeated \"It's not X -- it's Y\" reframes, dramatic countdowns, and standalone punchy fragments manufacture false profundity.",
+        "zh": "高频使用「不是 X——而是 Y」、三段否定倒计时和极短碎片句，只是在制造虚假的深刻感。",
+        "ja": "「X ではなく Y だ」の連発、否定のカウントダウン、極端な短文の連打は、中身のない深刻さを演出するだけ。"
+      },
+      "before": {
+        "label": {
+          "en": "Manufactured drama",
+          "zh": "套路化反差",
+          "ja": "演出過剰な対比"
+        },
+        "format": "prose",
+        "meta": "Sentence Structure",
+        "content": {
+          "en": "It's not bold -- it's backwards. Not a bug. Not a feature. A fundamental design flaw. Half the issues you chase aren't in your code. They're in your head.",
+          "zh": "这并不大胆——这是倒退。不是 Bug。不是特性。而是根本性的设计缺陷。你追查的问题有一半不在代码里。而在你的脑子里。",
+          "ja": "これは大胆ではない——逆行している。バグでもない。仕様でもない。根本的な設計欠陥だ。あなたが追っている問題の半分はコードの中にはない。頭の中にある。"
+        },
+        "highlight": {
+          "en": "Not a bug. Not a feature.",
+          "zh": "不是 Bug。不是特性。",
+          "ja": "バグでもない。仕様でもない。"
+        },
+        "note": {
+          "en": "Combines em-dash reframe, countdown negation, and fragmented cadence without naming the actual flaw.",
+          "zh": "连用破折号反转、三段否定与断句节奏，却始终没说出缺陷究竟在哪。",
+          "ja": "ダッシュ反転・否定カウントダウン・断片文を重ねているが、具体的な欠陥が何も書かれていない。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Direct claim",
+          "zh": "直说问题",
+          "ja": "端的な指摘"
+        },
+        "format": "prose",
+        "meta": "Specific Cause",
+        "content": {
+          "en": "This design mutates state inside a getter, which makes retries flaky and slows down debugging.",
+          "zh": "这个设计把状态修改藏进了 getter，导致重试不稳定，也让排查变慢。",
+          "ja": "この設計では getter の内部で状態を変更しているため、リトライが不安定になりデバッグに時間がかかります。"
+        },
+        "highlight": {
+          "en": "mutates state inside a getter",
+          "zh": "把状态修改藏进了 getter",
+          "ja": "getter の内部で状態を変更"
+        },
+        "note": {
+          "en": "Names the cause and its cost in one plain sentence, without theatrical negations.",
+          "zh": "一句平实的话讲清具体原因和后果，不需要戏剧化铺垫。",
+          "ja": "原因と影響を1文で具体的に述べ、芝居がかった否定表現を使わない。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "false-suspense-and-tricolon",
+      "title": {
+        "en": "Drop False Suspense, \"The X? A Y.\", and Gerund Litanies",
+        "zh": "去掉虚假悬念、自问自答与三连动名词尾缀",
+        "ja": "もったいぶり・自問自答・三連断片と浅い総括を削る"
+      },
+      "summary": {
+        "en": "Remove \"Here's the kicker\", self-posed questions, unnamed \"experts\", verbless gerund lists, and shallow \"-ing\" commentary tails.",
+        "zh": "删掉「关键来了」「结果如何？灾难性的」、匿名「专家认为」、三连无主短语和空洞的收尾升华。",
+        "ja": "「ここからが本題」「結果は？壊滅的」、無名の「専門家」、動詞のない三連句、中身のない意義づけを取り除く。"
+      },
+      "before": {
+        "label": {
+          "en": "Synthetic cadence",
+          "zh": "虚假悬念与三连",
+          "ja": "わざとらしい展開"
+        },
+        "format": "prose",
+        "meta": "Tone & Rhythm",
+        "content": {
+          "en": "Here's the kicker. Experts argue adoption is accelerating. The result? Devastating. Fixing small bugs. Writing straightforward features. Implementing well-defined tickets -- highlighting its enduring legacy across the industry.",
+          "zh": "关键来了。专家认为普及正在加速。结果如何？灾难性的。修复小 Bug。编写简单特性。实现明确工单——彰显了它在整个行业的深远影响。",
+          "ja": "ここからが本題です。専門家は導入が加速していると指摘します。結果は？壊滅的でした。小さなバグを直すこと。単純な機能を書くこと。明確なチケットを実装すること——業界全体への永続的な影響を示しています。"
+        },
+        "highlight": {
+          "en": "The result? Devastating.",
+          "zh": "结果如何？灾难性的。",
+          "ja": "結果は？壊滅的でした。"
+        },
+        "note": {
+          "en": "Chains false suspense, vague attribution, rhetorical Q&A, a 3-item gerund litany, and a hollow \"highlighting\" tail.",
+          "zh": "把虚假悬念、空泛归因、自问自答、三连碎片和空洞升华全串在了一起。",
+          "ja": "不要な前置き、出典不明の引用、自問自答、三連の断片、空虚な総括が連続している。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Grounded statement",
+          "zh": "有据可查的表达",
+          "ja": "根拠のある記述"
+        },
+        "format": "prose",
+        "meta": "Real Evidence",
+        "content": {
+          "en": "After the team enabled autofix in March, CI failures on lint PRs fell by 40%, saving two hours of review time a week.",
+          "zh": "团队在三月开启自动修复后，格式检查 PR 的 CI 失败率下降了 40%，每周省出两小时审查时间。",
+          "ja": "3月に自動修正を有効にした後、リント PR の CI 失敗率は40%下がり、週2時間のレビュー時間が空きました。"
+        },
+        "highlight": {
+          "en": "fell by 40%",
+          "zh": "下降了 40%",
+          "ja": "40%下がり"
+        },
+        "note": {
+          "en": "Cites a concrete source and measurable result, then stops cleanly without forced grandeur.",
+          "zh": "给出明确来源和可衡量数字，说完事实就停，不强行拔高意义。",
+          "ja": "具体的な対象と数値を示し、大げさな総括を付けずに言い切る。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "editorial-trope-checklist",
+      "title": {
+        "en": "Editorial Check: Formatting, Coined Labels & Templates",
+        "zh": "审稿排查：排版、生造标签与模板化结构",
+        "ja": "推敲チェック：書式・造語ラベル・定型構成"
+      },
+      "summary": {
+        "en": "Any trope used once may pass; clustering them gives AI output away. Scan for these four structural tells before publishing.",
+        "zh": "单个套路偶尔出现未必违和，成堆出现或反复重复才会暴露 AI 腔。发布前重点扫这四类结构痕迹。",
+        "ja": "1回だけなら自然な表現も、重なると AI 臭が出る。公開前にこの4つの構造的な癖を点検する。"
+      },
+      "cases": [
+        {
+          "code": "FORMAT",
+          "symptom": {
+            "en": "Every bullet starts with **Bold**:, paired with 20+ em dashes and Unicode arrows (→)",
+            "zh": "每条列表都以 **加粗词**：开头，通篇二十多个破折号与 Unicode 箭头（→）",
+            "ja": "全箇条書きが **太字**: で始まり、em ダッシュや Unicode 矢印（→）が並ぶ"
+          },
+          "cause": {
+            "en": "Default LLM markdown formatting habits that humans rarely produce when typing directly.",
+            "zh": "模型默认的 Markdown 输出习惯，手工写作很少整篇这样排版。",
+            "ja": "手書きではほとんど使わない LLM 特有の Markdown 書式癖。"
+          },
+          "fix": {
+            "en": "Convert bold-first lists into natural paragraphs, cap em dashes to 2–3 per piece, and stick to plain quotes and ASCII ->.",
+            "zh": "把伪列表还原成自然段，全文破折号控制在 2–3 处以内，英文排版用直引号和普通 ->。",
+            "ja": "太字見出し箇条書きを通常の段落に戻し、em ダッシュは記事全体で2〜3箇所に抑え、通常の引用符や -> を使う。"
+          }
+        },
+        {
+          "code": "LABELS",
+          "symptom": {
+            "en": "Clusters of coined terms like \"supervision paradox\", \"acceleration trap\", or \"workload creep\"",
+            "zh": "扎堆出现「监督悖论」「加速陷阱」这类生造分析词",
+            "ja": "「監督パラドックス」「加速の罠」など自作の分析用語が並ぶ"
+          },
+          "cause": {
+            "en": "Appending abstract nouns (paradox, trap, creep, divide) acts as shorthand to skip the real argument.",
+            "zh": "往普通词后硬拼 paradox、trap、creep 等抽象词，用起名代替论证。",
+            "ja": "paradox・trap・creep などの抽象名詞を付けて、実際の論証を省いている。"
+          },
+          "fix": {
+            "en": "Delete the invented label and explain the underlying failure mechanism directly.",
+            "zh": "删掉生造概念，直接把问题发生的机制讲清楚。",
+            "ja": "造語ラベルを削り、起きている仕組みを普通の言葉で説明する。"
+          }
+        },
+        {
+          "code": "SUMMARY",
+          "symptom": {
+            "en": "Every section opens with \"In this section we'll explore...\" and ends with \"In conclusion, we've seen...\"",
+            "zh": "每小节开头预告、结尾总结，文末还写「综上所述，本文探讨了三个主题」",
+            "ja": "節ごとに予告と要約を繰り返し、最後に「結論として3つのテーマを見た」と締める"
+          },
+          "cause": {
+            "en": "Fractal summaries and signposted conclusions follow a rigid essay template instead of advancing the point.",
+            "zh": "分形总结与路标式结尾在机械套模板，反复复述前文已说过的话。",
+            "ja": "入れ子状の要約と結論宣言はテンプレート依存の繰り返しにすぎない。"
+          },
+          "fix": {
+            "en": "Delete section previews and \"In conclusion\" signposts; let the final concrete paragraph close the piece.",
+            "zh": "删去章节预告和「综上所述」路标，让最后一个有实质信息的段落自然收尾。",
+            "ja": "節の予告と「結論として」の標識を削り、実質的な最後の段落で自然に終わらせる。"
+          }
+        },
+        {
+          "code": "DESPITE",
+          "symptom": {
+            "en": "\"Despite its promise, X faces challenges... Despite these challenges, X continues to thrive.\"",
+            "zh": "先写「尽管前景广阔，但仍面临挑战」，紧接着写「尽管有这些挑战，依然蓬勃发展」",
+            "ja": "「有望だが課題がある」と書いた直後に「課題はあるが発展している」で締める"
+          },
+          "cause": {
+            "en": "A two-beat formula that mentions drawbacks only to wave them away with forced optimism.",
+            "zh": "用固定两拍假装客观，实质是敷衍问题、强行乐观收场。",
+            "ja": "課題を形式的に挙げた直後、根拠なく楽観論で打ち消す定型パターン。"
+          },
+          "fix": {
+            "en": "State the specific limitation honestly and leave open risks unresolved when the evidence warrants it.",
+            "zh": "如实交代具体局限，证据不支持乐观结论时就直接保留敞口风险。",
+            "ja": "具体的な制約を率直に書き、根拠がないなら楽観的な結論を無理に付けない。"
+          }
+        }
+      ]
+    }
+  ]
+}

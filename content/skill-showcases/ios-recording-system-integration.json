@@ -1,0 +1,381 @@
+{
+  "sourceHash": "8ed93089a377e293",
+  "cards": [
+    {
+      "kind": "diagnose",
+      "id": "ios-hard-boundaries",
+      "title": {
+        "en": "Four Hard iOS Recording Limits",
+        "zh": "四条 iOS 录音硬边界",
+        "ja": "iOS 録音の4つのOS制約"
+      },
+      "summary": {
+        "en": "Designs recording UX around four non-negotiable iOS platform constraints instead of fighting private system behavior.",
+        "zh": "开发前先对齐四条不可绕过的 iOS 硬边界，把灵动岛、操作按钮与后台录音收敛成稳定方案。",
+        "ja": "回避不能な4つの iOS 制約を前提に設計し、Live Activity・アクションボタン・バックグラウンド録音の破綻を防ぐ。"
+      },
+      "cases": [
+        {
+          "code": "2003329396",
+          "symptom": {
+            "en": "Cold background mic start fails with AUIOClient_StartIO failed (2003329396)",
+            "zh": "冷后台直接起录报 AUIOClient_StartIO failed (2003329396)",
+            "ja": "コールド状態からのバックグラウンド録音開始が 2003329396 で失敗"
+          },
+          "cause": {
+            "en": "2003329396 decodes to FourCC 'what': iOS requires first-time AVAudioSession mic activation in the foreground—no private Home Screen shortcut exists.",
+            "zh": "2003329396 解码为 FourCC 'what'：初次麦克风 AVAudioSession 激活必须在前台发生，第三方没有桌面直录通道。",
+            "ja": "2003329396 は FourCC 'what' に該当。初回のマイク AVAudioSession 有効化は前面起動が必須で、裏口 API はない。"
+          },
+          "fix": {
+            "en": "Try background start first; when StartIO rejects it, clear audioSessionPrimed and hand off via continueInForeground to open the app.",
+            "zh": "始终先试后台起录；遇到 StartIO 拒绝时清掉 audioSessionPrimed，改走 continueInForeground 拉起前台激活会话。",
+            "ja": "まずバックグラウンド開始を試み、拒否されたら audioSessionPrimed を消去して continueInForeground で前面へ切り替える。"
+          }
+        },
+        {
+          "code": "ActionBtn",
+          "symptom": {
+            "en": "Settings toggle cannot tell whether the Action Button is assigned",
+            "zh": "设置页开关无法判断操作按钮是否已绑定本 App",
+            "ja": "設定画面でアクションボタンの割当状態が取得できない"
+          },
+          "cause": {
+            "en": "iOS exposes no public API to read Action Button assignment and no URL scheme to deep-link into its Settings page.",
+            "zh": "系统既没有读取 Action Button 绑定状态的公开 API，也不支持深链直达其系统设置页。",
+            "ja": "割当状態を読む公開 API も、システム設定の該当画面へ直接遷移するディープリンクも存在しない。"
+          },
+          "fix": {
+            "en": "Replace fake on/off toggles with a neutral \"System Action: Available\" label plus a setup sheet guiding users to Settings -> Action Button.",
+            "zh": "不要假装能读状态；UI 改为中性「系统动作：已提供」配引导 sheet（系统设置 → 操作按钮 → 选择本 App 动作）。",
+            "ja": "偽のオンオフスイッチをやめ、中立的な「システムアクション提供済み」表示と設定手順シートへ置き換える。"
+          }
+        },
+        {
+          "code": "LiveAct",
+          "symptom": {
+            "en": "Dynamic Island renders but freezes or feels unresponsive",
+            "zh": "灵动岛能显示，但状态停滞像没上岛一样",
+            "ja": "Dynamic Island に表示されるのに更新が止まり反応しない"
+          },
+          "cause": {
+            "en": "Live Activity updates are system-managed content pushes, not a realtime stream; pushing every transcript token or second triggers OS throttling.",
+            "zh": "Live Activity update 是系统托管的内容更新而非实时流通道，高频推送会被系统限流。",
+            "ja": "Live Activity の更新はシステム管理の配信でありリアルタイムストリームではないため、高頻度更新は OS に制限される。"
+          },
+          "fix": {
+            "en": "Keep live transcripts off Activity updates, throttle background updates to >=2s, guard activityState == .active, and let Text(timerStartDate, style: .timer) tick locally.",
+            "zh": "实时转写不触发 update，后台更新节流到 ≥2 秒，推送前 guard activityState == .active，计时交给 Text(timerStartDate, style: .timer)。",
+            "ja": "文字起こしストリームは更新対象から外し、更新間隔を 2 秒以上へ抑え、activityState == .active を確認してタイマーはシステム描画に任せる。"
+          }
+        },
+        {
+          "code": "AuthBG",
+          "symptom": {
+            "en": "Background recording unexpectedly pulls the app into the foreground",
+            "zh": "后台起录时把 App 意外拉到前台",
+            "ja": "バックグラウンド録音開始時にアプリが意図せず前面へ飛び出す"
+          },
+          "cause": {
+            "en": "Calling requestAuthorization for microphone or speech recognition while in the background forces iOS to foreground the app.",
+            "zh": "在后台调用 requestAuthorization 请求麦克风或语音识别权限会触发系统把 App 拉到前台。",
+            "ja": "バックグラウンドで requestAuthorization を呼ぶと、iOS が権限ダイアログ表示のためアプリを前面へ引き上げる。"
+          },
+          "fix": {
+            "en": "Check authorizationStatus() only in the background—never request; degrade gracefully to audio-only recording if speech permission is absent.",
+            "zh": "后台只读 authorizationStatus() 判断状态、绝不弹窗请求；语音识别未授权时自动降级为纯录音。",
+            "ja": "バックグラウンドでは authorizationStatus() の参照のみ行い要求しない。音声認識が未許可なら録音のみへ縮退する。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "action-button-state-machine",
+      "title": {
+        "en": "Action Button State Machine",
+        "zh": "Action Button 状态机",
+        "ja": "アクションボタンの状態遷移"
+      },
+      "summary": {
+        "en": "Always tries background capture first and falls back to foreground only when StartIO fails, avoiding false foreground launches.",
+        "zh": "按运行状态分流 perform()：永远先试后台起录，硬件拒绝时再切前台，避免保守判断退化成一按就开 App。",
+        "ja": "perform() を状態別に分岐し、常にバックグラウンド録音を先に試して拒否時のみ前面起動へ逃がす。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "BG Stop",
+            "zh": "后台停止",
+            "ja": "録音停止"
+          },
+          "title": {
+            "en": "Background Session Active -> Stop & Process",
+            "zh": "后台会话正在录音 → 停止并处理",
+            "ja": "バックグラウンド録音中 → 停止して処理"
+          },
+          "detail": {
+            "en": "Pressing the Action Button while a background recording runs always stops and finalizes it reliably; call setActive(false) on the audio session when finished.",
+            "zh": "后台录音进行中再次按下按钮，稳定停止并进入后处理；结束时对 AVAudioSession 执行 setActive(false)。",
+            "ja": "バックグラウンド録音中の再押下は常に確実に停止・後処理へ進め、終了時に AVAudioSession を setActive(false) にする。"
+          }
+        },
+        {
+          "badge": {
+            "en": "FG Hand",
+            "zh": "前台接管",
+            "ja": "前面引継"
+          },
+          "title": {
+            "en": "Already Recording or Foreground -> Hand Off to UI",
+            "zh": "已在录音或 App 在前台 → 交由前台接管",
+            "ja": "録音中または前面表示中 → 録音画面へ引き継ぎ"
+          },
+          "detail": {
+            "en": "Post a notification so the in-app recording screen takes control using the exact same preview component shared with background sessions.",
+            "zh": "发通知交由前台录音页接管，并确保桌面入口起的会话与应用内录音页共用同一套预览组件。",
+            "ja": "通知で前面の録音画面へ制御を渡し、ホーム起動の録音とアプリ内画面で同一のプレビュー部品を共有する。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Try BG",
+            "zh": "先试后台",
+            "ja": "背景試行"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Cold Background First Press -> Attempt Background Capture",
+            "zh": "冷后台首次触发 → 始终先尝试后台起录",
+            "ja": "コールド起動の初回 → まずバックグラウンド試行"
+          },
+          "detail": {
+            "en": "Use AudioRecordingIntent + LiveActivityIntent with openAppWhenRun = false (supportedModes [.background, .foreground(.dynamic)] or @available ForegroundContinuableIntent). Never require the current process to be primed upfront—start AVAudioEngine first, then attach ASR.",
+            "zh": "主 App Intent 采用 AudioRecordingIntent + LiveActivityIntent（openAppWhenRun = false，按系统版本双分支兼容）。别把「当前进程已 primed」当前置条件，先起 AVAudioEngine 硬件成功后再挂实时转写。",
+            "ja": "openAppWhenRun = false の AudioRecordingIntent + LiveActivityIntent を用い、「現プロセスで primed 済み」を前提条件にしない。先に AVAudioEngine を起動し成功後に文字起こしを接続する。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Fallback",
+            "zh": "切前台",
+            "ja": "前面切替"
+          },
+          "state": "fallback",
+          "title": {
+            "en": "StartIO Rejected -> Clear Primed & Open Foreground",
+            "zh": "后台起录失败 → 清 primed 标记并开前台",
+            "ja": "StartIO 拒否 → primed 解除し前面起動"
+          },
+          "detail": {
+            "en": "If AVAudioEngine fails with 2003329396 ('what'), clear persisted audioSessionPrimed in UserDefaults and call continueInForeground to open the app cleanly.",
+            "zh": "若起录报 2003329396（'what'），清掉 UserDefaults 持久化的 audioSessionPrimed，调用 continueInForeground 打开主 App 完成激活。",
+            "ja": "2003329396（'what'）で失敗したら UserDefaults の audioSessionPrimed を消し、continueInForeground でアプリを前面起動する。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Widget/Control Extension Intents must set openAppWhenRun = true, write pendingAction to UserDefaults, and isolate shared code with -D WIDGET_EXTENSION.",
+        "zh": "Widget/Control 扩展的 Intent 必然 openAppWhenRun = true，仅通过 UserDefaults 写 pendingAction；扩展源码用 -D WIDGET_EXTENSION 隔离主 App 录音服务。",
+        "ja": "Widget/Control 拡張の Intent は openAppWhenRun = true で UserDefaults に pendingAction を書き、-D WIDGET_EXTENSION で本体サービスから分離する。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "live-activity-throttling",
+      "title": {
+        "en": "Live Activity Update Throttling",
+        "zh": "灵动岛更新防限流",
+        "ja": "Live Activity の更新制御"
+      },
+      "summary": {
+        "en": "Stops Dynamic Island from stalling by decoupling realtime ASR text, delegating timer ticks to SwiftUI, and fixing island tap routing.",
+        "zh": "切断转写流对灵动岛的高频推送、改用系统自走时并把路由挂在 DynamicIsland 本体，解决「上岛像没上」。",
+        "ja": "文字起こし配信を切り離し、タイマーをシステム描画へ委ね、DynamicIsland 本体へ URL を付与して更新停止を防ぐ。"
+      },
+      "before": {
+        "label": {
+          "en": "Throttled & broken",
+          "zh": "易被限流写法",
+          "ja": "制限される実装"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Push",
+              "zh": "推送",
+              "ja": "更新"
+            },
+            "text": {
+              "en": "Call Activity.update on every streaming ASR delta and elapsed-second tick, even after the activity ends.",
+              "zh": "每次收到实时转写增量或每秒计时都调 Activity.update，且不检查 activity 是否仍有效。",
+              "ja": "文字起こしの差分や1秒ごとの経過ごとに Activity.update を送り、失効状態も確認しない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Timer",
+              "zh": "计时",
+              "ja": "タイマー"
+            },
+            "text": {
+              "en": "Render pushed elapsedSeconds integers directly, causing jittery widths and frozen counters in background.",
+              "zh": "直接渲染推送过来的 elapsedSeconds，后台限流后秒数卡住或宽度来回抖动。",
+              "ja": "配信された elapsedSeconds を描画し、バックグラウンド制限で秒数が止まり桁幅も揺れる。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Route",
+              "zh": "路由",
+              "ja": "遷移"
+            },
+            "text": {
+              "en": "Attach .widgetURL(...) only to the Lock Screen view, leaving taps on the Dynamic Island unrouted.",
+              "zh": "只在锁屏视图挂 .widgetURL(...)，点灵动岛本体无法路由回录音页。",
+              "ja": "ロック画面ビューにだけ .widgetURL(...) を付け、Dynamic Island タップ時の遷移が抜ける。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "With skill",
+          "zh": "使用后",
+          "ja": "導入後"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Throttle",
+              "zh": "节流",
+              "ja": "頻度制限"
+            },
+            "text": {
+              "en": "Never trigger Live Activity updates from transcript streams; throttle background updates to >=2s and guard activityState == .active.",
+              "zh": "转写等实时流不触发 update；后台更新节流到 ≥2 秒，且推送前必须 guard activityState == .active。",
+              "ja": "文字起こしストリームでは更新せず、バックグラウンド更新を 2 秒以上へ抑え、送信前に guard activityState == .active を挟む。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Timer",
+              "zh": "自走时",
+              "ja": "自動計測"
+            },
+            "text": {
+              "en": "Store timerStartDate in ContentState and render Text(timerStartDate, style: .timer) with stable text, implicit animations off, and .monospacedDigit().",
+              "zh": "在 ContentState 放 timerStartDate，用 Text(timerStartDate, style: .timer) 系统自走时，配合稳定文本、关隐式动画与 .monospacedDigit() 防抖。",
+              "ja": "ContentState に timerStartDate を持ち、Text(timerStartDate, style: .timer) と暗黙アニメ無効化・.monospacedDigit() で揺れを防ぐ。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Route",
+              "zh": "点岛路由",
+              "ja": "遷移保証"
+            },
+            "text": {
+              "en": "Attach .widgetURL(...) directly on DynamicIsland and re-check recording state whenever the app becomes active.",
+              "zh": "把 .widgetURL(...) 挂在 DynamicIsland 本体上，并在 App 回到 active 时兜底检查录音状态。",
+              "ja": ".widgetURL(...) を DynamicIsland 本体へ付与し、アプリ復帰時にも録音状態を再確認する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Live Activity supports a genuine on/off toggle (app decides creation); Action Button cannot be toggled because its state is unreadable.",
+          "zh": "Live Activity 可做真开关（创建由 App 控制）；Action Button 状态不可读，不可做成开关。",
+          "ja": "Live Activity はアプリ制御のため真のオンオフ設定が可能だが、アクションボタンは不可。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "asr-websocket-routing",
+      "title": {
+        "en": "Real-Time ASR Protocol Routing",
+        "zh": "实时 ASR 协议与音频管线",
+        "ja": "リアルタイム ASR 方式分岐"
+      },
+      "summary": {
+        "en": "Unifies Apple Speech and WebSocket providers behind protocol SpeechTranscribing while keeping PCM capture decoupled from transcription.",
+        "zh": "用 protocol SpeechTranscribing 统一封装多种实时转写协议，复用 16kHz PCM 管线并隔离硬件录音风险。",
+        "ja": "protocol SpeechTranscribing の背後に各 ASR 方式を統一し、16kHz PCM パイプラインとハードウェア録音を分離する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Provider or pipeline layer",
+        "zh": "协议范式或管线层",
+        "ja": "方式・パイプライン層"
+      },
+      "toLabel": {
+        "en": "Wire contract",
+        "zh": "传输规范",
+        "ja": "通信仕様"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "OpenAI-Realtime JSON stream (e.g. Qwen)",
+            "zh": "OpenAI-Realtime JSON 事件流（如通义千问）",
+            "ja": "OpenAI-Realtime 型 JSON ストリーム（Qwen 等）"
+          },
+          "target": {
+            "en": "JSON + Base64",
+            "zh": "JSON + Base64",
+            "ja": "JSON + Base64"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Send Bearer auth + OpenAI-Beta: realtime=v1; wait for session.created -> session.update (pcm/16k, server_vad, language) -> session.updated before receiving; upload input_audio_buffer.append (base64), finalize via session.finish, and save directly with no second-pass transcription.",
+            "zh": "Bearer 鉴权 + OpenAI-Beta: realtime=v1；握手 session.created → session.update（pcm/16k、server_vad、language）→ 收到 session.updated 再进收循环；上行 input_audio_buffer.append（base64），session.finish 拿终稿直接保存不做二次转写。",
+            "ja": "Bearer と OpenAI-Beta: realtime=v1 を付与し、session.created → session.update → session.updated 後に受信開始。base64 で input_audio_buffer.append を送り、session.finish の確定文をそのまま保存し再文字起こししない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Custom binary frame (e.g. Doubao)",
+            "zh": "自定义二进制帧（如火山豆包）",
+            "ja": "独自バイナリフレーム（Doubao 等）"
+          },
+          "target": {
+            "en": "4B Header + Gzip",
+            "zh": "4 字节头 + Gzip",
+            "ja": "4B ヘッダ + Gzip"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Authenticate with App-Key / Access-Key / Resource-Id headers; pack a 4-byte header (version/msgType/flags/serial/compression) + big-endian length + Gzip payload; sequence fullClientRequest -> audioOnly frames -> empty payload with lastPacket.",
+            "zh": "使用 App-Key / Access-Key / Resource-Id 多 header 鉴权；帧结构为 4 字节头（version/msgType/flags/serial/compression）+ 大端长度 + Gzip payload；按 fullClientRequest → audioOnly → 空 payload + lastPacket 收尾。",
+            "ja": "App-Key / Access-Key / Resource-Id ヘッダで認証し、4バイトヘッダ＋ビッグエンディアン長＋Gzip ペイロードで構成。fullClientRequest → audioOnly → 空ペイロード＋lastPacket の順で終了する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Shared audio capture & failure isolation",
+            "zh": "通用音频管线与启动顺序",
+            "ja": "共通音声パイプラインと起動順序"
+          },
+          "target": {
+            "en": "16kHz PCM / 200ms",
+            "zh": "16kHz PCM 分块",
+            "ja": "16kHz PCM 分割"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Configure .playAndRecord with [.mixWithOthers, .allowBluetoothHFP], resample via AVAudioConverter to PCM 16kHz/Int16/mono in 200ms chunks, and always start AVAudioEngine before attaching ASR so transcription errors never break recording.",
+            "zh": "会话配 .playAndRecord + [.mixWithOthers, .allowBluetoothHFP]，用 AVAudioConverter 重采样为 PCM 16kHz/Int16/mono 累积 200ms 发送；必须先起 AVAudioEngine 成功后再挂转写，转写故障不能拖垮录音。",
+            "ja": ".playAndRecord と [.mixWithOthers, .allowBluetoothHFP] を設定し、AVAudioConverter で PCM 16kHz/Int16/mono を 200ms 単位に整形。必ず AVAudioEngine 起動成功後に ASR を接続し、ASR 障害で録音を落とさない。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Verify streaming vs. non-streaming dialect support per model; use actors for controllers/ASR core, locks for @unchecked Sendable audio callbacks, and project.yml + xcodegen generate instead of editing pbxproj.",
+        "zh": "方言与语种能力按具体接口型号核对，不把自动识别包装成多语种选择；控制器与 ASR 核心用 actor，音频回调加锁，工程改动只改 project.yml 跑 xcodegen generate。",
+        "ja": "方言・言語対応はストリーミング対応可否をモデル別に確認する。制御と ASR は actor、音声コールバックはロックで保護し、pbxproj は手編集せず project.yml と xcodegen generate を使う。"
+      }
+    }
+  ]
+}

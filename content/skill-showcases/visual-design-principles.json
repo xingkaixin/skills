@@ -1,0 +1,409 @@
+{
+  "sourceHash": "4bffd13bc5986e8c",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "buzzwords-vs-visual-relations",
+      "title": {
+        "en": "Describe relations, not buzzwords",
+        "zh": "写清对象关系，不喊空洞口号",
+        "ja": "抽象語ではなく要素間の関係で指定"
+      },
+      "summary": {
+        "en": "Replace vague design slogans with concrete object boundaries, reading impact, and minimal structural edits.",
+        "zh": "把「统一左对齐」「增加留白」这类空话，变成指明具体对象、共用边界与最小改法的精确判断。",
+        "ja": "「左揃え」「余白を増やす」などの曖昧な表現を、対象・共有境界・最小修正の指定へ置き換える。"
+      },
+      "before": {
+        "label": {
+          "en": "Hollow slogans",
+          "zh": "空泛口号",
+          "ja": "曖昧な指摘"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Layout",
+              "zh": "布局",
+              "ja": "配置"
+            },
+            "text": {
+              "en": "\"Left-align everything, add more whitespace, and use a premium color palette.\"",
+              "zh": "「统一左对齐、增加留白、换成高级配色。」",
+              "ja": "「すべて左揃えにして余白を増やし、高級感のある配色に。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Review",
+              "zh": "评审",
+              "ja": "レビュー"
+            },
+            "text": {
+              "en": "\"Alignment feels off—please polish and make the heading larger.\"",
+              "zh": "「对齐不统一，建议优化，顺便把标题再放大一点。」",
+              "ja": "「整列がバラバラなので整え、見出しも大きくしてください。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Redesign",
+              "zh": "全换",
+              "ja": "総替え"
+            },
+            "text": {
+              "en": "Replace working layouts wholesale and wrap every row in a new card just to look designed.",
+              "zh": "为了显得做了设计而推翻原有有效关系，给每行都套上新卡片、边框和装饰图标。",
+              "ja": "デザインした感を出すために有効な既存構造を捨て、全行をカードや枠線で囲う。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Concrete relations",
+          "zh": "具体对象关系",
+          "ja": "具体的な関係指定"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Shared edge",
+              "zh": "共边",
+              "ja": "共有辺"
+            },
+            "text": {
+              "en": "\"Share one right edge between the service copy and contact info to form a steady text line beside the illustration.\"",
+              "zh": "「业务说明与联系信息共用右边界，形成邻接插画的稳定文字边。」",
+              "ja": "「業務説明と連絡先の右端を揃え、イラスト脇に安定した文字のラインを作る。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Locatable",
+              "zh": "可定位",
+              "ja": "最小修正"
+            },
+            "text": {
+              "en": "\"The phone block starts further right than the copy above; move it into the same column and recheck long URLs.\"",
+              "zh": "「底部电话组起点比上方说明更靠右，缺少共同边界；移入同一内容列并复查长网址。」",
+              "ja": "「下部の電話番号が上の本文より右寄り。同じ列へ収め、長い URL が収まるか再確認する。」"
+            }
+          },
+          {
+            "tag": {
+              "en": "Minimal",
+              "zh": "最小改",
+              "ja": "最小限"
+            },
+            "text": {
+              "en": "Keep valid existing relations and UI components; fix grouping and hierarchy before touching color or decoration.",
+              "zh": "先指明原稿应保留的有效关系，复用现有组件；先修分组、位置与层级，不靠边框掩盖结构。",
+              "ja": "有効な既存関係と UI 部品を保ち、色や装飾より先にグループ化・位置・階層を最小修正する。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "four-stage-design-and-audit",
+      "title": {
+        "en": "Four-stage design and visual audit",
+        "zh": "从定重点到验收四步法",
+        "ja": "重点定義から仕上がり検証の4段階"
+      },
+      "summary": {
+        "en": "Tie every decision to the reading task, apply minimal structural fixes first, and inspect rendered pixels before calling work done.",
+        "zh": "先定任务重点与保留项，再写成对象关系、做最小结构修改，最后按实际渲染画面验收修正。",
+        "ja": "閲覧目的と維持要素を決め、構造を最小修正し、実寸レンダリングを検査してから完了とする。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "1. Task",
+            "zh": "1. 定重点",
+            "ja": "1. 目的"
+          },
+          "title": {
+            "en": "Clarify reading task and preserve valid relations",
+            "zh": "确定重点、约束与原方案有效关系",
+            "ja": "閲覧目的・制約と残すべき関係を確定"
+          },
+          "detail": {
+            "en": "Identify audience, goal, and display size—quiet long-form reading needs no ad-style focal point. Preserve user copy, data, brand assets, and working layouts.",
+            "zh": "明确受众、阅读或操作目标与展示尺寸（安静长文不必设广告式焦点）；改版前先指出原方案应保留的有效关系。",
+            "ja": "対象・目的・サイズを確定（静かな長文に広告調の強い焦点は不要）。既存の有効な関係・文言・資産を残す。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "2. Map",
+            "zh": "2. 写关系",
+            "ja": "2. 関係"
+          },
+          "title": {
+            "en": "Write visual intent as object relationships",
+            "zh": "把分组、对齐、重复与主次写成关系",
+            "ja": "近接・整列・反復・対比を関係で記述"
+          },
+          "detail": {
+            "en": "Specify which items group together, which edges or baselines connect across groups, which roles repeat, and what dominates while secondary copy stays legible.",
+            "zh": "明确哪些项同组、哪些文字或图片边界跨组相连、哪些角色重复同样式，以及谁主导、谁退居次要仍可读。",
+            "ja": "同組の項目、グループ横断の共通基準線、反復する役割、主役と可読性を保つ脇役を明示する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "3. Edit",
+            "zh": "3. 最小改",
+            "ja": "3. 修正"
+          },
+          "title": {
+            "en": "Make minimal structural edits first",
+            "zh": "先调分组位置与层级，再碰字体和装饰",
+            "ja": "色や装飾より先に構造を最小修正"
+          },
+          "detail": {
+            "en": "Do not default to left-align, ban centering, or inflate titles. Reuse existing UI styles and never add cards, borders, or icons to hide layout issues.",
+            "zh": "不默认左对齐或放大标题，也不一律禁居中；复用已有组件样式，不用额外卡片、边框或动画掩盖结构问题。",
+            "ja": "左揃え固定や見出し拡大を前提にせず既存スタイルを再利用。構造の問題を枠線やアイコンで隠さない。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "4. 验收",
+            "ja": "4. 検証"
+          },
+          "title": {
+            "en": "Inspect rendered output, not your intent",
+            "zh": "检查渲染后的画面，而非自我意图",
+            "ja": "意図ではなく描画結果を検査"
+          },
+          "detail": {
+            "en": "Audit copy accuracy, zoomed-out grouping, shared lines, and real-size legibility. Fix visible misalignment before delivery—or explicitly state what was not visually checked.",
+            "zh": "按实际尺寸与缩览检查文案完整性、分组、对齐和可读性；授权内可见问题先修再复查，未看渲染必须如实说明。",
+            "ja": "文言の正確さ・縮小時のまとまり・整列線・実寸可読性を点検。見える不具合は直してから完了とし、未検証は明記する。"
+          },
+          "state": "gate"
+        }
+      ],
+      "callout": {
+        "en": "Never claim 'better because this skill was used'—quality conclusions require rendered evidence.",
+        "zh": "不要声称「用了本 Skill 所以设计更好」——质量结论必须基于实际渲染成品的检查证据。",
+        "ja": "「このスキルを使ったので良くなった」とは主張しない。品質判断には実際の描画確認の根拠が必要。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "task-based-reference-loading",
+      "title": {
+        "en": "Load only the reference you need",
+        "zh": "按任务按需加载参考规范",
+        "ja": "課題に応じて参照ガイドを読み分け"
+      },
+      "summary": {
+        "en": "Avoid dumping all eight references into context; route directly to the single module matching the visual problem.",
+        "zh": "不要一次加载全部八份参考文件，按当前视觉任务精准读取对应的决策与验收模块。",
+        "ja": "全8件の参照を一度に読み込まず、目の前の課題に合う指針ファイルだけをピンポイントで開く。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Current task",
+        "zh": "当前任务",
+        "ja": "現在の課題"
+      },
+      "toLabel": {
+        "en": "Reference file",
+        "zh": "按需读取",
+        "ja": "参照ファイル"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Cluttered grouping, weak alignment, fragmented whitespace, unclear focus",
+            "zh": "创建或重排页面；诊断分组、对齐、留白与焦点",
+            "ja": "ページ構成・グループ化・整列・余白・焦点の診断"
+          },
+          "target": {
+            "en": "references/layout.md",
+            "zh": "references/layout.md",
+            "ja": "references/layout.md"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Apply proximity, shared edges across groups, whitespace shape, repetition, and contrast to real relationships.",
+            "zh": "从阅读任务出发判断亲密性、跨组共同基准、留白形状、重复角色与对比主次。",
+            "ja": "閲覧目的から近接・グループ横断の基準線・余白の形・反復・対比を判断する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Type hierarchy, font clashes, CJK/Latin mixing, wrapping details",
+            "zh": "设置文字层级、选字体、处理字体冲突或中英混排",
+            "ja": "文字階層・書体衝突・日中英混植・折り返し調整"
+          },
+          "target": {
+            "en": "references/typography.md",
+            "zh": "references/typography.md",
+            "ja": "references/typography.md"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Use one family's weight range before adding fonts; check real sizes, baselines, and six contrast dimensions.",
+            "zh": "优先用单家族字重建立区分，按真实中英文尺寸检查基线、标点与六维对比。",
+            "ja": "書体を増やす前に単一書体のウェイト幅を活用し、実寸のベースラインと6軸対比を確認。"
+          }
+        },
+        {
+          "when": {
+            "en": "Palette choices, accent overuse, foreground/background legibility",
+            "zh": "选择颜色、调整强调色或检查前景背景关系",
+            "ja": "配色選定・強調色の調整・前景と背景の視認性"
+          },
+          "target": {
+            "en": "references/color.md",
+            "zh": "references/color.md",
+            "ja": "references/color.md"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Assign color roles before hex values; check luminance, area, and surrounding context, and separate brand from UI states.",
+            "zh": "先指定用途再定色值，检查明暗、面积与环境，分开品牌识别色与状态语义色。",
+            "ja": "色コードより先に役割を決め、明度・面積・周囲環境を確認。ブランド色と状態色を分離する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Web/app screens, forms, tables, responsive reflow",
+            "zh": "实现网页或应用界面、调整表单数据表与响应式",
+            "ja": "Web/アプリ UI・フォーム・データ表・レスポンシブ"
+          },
+          "target": {
+            "en": "references/ui.md",
+            "zh": "references/ui.md",
+            "ja": "references/ui.md"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Adapt print principles to interactive UI: keep field ownership and states intact across viewports without building a new system.",
+            "zh": "把印刷原则转用到真实产品：窄屏重排保留归属与状态，不为使用本 Skill 另起设计系统。",
+            "ja": "印刷原則を UI へ適用。画面幅が変わってもラベル帰属や状態表示を保ち、新システムを作らない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Pre-delivery QA, design critique, or comparing two versions",
+            "zh": "交付前检查、只做评审或比较多个版本",
+            "ja": "納品前チェック・デザインレビュー・案の比較"
+          },
+          "target": {
+            "en": "references/review.md",
+            "zh": "references/review.md",
+            "ja": "references/review.md"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Audit content accuracy, zoom-out scan, shared edges, and real sizes; deliver locatable fixes without unsolicited rewrites.",
+            "zh": "按内容准确度、缩览层级、对齐与实际尺寸逐项验收；只评审时给最小改法，不擅自改版。",
+            "ja": "内容精度・縮小確認・共有線・実寸可読性を検証。レビュー時は勝手に作り直さず最小修正案を示す。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "common-visual-failure-patterns",
+      "title": {
+        "en": "Diagnose four recurring layout bugs",
+        "zh": "四类高频视觉失衡与改法",
+        "ja": "よくある4つの視覚崩れと最小修正"
+      },
+      "summary": {
+        "en": "Trace messy screens back to broken proximity, missing shared edges, competing weights, or weak luminance—then apply the smallest fix.",
+        "zh": "透过杂乱表象定位失效的分组、对齐、对比或明暗关系，用最小改动恢复清晰层级。",
+        "ja": "乱れの背後にある近接・整列・対比・明度の崩れを特定し、最小限の変更で階層を整える。"
+      },
+      "cases": [
+        {
+          "code": "Proximity",
+          "symptom": {
+            "en": "Headings float midway between paragraphs, or form hints sit closer to the next input",
+            "zh": "标题夹在两段正中间，或表单帮助文案更靠近下一个字段",
+            "ja": "見出しが前後の中間に浮く／フォームの補足が次の入力欄に近い"
+          },
+          "cause": {
+            "en": "Equal spacing implies equal membership, blurring which items belong together when zoomed out.",
+            "zh": "相等间距暗示同级关系，拆散了真实语义归属，缩览时无法辨认分组。",
+            "ja": "等間隔が同列関係を暗示し、本来の帰属やグループ境界が縮小時に見分けられなくなる。"
+          },
+          "fix": {
+            "en": "Pull the element closer to its owned group and open space on the opposite side without crushing legibility.",
+            "zh": "缩小元素与所属内容的距离、拉开另一侧组间距离，同时保持可读与可操作空间。",
+            "ja": "所属する側を近づけ反対側の余白を広げる。ただし可読性や操作領域は潰さない。"
+          }
+        },
+        {
+          "code": "Alignment",
+          "symptom": {
+            "en": "Blocks all use text-align: left yet still look disconnected across the page",
+            "zh": "各块都设了左对齐，整页看起来依然松散脱节",
+            "ja": "各要素を左揃えにしても画面全体が散漫に見える"
+          },
+          "cause": {
+            "en": "Local text-align does not connect separate containers; independent paddings or ragged text facing a hard image edge create fragmented gaps.",
+            "zh": "局部 text-align 不等于跨组联系；独立容器内边距或文字参差边正对图片硬边都会夹出零碎空隙。",
+            "ja": "局所的な text-align ではコンテナ間が結ばれず、不揃いな内側余白や画像硬辺とギザギザ端の対向が分断を生む。"
+          },
+          "fix": {
+            "en": "Anchor related groups to a shared column edge, baseline, or hard image edge using the project's layout grid.",
+            "zh": "用现有布局网格让关联组共用同一列边、基线或图片硬边，不靠空格或一次性补丁凑对齐。",
+            "ja": "既存のレイアウトグリッドで関連グループの列端・ベースライン・画像端を共通基準へ揃える。"
+          }
+        },
+        {
+          "code": "Contrast",
+          "symptom": {
+            "en": "A large thin heading and a small ultra-bold subtitle fight for first glance",
+            "zh": "大而细的标题与小而极粗的副标题互相争夺焦点",
+            "ja": "大きく細い見出しと小さく極太の副見出しが視線を奪い合う"
+          },
+          "cause": {
+            "en": "Visual dominance combines size, weight, area, color, and whitespace—sorting by font size alone misses weight competition.",
+            "zh": "视觉重量由字号、字重、面积、色彩和留白共同决定，只看字号表无法判断真实主次。",
+            "ja": "視覚的重みはサイズ・太さ・面積・色・余白の合算であり、文字サイズだけでは主従が決まらない。"
+          },
+          "fix": {
+            "en": "Pick one dominant element for the task and align size and weight behind it, or tone down secondary items.",
+            "zh": "先按任务选定主导项，让字号与字重共同支持它，或减弱次要项而非继续放大标题。",
+            "ja": "目的に合う主役を1つ決め、サイズと太さを揃えて支持するか、脇役の主張を抑える。"
+          }
+        },
+        {
+          "code": "Color",
+          "symptom": {
+            "en": "Distinct hues remain hard to read, or error states rely on color alone",
+            "zh": "不同色相的前景背景仍难读，或错误与选中状态只靠颜色表达",
+            "ja": "色相を変えても読みにくい／エラーや選択状態が色だけで示されている"
+          },
+          "cause": {
+            "en": "Different hues with similar luminance still collapse in contrast; repeating brand color across states erases status clarity.",
+            "zh": "明暗接近时色相不同照样难读；状态只靠颜色或为重复品牌色淡化状态差异都会损害可用性。",
+            "ja": "明度が近いと色相が違っても判読しづらく、色だけの状態表示やブランド色との混同が識別性を損なう。"
+          },
+          "fix": {
+            "en": "Fix luminance contrast first at real size, keep accent area small, and pair state colors with text or shape markers.",
+            "zh": "先在真实尺寸下调整明暗对比并控制强调色面积，为错误与选中状态同时提供文字或形状标记。",
+            "ja": "実寸で明度差を先に確保して強調色の面積を抑え、状態色には必ず文字や形状の目印を添える。"
+          }
+        }
+      ]
+    }
+  ]
+}

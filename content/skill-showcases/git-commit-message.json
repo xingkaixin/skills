@@ -1,0 +1,367 @@
+{
+  "sourceHash": "15259c562d707c5a",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "imperative-subject-test",
+      "title": {
+        "en": "Imperative subject self-check",
+        "zh": "祈使语气标题对照",
+        "ja": "命令形サブジェクトの検証"
+      },
+      "summary": {
+        "en": "Tests every subject against 'If applied, this commit will ___' so git logs read cleanly at a glance.",
+        "zh": "用“If applied, this commit will ___”检验每条标题，去掉过去式、空泛词和细节堆砌。",
+        "ja": "「If applied, this commit will ___」に当てはめて件名を検証し、過去形や曖昧表現をなくす。"
+      },
+      "before": {
+        "label": {
+          "en": "Fails imperative check",
+          "zh": "未通过自检",
+          "ja": "不合格の例"
+        },
+        "format": "list",
+        "meta": "git log",
+        "items": [
+          {
+            "tag": {
+              "en": "Past tense",
+              "zh": "过去式",
+              "ja": "過去形"
+            },
+            "text": {
+              "en": "fixed two build-breaking issues: + reverted ClassMetadata...",
+              "zh": "fixed two build-breaking issues: + reverted ClassMetadata...",
+              "ja": "fixed two build-breaking issues: + reverted ClassMetadata..."
+            }
+          },
+          {
+            "tag": {
+              "en": "Vague",
+              "zh": "空泛",
+              "ja": "曖昧"
+            },
+            "text": {
+              "en": "Tweaks to package-info.java files",
+              "zh": "Tweaks to package-info.java files",
+              "ja": "Tweaks to package-info.java files"
+            }
+          },
+          {
+            "tag": {
+              "en": "No context",
+              "zh": "无信息",
+              "ja": "情報不足"
+            },
+            "text": {
+              "en": "polishing",
+              "zh": "polishing",
+              "ja": "polishing"
+            }
+          },
+          {
+            "tag": {
+              "en": "Descriptive",
+              "zh": "描述式",
+              "ja": "説明調"
+            },
+            "text": {
+              "en": "More fixes for broken stuff",
+              "zh": "More fixes for broken stuff",
+              "ja": "More fixes for broken stuff"
+            }
+          }
+        ],
+        "note": {
+          "en": "Inconsistent casing and tense, vague intent, and multiple unrelated edits packed into one line.",
+          "zh": "大小写与时态混乱、指向不清，一条塞进多项无关改动。",
+          "ja": "時制や大文字が不統一で意図が読めず、無関係な変更が1行に混在している。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Passes imperative check",
+          "zh": "通过祈使自检",
+          "ja": "命令形チェック通過"
+        },
+        "format": "list",
+        "meta": "≤ 50 chars",
+        "items": [
+          {
+            "tag": {
+              "en": "Fix",
+              "zh": "修复",
+              "ja": "Fix"
+            },
+            "text": {
+              "en": "Fix failing CompositePropertySourceTests",
+              "zh": "Fix failing CompositePropertySourceTests",
+              "ja": "Fix failing CompositePropertySourceTests"
+            }
+          },
+          {
+            "tag": {
+              "en": "Rework",
+              "zh": "重整",
+              "ja": "Rework"
+            },
+            "text": {
+              "en": "Rework @PropertySource early parsing logic",
+              "zh": "Rework @PropertySource early parsing logic",
+              "ja": "Rework @PropertySource early parsing logic"
+            }
+          },
+          {
+            "tag": {
+              "en": "Add",
+              "zh": "新增",
+              "ja": "Add"
+            },
+            "text": {
+              "en": "Add tests for ImportSelector meta-data",
+              "zh": "Add tests for ImportSelector meta-data",
+              "ja": "Add tests for ImportSelector meta-data"
+            }
+          },
+          {
+            "tag": {
+              "en": "Simplify",
+              "zh": "简化",
+              "ja": "Simplify"
+            },
+            "text": {
+              "en": "Simplify serialize.h's exception handling",
+              "zh": "Simplify serialize.h's exception handling",
+              "ja": "Simplify serialize.h's exception handling"
+            }
+          }
+        ],
+        "note": {
+          "en": "Capitalized, imperative verb, no trailing period, and readable on its own in git log.",
+          "zh": "首字母大写、祈使动词开头、结尾无句号，每条都能独立读懂。",
+          "ja": "先頭大文字・命令形・末尾ピリオドなしで、単体でも意味が通る。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "explain-why-not-how",
+      "title": {
+        "en": "Explain why, not how",
+        "zh": "正文写原因，不复述代码",
+        "ja": "手順ではなく「なぜ」を書く"
+      },
+      "summary": {
+        "en": "Replaces line-by-line diff summaries with the prior flaw, fix rationale, and side effects that the diff cannot show.",
+        "zh": "不再把 diff 改法翻译成文字，而是写清改动前的问题、如此修改的原因与副作用。",
+        "ja": "差分を見れば分かる手順の言い換えをやめ、変更前の問題・理由・副作用を本文に残す。"
+      },
+      "before": {
+        "label": {
+          "en": "Restating the diff",
+          "zh": "复述代码怎么改",
+          "ja": "差分の焼き直し"
+        },
+        "format": "code",
+        "meta": "git commit",
+        "code": "Update serialize.h.\nDeleted state and exceptmask fields from stream classes,\nremoved setstate(), and replaced calls with direct throw.",
+        "highlight": "Deleted state and exceptmask",
+        "note": {
+          "en": "Trailing period, missing blank line, and only repeats what the diff already shows.",
+          "zh": "标题带句号且缺空行，正文只复述删了哪些字段，看不出为何要删。",
+          "ja": "末尾ピリオド付きで空行もなく、差分を見れば分かる変更手順しか書かれていない。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Context & rationale",
+          "zh": "交代背景与原因",
+          "ja": "背景と理由を明記"
+        },
+        "format": "code",
+        "meta": "72-char wrap",
+        "code": "Simplify serialize.h's exception handling\n\nRemove 'state' and 'exceptmask' from serialize.h streams.\n\nAs exceptmask always included 'failbit', and setstate was always\ncalled with bits = failbit, all it did was raise an exception.\nReplace setstate with direct throws (also removes dead code).",
+        "highlight": "all it did was raise an exception.",
+        "note": {
+          "en": "Blank-line separated, wrapped at 72 chars, and preserves why those variables were redundant.",
+          "zh": "空行分隔、72 字符折行，几个月后回看仍能立刻理解删掉两个变量的依据。",
+          "ja": "空行区切り・72文字折り返しで、数か月後でも変数を削った根拠が即座に伝わる。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "commit-message-anatomy",
+      "title": {
+        "en": "Four-part message structure",
+        "zh": "四段式结构与字数约束",
+        "ja": "4層構造とフォーマット規則"
+      },
+      "summary": {
+        "en": "Enforces the seven rules across subject, blank separator, wrapped body, and footer metadata so git tools parse reliably.",
+        "zh": "把七条规范落到标题、空行、72 字符正文与尾部元数据四层，保证 git 工具解析不出错。",
+        "ja": "7つの規則を件名・空行・72文字本文・末尾メタデータの4層に整理し、git の解析崩れを防ぐ。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Message block",
+        "zh": "消息区块",
+        "ja": "構成ブロック"
+      },
+      "toLabel": {
+        "en": "Rule",
+        "zh": "约束",
+        "ja": "ルール"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Line 1 · Subject",
+            "zh": "第 1 行 · Subject",
+            "ja": "1行目 · 件名"
+          },
+          "target": {
+            "en": "~50 chars (≤72)",
+            "zh": "约 50 字符（≤72）",
+            "ja": "約50文字（上限72）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Imperative mood, capitalized, no trailing period. GitHub truncates subjects longer than 72 characters.",
+            "zh": "祈使语气、首字母大写、结尾不加句号；72 字符为硬上限，超过会被 GitHub 截断。",
+            "ja": "命令形・先頭大文字・末尾ピリオドなし。72文字を超えると GitHub で切り詰められる。"
+          }
+        },
+        {
+          "when": {
+            "en": "Line 2 · Blank line",
+            "zh": "第 2 行 · 空行分隔",
+            "ja": "2行目 · 空行"
+          },
+          "target": {
+            "en": "Required with body",
+            "zh": "有正文必填",
+            "ja": "本文ありなら必須"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Must separate subject and body so git log, shortlog, and rebase parse correctly. Simple changes can omit the body.",
+            "zh": "有正文时必须留空行，否则 git log、shortlog、rebase 会解析错乱；简单改动可只写单行。",
+            "ja": "本文がある場合は空行を入れないと git log・shortlog・rebase の解析が崩れる。単純な変更は1行のみでよい。"
+          }
+        },
+        {
+          "when": {
+            "en": "Body · What & why",
+            "zh": "正文 · What 与 Why",
+            "ja": "本文 · What と Why"
+          },
+          "target": {
+            "en": "Wrap at 72 chars",
+            "zh": "72 字符手动折行",
+            "ja": "72文字で手動改行"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Git does not auto-wrap; wrap at 72 to stay under 80 when indented. Explain prior behavior, the flaw, rationale, and side effects.",
+            "zh": "git 不自动换行，72 字符给缩进留余量（总宽 ≤80）；讲清改动前状态、问题、解法原因与不直观后果。",
+            "ja": "git は自動折り返ししないためインデント込み80字以内に収める。問題・理由・副作用を記述する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Footer · Metadata",
+            "zh": "尾部 · 关联元数据",
+            "ja": "末尾 · メタデータ"
+          },
+          "target": {
+            "en": "Resolves: #123",
+            "zh": "Resolves: #123",
+            "ja": "Resolves: #123"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Place issue and PR references (Resolves: #123, See also: #456, #789) together at the bottom of the body.",
+            "zh": "issue 与 PR 引用（Resolves: #123、See also: #456, #789）统一放在正文底部。",
+            "ja": "issue や PR の参照（Resolves: #123、See also: #456, #789）は本文の末尾へまとめる。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Follow existing repo conventions first (such as Conventional Commits feat:/fix: prefixes or team language), and apply these structure and clarity rules underneath.",
+        "zh": "项目已有既有惯例（如 Conventional Commits 的 feat:/fix: 前缀或语言选择）时服从惯例，本规范约束其下的结构与表达质量。",
+        "ja": "プロジェクト固有の規約（Conventional Commits の feat:/fix: や使用言語など）を優先しつつ、配下の構造と記述品質に本規則を適用する。"
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "commit-drafting-pitfalls",
+      "title": {
+        "en": "Common commit drafting traps",
+        "zh": "常见提交编写问题",
+        "ja": "よくあるコミット記述の罠"
+      },
+      "summary": {
+        "en": "Catches oversized mixed commits, broken git parsing, and unwrapped paragraphs before running git commit.",
+        "zh": "在执行 git commit 前拦住混杂提交、缺空行错乱和未折行超宽段落。",
+        "ja": "git commit 前に混在コミット、空行欠落、未折り返しの長文を検知して修正する。"
+      },
+      "cases": [
+        {
+          "code": "> 50 chars",
+          "symptom": {
+            "en": "Subject will not fit within ~50 characters",
+            "zh": "标题怎么缩都超过 50 字符",
+            "ja": "件名が約50文字に収まらない"
+          },
+          "cause": {
+            "en": "Multiple unrelated changes are bundled into one non-atomic commit.",
+            "zh": "一次提交塞进了多件不内聚的改动，违背 atomic commit 原则。",
+            "ja": "無関係な複数の変更を1つのコミットへ詰め込んでいる。"
+          },
+          "fix": {
+            "en": "Split the diff into smaller atomic commits so each does one cohesive thing.",
+            "zh": "按逻辑内聚度拆分成多条 atomic commit，每条只做一件事。",
+            "ja": "論理的にまとまった単位へコミットを分割し、1コミット1目的にする。"
+          }
+        },
+        {
+          "code": "no blank",
+          "symptom": {
+            "en": "git shortlog or rebase merges body text into the subject",
+            "zh": "git shortlog 或 rebase 把正文粘进标题",
+            "ja": "shortlog や rebase で本文が件名に連結される"
+          },
+          "cause": {
+            "en": "Body starts immediately on line 2 with no blank line below the subject.",
+            "zh": "subject 与 body 之间缺少空行，破坏了 git 的标题/正文分界。",
+            "ja": "件名と本文のあいだに空行がなく、git の区切り判定が壊れた。"
+          },
+          "fix": {
+            "en": "Insert one blank line after the subject, or keep a single-line commit when no body is needed.",
+            "zh": "在标题与正文之间补一个空行；无需正文时直接用单行 commit。",
+            "ja": "件名の直後に1行空けるか、本文不要な変更は1行だけのコミットにする。"
+          }
+        },
+        {
+          "code": "no wrap",
+          "symptom": {
+            "en": "Body paragraphs overflow 80-column terminals in git log",
+            "zh": "git log 缩进后正文超出 80 列终端宽度",
+            "ja": "git log の字下げで本文が80桁をはみ出す"
+          },
+          "cause": {
+            "en": "Git does not auto-wrap paragraphs, so long lines spill over once indented.",
+            "zh": "git 不会自动换行，正文未在 72 字符处手动折行导致缩进后超宽。",
+            "ja": "git は自動改行しないため、手動折り返ししないとインデント込みで80桁を超える。"
+          },
+          "fix": {
+            "en": "Wrap body lines manually at 72 characters and separate bullet items with blank lines.",
+            "zh": "正文每行手动折到 72 字符，列表项用 - 或 * 加空格并用空行分隔。",
+            "ja": "本文を72文字で手動改行し、箇条書きはハイフンやアスタリスクと空行で区切る。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "sourceHash": "ed71b8894bc0940e",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "klip-section-routing",
+      "title": {
+        "en": "Route Required Sections by KLIP Category",
+        "zh": "按 KLIP 类别选配必需章节",
+        "ja": "KLIP カテゴリ別に必須セクションを選ぶ"
+      },
+      "summary": {
+        "en": "Not every KLIP needs every heading. Classify the technical decision first, then include only the sections that category requires.",
+        "zh": "不是每篇 KLIP 都要写全所有章节。先定文档类别，再按对应清单裁剪结构。",
+        "ja": "すべての章を毎回書く必要はない。意思決定の種類を見極め、該当カテゴリの必須章だけを採用する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "KLIP Category",
+        "zh": "KLIP 类别",
+        "ja": "KLIP カテゴリ"
+      },
+      "toLabel": {
+        "en": "Required Sections",
+        "zh": "必需章节",
+        "ja": "必須セクション"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Feature Design",
+            "zh": "功能设计（Feature Design）",
+            "ja": "機能設計（Feature Design）"
+          },
+          "target": {
+            "en": "Background · Goals · Design · Acceptance",
+            "zh": "背景 · 目标/非目标 · 设计概览 · 验收标准",
+            "ja": "背景・目標/非目標・設計概要・受入基準"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Optional: prerequisites, glossary, component/storage design, rollout phases, and open questions.",
+            "zh": "可选：前置依赖、术语表、组件设计、数据存储、实施阶段、待讨论。",
+            "ja": "任意：前提依存・用語集・コンポーネント/データ設計・段階計画・未決事項。"
+          }
+        },
+        {
+          "when": {
+            "en": "Architecture Evaluation",
+            "zh": "架构评估（Architecture Evaluation）",
+            "ja": "アーキテクチャ評価"
+          },
+          "target": {
+            "en": "Findings · Criteria · Results · Recommendation",
+            "zh": "现状结论 · 评估维度 · 评估结果 · 最终建议",
+            "ja": "現状結論・評価軸・評価結果・最終提言"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Includes background and goals/non-goals; optional cost/risk, target design, migration plan, and rollback.",
+            "zh": "含背景与目标/非目标；可选成本与风险、目标态设计、迁移计划、回滚策略。",
+            "ja": "背景・目標/非目標に加え、任意でコスト/リスク・目標設計・移行計画・ロールバックを添える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Protocol / Streaming Design",
+            "zh": "协议与流式设计（Protocol/Streaming）",
+            "ja": "プロトコル・ストリーミング設計"
+          },
+          "target": {
+            "en": "Current State · Protocol · Server/FE · Compat",
+            "zh": "现状结论 · 协议/服务端/前端设计 · 兼容性要求",
+            "ja": "現状結論・プロトコル・前後端設計・互換性"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Used for changes like upgrading fin-echarts kline charts from replace mode to append streaming.",
+            "zh": "适合如 fin-echarts kline 从 replace 升级为 append 流式追加这类端到端协议变更。",
+            "ja": "fin-echarts の kline を replace から append ストリーミングへ拡張するような変更に適用。"
+          }
+        },
+        {
+          "when": {
+            "en": "Codebase Review",
+            "zh": "代码库审查（Codebase Review）",
+            "ja": "コードベースレビュー"
+          },
+          "target": {
+            "en": "Background · Status · P0/P1/P2 · Rollout Order",
+            "zh": "背景 · 现状 · 发现与方案(P0/P1/P2) · 落地顺序",
+            "ja": "背景・現状・指摘と対策(P0/P1/P2)・着手順"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Ranks concrete findings by priority alongside goals/non-goals and key file references.",
+            "zh": "配目标/非目标与关键参考位置，按 P0/P1/P2 排定优化发现与建议落地顺序。",
+            "ja": "目標/非目標と参照箇所を添え、発見事項と対策を P0/P1/P2 の優先順で整理する。"
+          }
+        },
+        {
+          "when": {
+            "en": "State Migration & Runtime Optimization",
+            "zh": "状态迁移与运行时优化",
+            "ja": "状態移行・実行時最適化"
+          },
+          "target": {
+            "en": "State Boundaries / Test Matrix · Acceptance",
+            "zh": "状态边界 / 测试矩阵 · 验收标准",
+            "ja": "状態境界 / テスト行列・受入基準"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "State Migration requires state boundaries & phase progress; Runtime Optimization requires design plan & test matrix.",
+            "zh": "状态迁移必含现状结论、状态边界与阶段进展；运行时优化必含设计方案与测试矩阵。",
+            "ja": "状態移行は状態境界と段階進捗、実行最適化は設計案とテスト行列を必須とする。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Output filename always follows klip-{N}-{english-slug}.md with a matching # title and mandatory YAML frontmatter.",
+        "zh": "输出统一命名为 klip-{N}-{english-slug}.md，一级标题与 slug 对齐，并带必需的 YAML frontmatter。",
+        "ja": "出力ファイル名は klip-{N}-{english-slug}.md、見出し # は slug と一致させ、YAML frontmatter を必須にする。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "vague-rfc-vs-code-klip",
+      "title": {
+        "en": "Vague RFC vs. Code-Grounded KLIP",
+        "zh": "空泛 RFC 对比基于代码的 KLIP",
+        "ja": "曖昧な RFC vs. コード根拠付き KLIP"
+      },
+      "summary": {
+        "en": "Replace motivational filler and guesswork with mandatory frontmatter, cited code locations, explicit open items, and a single decision boundary.",
+        "zh": "砍掉自我夸奖和臆测，换上必需 frontmatter、真实代码落点、明确的待确认标记与收敛边界。",
+        "ja": "美辞麗句や推測を排し、必須 frontmatter・コード根拠・未決の明示・単一の意思決定境界で書く。"
+      },
+      "before": {
+        "label": {
+          "en": "Vague RFC",
+          "zh": "空泛 RFC",
+          "ja": "曖昧な RFC"
+        },
+        "format": "code",
+        "meta": "draft-rfc.md",
+        "content": {
+          "en": "# Streaming Kline Upgrade\nThis exciting upgrade will greatly improve UX!\nRight now the chart probably re-renders everything.\nWe will add append mode and maybe redo caching,\nwhich is clearly the right direction for v2.",
+          "zh": "# K 线流式升级\n这个令人兴奋的方案将极大提升用户体验！\n目前图表大概每次都是全量重绘。\n我们计划加上 append 模式，顺便也许重构缓存，\n这显然是 v2 非常正确的方向。",
+          "ja": "# K線ストリーミング改善\nこの素晴らしい提案は UX を劇的に向上させます！\n現状のチャートはおそらく毎回全再描画しています。\nappend モードを追加し、ついでにキャッシュも直す予定で、\nv2 にとって明らかに正しい方向です。"
+        },
+        "highlight": {
+          "en": "probably re-renders everything",
+          "zh": "大概每次都是全量重绘",
+          "ja": "おそらく毎回全再描画"
+        },
+        "note": {
+          "en": "Missing frontmatter, motivational padding, unverified claims, and scope creep in one paragraph.",
+          "zh": "缺 frontmatter、充斥夸赞废话、未查代码靠猜、还把未决缓存重构混进同一段。",
+          "ja": "frontmatter 欠如、無根拠な推測、宣伝文句、スコープ膨張が混在している。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Code-Grounded KLIP",
+          "zh": "落地代码的 KLIP",
+          "ja": "コード根拠付き KLIP"
+        },
+        "format": "code",
+        "meta": "klip-12-kline-append.md",
+        "content": {
+          "en": "---\nAuthor: \"@kevin\"\nUpdated: 2026-04-01\nStatus: Draft\n---\n## Current State\n`fin-echarts` kline renderer only supports `replace` (`待确认`: file path).\n## Protocol Addition (TBD): `append` payload with `candles[]`; caching deferred to next KLIP.",
+          "zh": "---\nAuthor: \"@kevin\"\nUpdated: 2026-04-01\nStatus: Draft\n---\n## 现状结论\n`fin-echarts` kline 当前仅支持 `replace` 模式（具体文件落点待确认）。\n## 协议补充（待讨论）：新增 `append` 指令携带 `candles[]`；缓存策略在后续 klip 中补充。",
+          "ja": "---\nAuthor: \"@kevin\"\nUpdated: 2026-04-01\nStatus: Draft\n---\n## 現状結論\n`fin-echarts` kline は現在 `replace` のみ対応（該当ファイルは要確認）。\n## プロトコル補足（要議論）：`candles[]` 付き `append` を追加。キャッシュ戦略は後続 klip に分離。"
+        },
+        "highlight": {
+          "en": "`待确认`: file path",
+          "zh": "具体文件落点待确认",
+          "ja": "該当ファイルは要確認"
+        },
+        "note": {
+          "en": "Mandatory frontmatter, honest TBD markers for unverified facts, and clean deferral of out-of-scope work.",
+          "zh": "具备必需 frontmatter，未核对事实坦诚标“待确认”，超出边界的策略明示留待后续 klip。",
+          "ja": "必須 frontmatter を備え、未検証の事実は明示的に保留、スコープ外は後続 klip へ切り離す。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "klip-core-workflow",
+      "title": {
+        "en": "Five-Step KLIP Authoring Workflow",
+        "zh": "KLIP 五步撰写流程",
+        "ja": "KLIP 作成の5ステップ"
+      },
+      "summary": {
+        "en": "Load the house convention reference first, gather verified codebase facts, and emit a clean self-contained Markdown proposal.",
+        "zh": "动笔前先读规范参考，收集代码事实与既有决策，再按统一格式输出自包含文档。",
+        "ja": "最初に規約リファレンスを読み、コードベースの事実を集めてから自己完結した Markdown を書き出す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "步骤 1",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Read conventions & identify category",
+            "zh": "先读规范参考并判定类别",
+            "ja": "規約を読みカテゴリを判定"
+          },
+          "detail": {
+            "en": "Read references/klip-conventions.md before writing, then map user intent to one of the 6 KLIP categories.",
+            "zh": "动笔前先读取 references/klip-conventions.md，再根据意图归类到 6 种 KLIP 之一。",
+            "ja": "執筆前に references/klip-conventions.md を読み込み、意図を6カテゴリのいずれかへ分類する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "步骤 2",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Select applicable sections",
+            "zh": "按类别选定必需与可选章节",
+            "ja": "該当セクションを取捨選択"
+          },
+          "detail": {
+            "en": "Pick the required sections from the category matrix and include optional sections only when they carry decisions.",
+            "zh": "对照章节选配表挑出必需项，仅在确实承载决策时加入可选章节。",
+            "ja": "カテゴリ表から必須章を選び、意思決定に必要な任意章だけを足す。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "步骤 3",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Gather verified facts & constraints",
+            "zh": "收集代码事实、约束与已定决策",
+            "ja": "コード事実・制約・既決事項を収集"
+          },
+          "detail": {
+            "en": "Verify real file paths, function names, and data structures from the repo; mark anything unchecked as 待确认.",
+            "zh": "从代码库核实文件路径、函数名与数据结构，尚未验证之处如实标为“待确认”。",
+            "ja": "ファイルパス・関数名・データ構造を実コードで確認し、未確認箇所は「待确认」（要確認）と明記する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 4",
+            "zh": "步骤 4",
+            "ja": "手順 4"
+          },
+          "title": {
+            "en": "Draft under KLIP discipline",
+            "zh": "严守写作原则撰写正文",
+            "ja": "KLIP の執筆原則に沿って起草"
+          },
+          "detail": {
+            "en": "Add Author/Updated/Status frontmatter, write Chinese prose with English tech terms/code untranslated, and keep one scope boundary.",
+            "zh": "补齐 frontmatter，中文为主体且保留英文术语与代码标识，严守单一决策边界与零废话。",
+            "ja": "必須 frontmatter を付け、中国語本文＋英語の技術用語/コード原語維持、単一境界と簡潔さを徹底する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 5",
+            "zh": "步骤 5",
+            "ja": "手順 5"
+          },
+          "title": {
+            "en": "Emit klip-{N}-{slug}.md",
+            "zh": "输出 klip-{N}-{slug}.md",
+            "ja": "klip-{N}-{slug}.md を出力"
+          },
+          "detail": {
+            "en": "Use language-tagged fenced code blocks, aligned pipe tables, and - [ ] / - [x] / - [~] checklists for pending, done, and deferred items.",
+            "zh": "使用带语言标签的代码块、对齐的 Markdown 表格，以及 - [ ] / - [x] / - [~] 清单状态。",
+            "ja": "言語付きコードブロック、整列テーブル、- [ ] / - [x] / - [~] のチェックリストで整形して保存する。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "non-negotiable-writing-principles",
+      "title": {
+        "en": "Four Non-Negotiable KLIP Principles",
+        "zh": "四条不可妥协的 KLIP 写作原则",
+        "ja": "譲れない4つの KLIP 執筆原則"
+      },
+      "summary": {
+        "en": "Catch the four structural habits that turn crisp design proposals into untrustworthy or bloated docs.",
+        "zh": "排查最容易毁掉技术设计文档可信度的四类毛病。",
+        "ja": "設計書の信頼性を損なう4つの典型的な崩れを検出して直す。"
+      },
+      "cases": [
+        {
+          "code": "UNVERIFIED",
+          "symptom": {
+            "en": "Current system behavior is stated confidently without citing any file, function, or schema.",
+            "zh": "对系统现状言之凿凿，却没有任何文件路径、函数名或数据结构出处。",
+            "ja": "現行挙動を断定しているのに、ファイルパス・関数名・データ構造の根拠が無い。"
+          },
+          "cause": {
+            "en": "Describing architecture from memory or assumptions instead of reading the codebase.",
+            "zh": "凭印象或猜测补全现状，没有回到代码库核验。",
+            "ja": "実コードを確認せず、記憶や想像で現状を書いてしまった。"
+          },
+          "fix": {
+            "en": "Cite the real file path, function name, or type — or mark unverified details explicitly as 待确认 instead of fabricating.",
+            "zh": "引用真实文件路径、函数名或数据结构；尚未核实就明确写“待确认”或留占位符，绝不编造。",
+            "ja": "実在のパス・関数名・型を明記し、未検証なら推測で埋めずに「待确认」（要確認）と記す。"
+          }
+        },
+        {
+          "code": "MIXED STATE",
+          "symptom": {
+            "en": "Settled decisions and tentative proposals sit inside the same paragraph.",
+            "zh": "已敲定的结论与待商议的建议混杂在同一段话里。",
+            "ja": "確定した決定事項と検討中の提案が同じ段落に混在している。"
+          },
+          "cause": {
+            "en": "Failing to separate definitive conclusions from open design questions.",
+            "zh": "没有用不同章节和语气区分“已决”与“未决”。",
+            "ja": "断定表現と未決表現をセクション単位で切り分けていない。"
+          },
+          "fix": {
+            "en": "Use definitive language for conclusions and put open items under 待讨论, 待确认, or 建议 — never mix both in one paragraph.",
+            "zh": "结论章节用确定语气，未决项单独放入“待讨论”“待确认”或“建议”，绝不混在同一段。",
+            "ja": "結論は断定調で書き、未決事項は「待讨论」「待确认」「建议」へ分離して同一段落に混ぜない。"
+          }
+        },
+        {
+          "code": "SCOPE CREEP",
+          "symptom": {
+            "en": "A single KLIP expands to redesign adjacent subsystems and long-term policies.",
+            "zh": "一篇 KLIP 写着写着把相邻模块和远期策略全塞了进来。",
+            "ja": "1本の KLIP に周辺サブシステムや将来方針まで際限なく膨らんでしまう。"
+          },
+          "cause": {
+            "en": "Letting follow-up ideas dilute the document's minimal viable decision boundary.",
+            "zh": "没有守住“一篇文档只覆盖一个内聚决策边界”的约束。",
+            "ja": "1文書1意思決定境界という最小スコープを守れていない。"
+          },
+          "fix": {
+            "en": "Cut overflow cleanly and call it out as a future KLIP reference (e.g. \"该策略在后续 klip 中补充\").",
+            "zh": "果断切分溢出内容，在文档里明示留给后续 KLIP（如“该策略在后续 klip 中补充”）。",
+            "ja": "溢れた論点は切り離し、後続 KLIP で扱う旨（例：後続 klip で補足）を明記する。"
+          }
+        },
+        {
+          "code": "NO PADDING",
+          "symptom": {
+            "en": "Opening or closing sentences only reassure the reader that the proposal is valuable.",
+            "zh": "开头或结尾出现只为安抚读者的夸奖句，没有实质信息。",
+            "ja": "提案の良さをアピールするだけで情報や決定を含まない文が混ざる。"
+          },
+          "cause": {
+            "en": "Importing motivational filler instead of writing strictly for engineering decisions.",
+            "zh": "习惯性加入铺垫与鼓劲套话，稀释技术信号密度。",
+            "ja": "技術判断ではなく説得用の装飾文を混ぜてしまっている。"
+          },
+          "fix": {
+            "en": "Delete every sentence that does not carry concrete information or a decision.",
+            "zh": "逐句检查：凡是不承载事实信息或明确决策的句子一律删掉。",
+            "ja": "具体的な情報または意思決定を含まない文をすべて削る。"
+          }
+        }
+      ]
+    }
+  ]
+}

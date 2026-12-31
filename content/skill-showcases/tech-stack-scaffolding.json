@@ -1,0 +1,331 @@
+{
+  "sourceHash": "7bc75983c938dc0c",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "stack-baseline-matrix",
+      "title": {
+        "en": "Four Stack Baselines & Gates",
+        "zh": "四条技术栈基线与收口入口",
+        "ja": "4系統の標準スタックと検証ゲート"
+      },
+      "summary": {
+        "en": "Bootstrap Web, MV3 extensions, Python CLIs, and Go CLIs with opinionated toolchains and matching check commands.",
+        "zh": "按项目形态直接套用四条标准技术栈（跳过 biome 与 crxjs），并统一校验与一键收口命令。",
+        "ja": "Web・MV3 拡張・Python CLI・Go CLI を標準構成で初期化し、検証コマンドの意味を全系統で揃える。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Project type",
+        "zh": "项目形态",
+        "ja": "プロジェクト種別"
+      },
+      "toLabel": {
+        "en": "Stack & pre-commit gate",
+        "zh": "基线与收口命令",
+        "ja": "構成と最終ゲート"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Frontend / Fullstack Web",
+            "zh": "前端 / 全栈 Web",
+            "ja": "フロントエンド / フルスタック Web"
+          },
+          "target": {
+            "en": "bun + oxlint (check)",
+            "zh": "bun + oxlint（check）",
+            "ja": "bun + oxlint（check）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Vite, React 19, Tailwind v4, shadcn (new-york/neutral/cssVariables), and oxlint/oxfmt (skipping Biome); bun run check runs lint + test in parallel.",
+            "zh": "bun + Vite + React 19 + Tailwind v4 + shadcn（new-york/neutral），直接用 oxlint/oxfmt（跳过 biome）；check 并行跑 lint 与 test。",
+            "ja": "Vite・React 19・Tailwind v4・shadcn（new-york/neutral）に Biome ではなく oxlint/oxfmt を採用。check で lint と test を並列実行。"
+          }
+        },
+        {
+          "when": {
+            "en": "Browser Extension (MV3)",
+            "zh": "浏览器插件（MV3）",
+            "ja": "ブラウザ拡張（MV3）"
+          },
+          "target": {
+            "en": "WXT (wxt zip)",
+            "zh": "WXT（wxt zip）",
+            "ja": "WXT（wxt zip）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Use wxt.config.ts as sole entry (skipping crxjs), @tailwindcss/vite, manifest.version: packageJson.version, icons [16,32,48,128], and postinstall: wxt prepare.",
+            "zh": "直接选 WXT（跳过 crxjs），wxt.config.ts 为唯一入口、package.json 为版本单一真源，图标 [16,32,48,128]，postinstall 跑 wxt prepare。",
+            "ja": "crxjs ではなく WXT を採用。wxt.config.ts を単一入口、package.json をバージョン真源とし、postinstall: wxt prepare で型を生成。"
+          }
+        },
+        {
+          "when": {
+            "en": "Python CLI",
+            "zh": "Python CLI",
+            "ja": "Python CLI"
+          },
+          "target": {
+            "en": "uv + Typer (just isok)",
+            "zh": "uv + Typer（just isok）",
+            "ja": "uv + Typer（just isok）"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "uv + hatchling with src/ layout (≤6 modules), Typer/httpx/Rich/Pydantic, ruff + pyright + ty, dynamic version in __about__.py, and just isok before commit.",
+            "zh": "uv + hatchling 固定 src/ 布局（≤6 组模块），Typer + httpx + Rich + Pydantic，质量三件套 ruff + pyright + ty，提交前走 just isok。",
+            "ja": "uv + hatchling の src/ 構成（6群以内）、Typer/httpx/Rich/Pydantic、ruff + pyright + ty を揃え、コミット前は just isok で締める。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go CLI",
+            "zh": "Go CLI",
+            "ja": "Go CLI"
+          },
+          "target": {
+            "en": "mise + just (just check)",
+            "zh": "mise + just（just check）",
+            "ja": "mise + just（just check）"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Pin Go in mise.toml (mise x go@x.y.z), strict bash justfile, low-noise .golangci.yml, just check (fmt-check + vet + test), and v* tag matrix .tgz builds.",
+            "zh": "mise.toml 钉死 Go 版本，justfile 设严格 bash 模式，.golangci.yml 只开稳妥规则；just check 聚合 fmt-check+vet+test，v* tag 触发矩阵构建。",
+            "ja": "mise.toml で Go 版を固定し、厳格 bash の justfile と低ノイズ .golangci.yml を配置。just check と v* タグのマルチビルドを備える。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Unified script semantics across stacks: check (lint), fix (lint:fix / lint-fix / fmt), test (test), and pre-commit gate (check / isok).",
+        "zh": "跨栈统一脚本语义：检查（lint）、自动修（lint:fix / lint-fix / fmt）、测试（test）、提交前收口（check / isok）。",
+        "ja": "全スタックで意味を統一：検査（lint）、自動修正（lint:fix / lint-fix / fmt）、テスト（test）、最終確認（check / isok）。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "web-lint-gate-scripts",
+      "title": {
+        "en": "Drop-In Quality Gate Scripts",
+        "zh": "标准化的前端门禁脚本",
+        "ja": "そのまま使える品質ゲートスクリプト"
+      },
+      "summary": {
+        "en": "Combine oxlint, format checking, and tsc --noEmit into lint, and wire one parallel check command before every commit.",
+        "zh": "把 oxlint、oxfmt 检查与 tsc --noEmit 合入 lint 门禁，用 check 一键并行收口全部校验。",
+        "ja": "oxlint・oxfmt 検査・tsc --noEmit を lint に統合し、check 一発でテストまで並列検証する。"
+      },
+      "before": {
+        "label": {
+          "en": "Legacy or fragmented scripts",
+          "zh": "旧工具或零散脚本",
+          "ja": "旧ツール・分散スクリプト"
+        },
+        "format": "code",
+        "meta": "package.json",
+        "code": "{\n  \"lint\": \"biome check src\",\n  \"typecheck\": \"tsc --noEmit\",\n  \"test\": \"vitest\",\n  \"build\": \"vite build\"\n}",
+        "highlight": "\"lint\": \"biome check src\"",
+        "note": {
+          "en": "Still on Biome, splits typecheck out of lint, leaves vitest in watch mode, and lacks a single pre-commit gate.",
+          "zh": "仍用 biome、类型检查与格式检查未并入 lint、vitest 未带 run，缺少一键提交收口命令。",
+          "ja": "Biome 前提のまま型検査が分離され、vitest も単発実行でなく、コミット前の一括ゲートが無い。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "House oxlint/oxfmt convention",
+          "zh": "oxlint/oxfmt 强惯例门禁",
+          "ja": "oxlint/oxfmt 標準ゲート"
+        },
+        "format": "code",
+        "meta": "package.json",
+        "code": "{\n  \"lint\": \"oxlint src server && oxfmt --check src server && tsc --noEmit\",\n  \"lint:fix\": \"oxlint src server --fix && oxfmt src server --write\",\n  \"lint:format\": \"oxfmt src server --write\",\n  \"test\": \"vitest run\",\n  \"check\": \"bun run --parallel lint test\"\n}",
+        "highlight": "\"check\": \"bun run --parallel lint test\"",
+        "note": {
+          "en": "Pair with .oxlintrc.json (inline type imports, no non-null assertion, exhaustive-deps) and .oxfmtrc.json (printWidth: 100).",
+          "zh": "搭配 .oxlintrc.json（含 consistent-type-imports、no-non-null-assertion、exhaustive-deps）与 .oxfmtrc.json（行宽 100）。",
+          "ja": ".oxlintrc.json（型インポート統一・非 null 断定禁止等）と .oxfmtrc.json（幅 100）を組み合わせて運用する。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "concise-agents-and-release",
+      "title": {
+        "en": "One-Minute AGENTS.md & Repo Flow",
+        "zh": "AGENTS.md 与交付流",
+        "ja": "AGENTS.md と開発フロー"
+      },
+      "summary": {
+        "en": "Standardize every new repo with a four-section AGENTS.md, fixed verification loop, and bilingual release companions.",
+        "zh": "新项目标配固定四段式精简 AGENTS.md、固定收口流程，以及双语 README / CHANGELOG 与干跑发布链路。",
+        "ja": "4段構成の簡潔な AGENTS.md、固定の検証ループ、二言語ドキュメントとドライラン付き公開手順を標準化する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "AGENTS.MD",
+            "zh": "写规范",
+            "ja": "規約作成"
+          },
+          "title": {
+            "en": "Write a 1-minute AGENTS.md in 4 fixed sections",
+            "zh": "固定四段写 AGENTS.md（全部核对真实实现）",
+            "ja": "実装に即した4段構成で AGENTS.md を書く"
+          },
+          "detail": {
+            "en": "Cover: (1) engineering scope without repeating README, (2) real dependencies from manifests, (3) fixed dev workflow, and (4) ≤6-group directory map with reading order.",
+            "zh": "固定四段：①工程定位（不重复 README）、②核对依赖清单的真实技术栈、③固定开发流程、④按职责 ≤6 组的目录与读代码顺序。",
+            "ja": "①工程入口の位置づけ（README と重複しない）②実依存に基づく技術スタック ③固定開発手順 ④6群以内のディレクトリ案内。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "DEV LOOP",
+            "zh": "开发循环",
+            "ja": "開発手順"
+          },
+          "title": {
+            "en": "Install → targeted test → full verify",
+            "zh": "按「装依赖 → 定向测试 → 全量校验」推进",
+            "ja": "依存導入 → 対象テスト → 全体検証の順で進める"
+          },
+          "detail": {
+            "en": "Keep edits verified in the same order on every stack, optionally documenting cross-module sync checklists and safety red lines in AGENTS.md.",
+            "zh": "所有技术栈遵循相同验证顺序；跨模块同步清单与安全红线可按需补进 AGENTS.md。",
+            "ja": "全スタックで同じ検証順を徹底し、必要ならモジュール間同期チェックや安全上の禁止事項を追記する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "GATE",
+            "zh": "提交收口",
+            "ja": "最終検証"
+          },
+          "title": {
+            "en": "Run the single pre-commit gate",
+            "zh": "提交前跑单一收口命令（check / just isok）",
+            "ja": "コミット前に単一ゲート（check / just isok）を通す"
+          },
+          "detail": {
+            "en": "Execute bun run check (Web), just isok (Python: lint-fix + lint-format + pyright/ty + test), or just check (Go: fmt-check + vet + test).",
+            "zh": "Web 跑 bun run check，Python 跑 just isok（含 lint-fix/format/pyright+ty/test），Go 跑 just check（fmt-check+vet+test）。",
+            "ja": "Web は bun run check、Python は just isok（修正・整形・型検査・テスト）、Go は just check を実行する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "RELEASE",
+            "zh": "配套发布",
+            "ja": "公開準備"
+          },
+          "title": {
+            "en": "Ship with MIT LICENSE, CHANGELOG, and dry-run publish",
+            "zh": "配齐 LICENSE、中英 CHANGELOG 与干跑发布",
+            "ja": "MIT LICENSE・二言語 CHANGELOG・ドライラン公開"
+          },
+          "detail": {
+            "en": "Start CHANGELOG.md at 0.1.0 with ## Unreleased, keep bilingual README/CHANGELOG in sync for public repos, and run publish-check → publish-test → publish for Python.",
+            "zh": "CHANGELOG.md 从 0.1.0 起步并置顶 ## Unreleased，对外项目同步维护中英两份；Python 发布按 publish-check → publish-test → publish 推进。",
+            "ja": "CHANGELOG.md は 0.1.0 と ## Unreleased で始め、公開リポジトリは中英2種を同期。Python は publish-check → publish-test → publish で公開する。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "scaffolding-pitfalls",
+      "title": {
+        "en": "Scaffolding & Config Pitfalls",
+        "zh": "脚手架与构建配置常见坑",
+        "ja": "初期構成・設定のつまずき対策"
+      },
+      "summary": {
+        "en": "Avoid the four setup traps across type-aware oxlint, WXT generated types, crxjs migration, and extension icon builds.",
+        "zh": "避开 oxlint type-aware 的 baseUrl 报错、WXT 类型缺失、crxjs 迁移残留与 SVG 图标裁切四类坑。",
+        "ja": "oxlint の baseUrl 非対応、WXT の型未生成、crxjs 移行残り、SVG アイコン崩れを防ぐ。"
+      },
+      "cases": [
+        {
+          "code": "BASEURL ERR",
+          "symptom": {
+            "en": "oxlint --type-aware fails in a pnpm + Turbo monorepo",
+            "zh": "monorepo 里跑 oxlint --type-aware 报配置错误",
+            "ja": "monorepo で oxlint --type-aware が設定エラーになる"
+          },
+          "cause": {
+            "en": "Type-aware oxlint rejects baseUrl in tsconfig.",
+            "zh": "oxlint --type-aware 不接受 tsconfig 中的 baseUrl 字段。",
+            "ja": "type-aware モードの oxlint は tsconfig 内の baseUrl を受け付けない。"
+          },
+          "fix": {
+            "en": "Add a dedicated tsconfig.oxlint.json (moduleResolution: \"bundler\", verbatimModuleSyntax, noEmit, strict) using paths instead of baseUrl.",
+            "zh": "建立独立 tsconfig.oxlint.json（含 moduleResolution: \"bundler\"、verbatimModuleSyntax、noEmit、strict），用 paths 替代 baseUrl。",
+            "ja": "専用の tsconfig.oxlint.json（bundler・verbatimModuleSyntax・noEmit・strict）を用意し、baseUrl の代わりに paths を使う。"
+          }
+        },
+        {
+          "code": "WXT TYPES",
+          "symptom": {
+            "en": "Typecheck fails on fresh clone of a WXT extension",
+            "zh": "新拉下的 WXT 插件仓库直接跑 typecheck 报类型找不到",
+            "ja": "WXT 拡張をクローン直後に型検査すると未定義エラーになる"
+          },
+          "cause": {
+            "en": "Generated .wxt types do not exist before wxt prepare runs, or generated directories were misconfigured in .gitignore.",
+            "zh": "typecheck 运行前尚未执行 wxt prepare 生成 .wxt 类型定义。",
+            "ja": "型検査より先に wxt prepare が走っておらず、.wxt の生成型が存在しない。"
+          },
+          "fix": {
+            "en": "Add \"postinstall\": \"wxt prepare\"; commit entrypoints/ source and ignore .wxt, .output, and dist.",
+            "zh": "在 package.json 配 \"postinstall\": \"wxt prepare\"；提交 entrypoints/ 源码，.gitignore 忽略 .wxt、.output、dist。",
+            "ja": "\"postinstall\": \"wxt prepare\" を設定し、entrypoints/ はコミット、.wxt・.output・dist は無視対象にする。"
+          }
+        },
+        {
+          "code": "CRXJS DRIFT",
+          "symptom": {
+            "en": "Extension manifest version drifts from package.json or custom zip scripts break",
+            "zh": "插件 manifest 版本与 package.json 脱节，自定义打包脚本难维护",
+            "ja": "拡張の manifest 版が package.json とずれ、独自 zip スクリプトが壊れる"
+          },
+          "cause": {
+            "en": "Leftover @crxjs/vite-plugin, separate manifest.config.ts, and ad-hoc zip scripts split build config.",
+            "zh": "残留 @crxjs/vite-plugin、manifest.config.ts 与手写打包脚本，版本和构建入口分裂。",
+            "ja": "@crxjs/vite-plugin・manifest.config.ts・独自圧縮スクリプトが残り構成が分散している。"
+          },
+          "fix": {
+            "en": "Remove crxjs and custom zip scripts, read version: packageJson.version in wxt.config.ts, and package via wxt zip.",
+            "zh": "移除 crxjs 与自定义打包脚本，在 wxt.config.ts 直接引用 packageJson.version，统一用 wxt zip 出包。",
+            "ja": "crxjs と独自スクリプトを削除し、wxt.config.ts で packageJson.version を参照して wxt zip に統一する。"
+          }
+        },
+        {
+          "code": "SVG VIEWBOX",
+          "symptom": {
+            "en": "Rendered extension icons clip or distort across [16, 32, 48, 128]",
+            "zh": "从 SVG 渲染 [16, 32, 48, 128] 插件图标时比例错乱或被裁切",
+            "ja": "SVG から [16, 32, 48, 128] アイコンを生成すると切れたり歪んだりする"
+          },
+          "cause": {
+            "en": "Source SVG lacks a square viewBox before rasterization.",
+            "zh": "源 SVG 缺少正方形 viewBox 就直接交给渲染器导出多尺寸 PNG。",
+            "ja": "ラスタライズ前の元 SVG に正方形の viewBox が設定されていない。"
+          },
+          "fix": {
+            "en": "Ensure a square viewBox before rendering with @resvg/resvg-js, or resize PNGs cleanly via sips -z 16 16 logo.png --out ....",
+            "zh": "先给 SVG 补齐正方形 viewBox 再用 @resvg/resvg-js 渲染；轻量场景直接用 sips -z 16 16 logo.png --out ...。",
+            "ja": "正方形 viewBox を補ってから @resvg/resvg-js で描画する。簡易用途は sips -z 16 16 logo.png --out ... で出力する。"
+          }
+        }
+      ]
+    }
+  ]
+}

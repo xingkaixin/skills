@@ -9,6 +9,8 @@
     "deploy:cf": "pnpm build && pnpm --filter web deploy:cf",
     "descriptions:status": "node scripts/skill-descriptions.ts",
     "descriptions:touch": "node scripts/skill-descriptions.ts --touch",
+    "showcases:status": "node scripts/skill-showcases.ts",
+    "showcases:touch": "node scripts/skill-showcases.ts --touch",
     "dev": "pnpm generate:web-data && pnpm --filter web dev",
     "generate:web-data": "node scripts/generate-web-skills.ts",
     "lint": "pnpm check:generated && pnpm --filter web lint",

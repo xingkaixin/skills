@@ -1,0 +1,365 @@
+{
+  "sourceHash": "b6a1d90a3e66c435",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "skill-type-and-disclosure",
+      "title": {
+        "en": "Classify the Skill & Layer Its Files",
+        "zh": "先定类型，再按渐进式披露分层放文件",
+        "ja": "スキル種別を決め、段階的開示でファイルを配置する"
+      },
+      "summary": {
+        "en": "A skill is a folder, not a single markdown file. Pick one narrow category, know whether it is capability or preference, and match the agent's load order.",
+        "zh": "Skill 是文件夹而非单篇 Markdown。归入单一类别、分清能力型与偏好型，并顺着 Agent 的分层加载顺序拆分信息。",
+        "ja": "スキルは1枚の文書ではなくフォルダ。単一カテゴリに絞り、能力型か好み型かを見極めて読み込み順に情報を分ける。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Design choice",
+        "zh": "设计决策",
+        "ja": "設計の観点"
+      },
+      "toLabel": {
+        "en": "How to structure it",
+        "zh": "落地方式",
+        "ja": "構成ルール"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Scope spans multiple of the 9 skill categories",
+            "zh": "职责横跨 9 大类中的多个类别",
+            "ja": "9種類のカテゴリのうち複数にまたがる"
+          },
+          "target": {
+            "en": "Split to one narrow contract",
+            "zh": "拆成窄契约单一类别",
+            "ja": "狭い契約の単一カテゴリへ分割"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Spanning API guides, CI deployment, and runbooks in one skill is a refactor signal. Keep one trigger scope and one concrete output.",
+            "zh": "横跨多类是重构信号；好 skill 具备窄契约、明确触发和具体产出三个特征。",
+            "ja": "複数カテゴリの混在は分割サイン。狭い契約・明確な発火条件・具体的な成果物の3点を揃える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Fills a model weakness vs. encodes your team workflow",
+            "zh": "补模型短板 vs. 固化团队偏好流程",
+            "ja": "モデルの弱点補強 vs. 独自ワークフローの記録"
+          },
+          "target": {
+            "en": "Capability vs. Preference",
+            "zh": "区分能力型 / 偏好型",
+            "ja": "能力型と好み型を区別"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Capability skills can retire once newer models pass evals without them; preference skills last as long as they stay faithful to real workflows.",
+            "zh": "能力型靠 eval 监测模型变强后能否退役；偏好型持久，但价值取决于对真实工作流的忠实度。",
+            "ja": "能力型はモデル進化後に退役判定でき、好み型は実際の作業手順への忠実さで価値が決まる。"
+          }
+        },
+        {
+          "when": {
+            "en": "Routing text vs. core rules vs. long API docs & templates",
+            "zh": "路由元数据 vs. 核心指令 vs. 详尽参考与模板",
+            "ja": "発火条件・手順本文・詳細リファレンスとテンプレート"
+          },
+          "target": {
+            "en": "Frontmatter → SKILL.md → references/ & assets/",
+            "zh": "description → 正文 → references/ 与 assets/",
+            "ja": "description → 本文 → references/・assets/"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Agents load name + description at startup, SKILL.md on trigger, and references/ or assets/ only when needed. Store persistent data outside the skill dir.",
+            "zh": "启动仅加载 name + description，选中后读正文，按需再读 references/ 或复制 assets/；跨次记忆存于 skill 目录外的稳定路径。",
+            "ja": "起動時は name + description のみ、発火後に本文、必要時だけ references/・assets/ を読む。永続データはスキル外へ置く。"
+          }
+        },
+        {
+          "when": {
+            "en": "Workflow must be mandatory on matching repo changes",
+            "zh": "某类改动必须强制触发该 skill",
+            "ja": "対象変更で必ずスキルを実行させたい"
+          },
+          "target": {
+            "en": "AGENTS.md if-then rule",
+            "zh": "在 AGENTS.md 写简短 if-then",
+            "ja": "AGENTS.md に短い if-then 規則"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "The skill encodes what \"verified\" means; a short repo-level if-then rule in AGENTS.md or CLAUDE.md enforces when it runs.",
+            "zh": "skill 编码「什么叫已验证/已就绪」，仓库级 AGENTS.md / CLAUDE.md 的 if-then 规则让它在正确时机成为强制项。",
+            "ja": "スキル側で「検証済みの定義」を示し、AGENTS.md / CLAUDE.md の短い if-then 規則で実行タイミングを強制する。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Write directives (\"Always use X\"), skip obvious coding basics, and add every real failure to a growing Gotchas section.",
+        "zh": "正文用指令不用建议（写「Always use X」而非「推荐使用」），不说显而易见的常识，把每次真实踩坑增量补进 Gotchas 章节。",
+        "ja": "本文は助言ではなく命令形で書き、自明な常識を省く。実運用で見つかった失敗は Gotchas 節へ継続的に追記する。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "description-as-routing-contract",
+      "title": {
+        "en": "Description Is a Routing Contract, Not a Summary",
+        "zh": "description 是路由契约，不是功能简介",
+        "ja": "description は要約ではなくルーティング契約"
+      },
+      "summary": {
+        "en": "At startup, description is the primary signal deciding whether the skill triggers. Write it as when/if-then conditions in user-intent wording.",
+        "zh": "启动时模型主要靠 description 判断要不要调用该 skill。写成 when/if-then 条件，讲清何时适用、哪类变更触发、是否可选。",
+        "ja": "起動時に発火可否を決める主信号は description。機能説明ではなく、ユーザーの意図に合う when / if-then 条件で書く。"
+      },
+      "before": {
+        "label": {
+          "en": "Vague summary",
+          "zh": "模糊功能简介",
+          "ja": "曖昧な機能要約"
+        },
+        "format": "code",
+        "meta": "SKILL.md",
+        "code": "description: >\n  Run the mandatory verification stack\n  in the monorepo.",
+        "highlight": "in the monorepo.",
+        "note": {
+          "en": "Describes what it does, not when to trigger — causes missed runs or noisy false activations.",
+          "zh": "只说做什么，没写什么变更触发，容易该用没用或在无关任务里误触发。",
+          "ja": "機能だけを書いており発火条件が欠落。未発火や無関係なタスクでの誤発火を招く。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "When / if-then contract",
+          "zh": "条件式路由契约",
+          "ja": "条件付きルーティング契約"
+        },
+        "format": "code",
+        "meta": "SKILL.md",
+        "code": "description: >\n  Run the mandatory verification stack\n  when changes affect runtime code, tests,\n  or build/test behavior in the monorepo.",
+        "highlight": "when changes affect runtime code, tests,",
+        "note": {
+          "en": "States trigger conditions and scope clearly. When routing fails, fix description metadata before padding body text.",
+          "zh": "明确适用条件与变更范围；路由不可靠时，先修元数据，再动正文或脚本。",
+          "ja": "適用条件と対象変更を明示。発火が不安定なら、本文やコードを増やす前にまず description を直す。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "script-vs-llm-split",
+      "title": {
+        "en": "Push Deterministic Work to Scripts, Keep Judgment in the LLM",
+        "zh": "脚本分工：确定性下沉，判断留给模型",
+        "ja": "役割分担：決定論的処理は scripts/、判断は LLM に残す"
+      },
+      "summary": {
+        "en": "If the model keeps rediscovering the same shell recipe — or trips over hashes, clocks, or hard gates — move that step into scripts/.",
+        "zh": "凡是模型每次都要重新摸索的 shell 配方，或模型天生容易出错的硬约束，都应下沉成 scripts/ 里的小型 CLI。",
+        "ja": "毎回同じシェル手順を再発見したり、ハッシュ・時刻・品質ゲートで失敗する処理は scripts/ の小型 CLI へ落とす。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Kind of work",
+        "zh": "任务类型",
+        "ja": "作業の性質"
+      },
+      "toLabel": {
+        "en": "Where it belongs",
+        "zh": "归属",
+        "ja": "担当先"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Interpreting code, comparing logs vs. expectations, weighing release risk",
+            "zh": "解释源码、对比日志与预期、判断兼容性风险",
+            "ja": "コード解釈、ログと期待値の比較、互換性リスクの判断"
+          },
+          "target": {
+            "en": "Keep in LLM",
+            "zh": "交给模型判断",
+            "ja": "LLM に任せる"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Reasoning, reporting, and context-sensitive trade-offs belong in SKILL.md instructions rather than brittle rules.",
+            "zh": "依赖上下文和判断力的比较、汇报与取舍留在模型侧，不过度写死。",
+            "ja": "文脈判断が必要な比較・説明・トレードオフ検討は LLM 側に残し、過度に縛らない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Repeatable verification steps, log collection, or tag lookup",
+            "zh": "固定顺序的验证命令、日志收集或拉取 release tag",
+            "ja": "固定順の検証、ログ収集、前回リリース tag の取得"
+          },
+          "target": {
+            "en": "Small CLI in scripts/",
+            "zh": "下沉为 scripts/ 小型 CLI",
+            "ja": "scripts/ の小型 CLI に切り出す"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Print deterministic stdout, fail loudly with usage hints, write artifacts to known paths, and expose subcommands like status/logs/rerun.",
+            "zh": "输出确定性 stdout，失败时大声报错附 usage，把产物写到已知路径，并暴露 status/logs/rerun 等子命令。",
+            "ja": "決定的な stdout と明確なエラー（usage 付き）を返し、status/logs/rerun のような補助サブコマンドを備える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Opaque hashes, random IDs, or current timestamps",
+            "zh": "无语义 hash、随机串或当前时间戳",
+            "ja": "ハッシュ値・ランダム文字列・現在時刻"
+          },
+          "target": {
+            "en": "Generate in code",
+            "zh": "由脚本生成与读取",
+            "ja": "スクリプトで生成・取得"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "LLMs miscopy SHA hashes and reuse stale timestamps. Pre-fill hashes via script and fetch time via code (e.g. new Date().toISOString()).",
+            "zh": "模型会抄错 SHA256 且对时间流逝无感知；用脚本先生成含 hash 的模板，时间调脚本取当前值。",
+            "ja": "LLM はハッシュを転記ミスし時刻経過も認識できない。テンプレート生成と時刻取得は必ずコード経由にする。"
+          }
+        },
+        {
+          "when": {
+            "en": "Hard quality gates (\"never emit empty insights\")",
+            "zh": "必须成立的质量门槛（如不输出空结果）",
+            "ja": "必須の品質ゲート（空の結果を返さない等）"
+          },
+          "target": {
+            "en": "Code-level guard",
+            "zh": "用代码级条件拦住",
+            "ja": "コードレベルのガード"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Weaker models ignore prompt pleas, while if zero_insights: return None never degrades.",
+            "zh": "靠 prompt 恳求在弱模型上会退化，而 if zero_insights: return None 永远可靠。",
+            "ja": "プロンプトのお願いは弱いモデルで崩れるが、if zero_insights: return None は劣化しない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "skill-eval-loop",
+      "title": {
+        "en": "Five-Step Eval Loop Before Shipping",
+        "zh": "发布前的五步测试评估循环",
+        "ja": "公開前に回す5段階の Eval ループ"
+      },
+      "summary": {
+        "en": "Do not ship a skill without evals. Grade outcomes across real and negative prompts, run multiple clean trials, and retire skills models outgrow.",
+        "zh": "没有 eval 就别发 skill：先定结果标准、手动探坑、建含负面用例的提示集、隔离跑多次试验，并定期测卸载退役。",
+        "ja": "Eval なしでスキルを公開しない。結果基準を定め、手動検証と負例付きプロンプト集で複数回テストし、不要になったら退役させる。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "01",
+            "zh": "01",
+            "ja": "01"
+          },
+          "title": {
+            "en": "Define 3 criteria before writing",
+            "zh": "写之前先定三个成功维度",
+            "ja": "執筆前に3つの評価軸を定義"
+          },
+          "detail": {
+            "en": "Score Outcome, Style & Instructions, and Efficiency (time, tokens, retries). Grade outcomes, never penalize a creative valid path.",
+            "zh": "从 Outcome、Style & Instructions、Efficiency 三维打分；只评结果不评路径，不惩罚意外但正确的解法。",
+            "ja": "Outcome・Style & Instructions・Efficiency の3軸で評価。手順の一致ではなく結果の正しさを採点する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "02",
+            "zh": "02",
+            "ja": "02"
+          },
+          "title": {
+            "en": "Trigger manually to uncover hidden assumptions",
+            "zh": "先手动显式触发几遍，暴露隐藏假设",
+            "ja": "手動で数回発火させ隠れた前提を炙り出す"
+          },
+          "detail": {
+            "en": "Run explicit invocations (/skill or $skill-name) first; every missing dependency or skipped step you fix becomes an automated check.",
+            "zh": "用 /skill 或 $skill-name 手动跑几轮，把暴露出的漏步骤与隐含依赖全部转成自动化检查。",
+            "ja": "/skill や $skill-name で実際に動かし、欠けた依存や飛ばした手順をすべて自動チェック化する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "提示集",
+            "ja": "データ"
+          },
+          "title": {
+            "en": "Build 10–20 real prompts including negative tests",
+            "zh": "建 10–20 条真实提示集，必含负面测试",
+            "ja": "負例を含む10〜20件の実プロンプト集を作成"
+          },
+          "detail": {
+            "en": "Cover core capability, guardrails, extensions, and prompts where the skill must NOT fire so an overly broad description gets caught.",
+            "zh": "每条声明 expected_checks，覆盖核心能力、护栏、扩展场景及不该触发的负面用例，防描述过宽乱触发。",
+            "ja": "各ケースに expected_checks を付け、発火すべきでない負例も必ず含めて広すぎる description を検出する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "04",
+            "zh": "04",
+            "ja": "04"
+          },
+          "title": {
+            "en": "Run 3–5 isolated trials with code + judge checks",
+            "zh": "隔离环境跑 3–5 次：确定性检查 + LLM 评分",
+            "ja": "隔離環境で3〜5回実行：決定的検証＋LLM 採点"
+          },
+          "detail": {
+            "en": "Use fast deterministic regex checks for concrete rules, typed-schema LLM-as-judge selectively for style, and test across every target harness.",
+            "zh": "快检用注册式确定性函数，品味等定性项择机用结构化输出 LLM-as-judge；每个用例在干净环境跑 3–5 次并覆盖目标 harness。",
+            "ja": "明確な規則は決定的チェック、設計品質などは型付きスキーマの LLM-as-judge を選択使用。各ケース3〜5回クリーン環境で測る。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Retire",
+            "zh": "退役测",
+            "ja": "退役判定"
+          },
+          "title": {
+            "en": "Graduate to regression & test with skill uninstalled",
+            "zh": "转入回归集，并定期在卸载状态下复测",
+            "ja": "回帰テストへ昇格し、無効化状態でも定期検証"
+          },
+          "detail": {
+            "en": "Once pass rate hits ~100%, keep it as regression protection. Periodically run without the skill — if it still passes, the model internalized it.",
+            "zh": "能力评估接近 100% 后转为回归集；定期卸载该 skill 重跑，若仍全过说明模型已内化，可安全退役。",
+            "ja": "通過率が約100%に達したら回帰スイートへ移行。スキルを外しても全通過するならモデルに内面化済みのため退役できる。"
+          },
+          "state": "fallback"
+        }
+      ],
+      "loopLabel": {
+        "en": "Every production failure adds one Gotcha entry and one automated check to the prompt set",
+        "zh": "每次线上真实失败都沉淀为一条 Gotcha 和一条对应的自动化检查用例",
+        "ja": "実運用で見つかった失敗ごとに Gotcha と自動チェック1件を追加して循環させる"
+      }
+    }
+  ]
+}

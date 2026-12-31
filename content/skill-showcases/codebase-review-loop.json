@@ -1,0 +1,362 @@
+{
+  "sourceHash": "de1478959df08ead",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "ground-truth-review-loop",
+      "title": {
+        "en": "Ground-Truth-First Review Loop",
+        "zh": "真源先行审查与修复闭环",
+        "ja": "現行コード基準の監査ループ"
+      },
+      "summary": {
+        "en": "Turns multi-dimensional audits into numbered proposals that are verified read-only against current code before fixing one finding per PR.",
+        "zh": "以仓库内编号提案文档为载体，先只读对齐代码真源，再逐条最小修复、过验证门禁并回写状态后提 PR。",
+        "ja": "番号付き提案書を軸に、読み取り専用の現行コード照合を経て1件ずつ最小修正・検証・状態更新して PR を出す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "第 1 步",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Multi-Dimension Audit -> Numbered Proposal",
+            "zh": "多维度审查生成编号提案",
+            "ja": "多軸監査から番号付き提案書を作成"
+          },
+          "detail": {
+            "en": "Review existing proposals first to avoid duplicates, run read-only scouts (architecture/performance/security/UI), and log P0/P1/P2 findings in proposal-{N}-{slug}.md with required frontmatter.",
+            "zh": "先回看旧提案避免重复登记，并行只读探索架构/性能/安全/UI 维度，产出带必填 frontmatter 和 P0/P1/P2 分级的 proposal-{N}-{slug}.md。",
+            "ja": "既存提案を確認して重複を防ぎ、設計・性能・セキュリティ・UI の読み取り専用調査から必須フロントマター付きの proposal-{N}-{slug}.md を書く。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "真源核查",
+            "ja": "現行照合"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Read-Only Recheck Against Current Code",
+            "zh": "真源先行：只读核查现状",
+            "ja": "着手前の読み取り専用コード照合"
+          },
+          "detail": {
+            "en": "Never edit code during verification; return a 3-state verdict (still valid / partially valid / invalid), file+line evidence, and minimal fix order separating small patches from structural backlog.",
+            "zh": "核查与修复严格分离，绝不顺手改代码；输出三态结论（仍成立/部分成立/不成立）、文件行号证据与最小修复顺序，不提大重构。",
+            "ja": "確認と修正を完全に分離しコードは触らない。三値判定（継続・部分成立・不成立）、ファイル行番号根拠、最小修正順のみ返す。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "第 3 步",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Fix Exactly One Finding",
+            "zh": "单条触发、一次只修一条",
+            "ja": "1件指定で最小差分を修正"
+          },
+          "detail": {
+            "en": "Trigger via [proposal-x.md] #### N. Title, read project conventions plus the finding, re-confirm ground truth, and land the minimal fix without bundling extra changes.",
+            "zh": "通过 [proposal-x.md] #### N. 标题单条触发，读项目约定和提案原文后复核真源并做最小改动，绝不批量混改。",
+            "ja": "[proposal-x.md] #### N. タイトルで1件だけ着手し、規約と原文を確認したうえで最小限の修正のみ行う。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "验证门禁",
+            "ja": "検証ゲート"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Full Verification Gate",
+            "zh": "过全套验证门禁",
+            "ja": "全検証ゲートを通過"
+          },
+          "detail": {
+            "en": "Pass lint, format:check, test, build, and git diff --check; attach before/after ms benchmarks for performance fixes and manual browser checks for interactive fixes.",
+            "zh": "跑通 lint、format:check、test、build 与 git diff --check；性能改动必须附前后毫秒 benchmark，交互改动做浏览器人工验证。",
+            "ja": "lint・format:check・test・build・git diff --check を通過し、性能修正は前後ミリ秒計測、UI 変更はブラウザ実測を添える。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Step 5",
+            "zh": "第 5 步",
+            "ja": "手順 5"
+          },
+          "title": {
+            "en": "Write Back Proposal, Then Open Draft PR",
+            "zh": "先回写提案状态再提 Draft PR",
+            "ja": "提案書を更新してから Draft PR"
+          },
+          "detail": {
+            "en": "Append implementation result, completed solution, and unchanged boundaries in place (keeping original evidence), update checklist markers (- [x] / - [~]), then open the draft PR.",
+            "zh": "原地保留原始证据并追加实施结果、已完成方案与保持不变的边界，更新 checklist（- [x] / - [~]），再提 draft PR。",
+            "ja": "元の根拠を残したまま実施結果・解決策・維持した境界を追記し、チェックリスト（- [x] / - [~]）を更新してから Draft PR を開く。"
+          }
+        }
+      ],
+      "loopLabel": {
+        "en": "Repeat one finding per cycle; mark obsolete findings invalid as soon as code shifts",
+        "zh": "每次循环推进一条；发现旧 finding 失效立刻标注收口，保持提案与代码同步",
+        "ja": "1件ずつ反復し、コード変化で陳腐化した指摘は即座に不成立・クローズと記す"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "vague-vs-evidence-finding",
+      "title": {
+        "en": "Vague Wish List vs. Grounded Finding",
+        "zh": "模糊吐槽 vs 证据驱动提案",
+        "ja": "曖昧な指摘 vs 根拠付き提案"
+      },
+      "summary": {
+        "en": "Enforces verifiable file citations, explicit exclusions, and in-place closure sections so proposals never degrade into wish lists.",
+        "zh": "强制每条 finding 带代码路径证据、显式非目标与原地回写区，杜绝把愿景和猜测混进现状。",
+        "ja": "実コード根拠・明示的な除外範囲・実施結果の追記を必須にし、願望や推測だけの提案書を防ぐ。"
+      },
+      "before": {
+        "label": {
+          "en": "Anti-pattern proposal",
+          "zh": "反模式写法",
+          "ja": "アンチパターン"
+        },
+        "format": "code",
+        "meta": "markdown",
+        "content": {
+          "en": "### Backend code is too messy\nWe should refactor the app into a clean\nunified abstraction soon.\n- Maybe split other services too (TBD)\n- Non-goals: skip unrelated things\n// Paste 80 lines of draft implementation",
+          "zh": "### 后端代码太乱需要重构\n我们应该尽快抽象一套统一架构提升体验。\n- 顺便看看其他模块（待讨论）\n- 非目标：暂不做不相关的事\n// 提案正文里直接贴 80 行实现代码",
+          "ja": "### バックエンドが雑然としている\n早めに統一抽象へ全面リファクタしたい。\n- 他モジュールもついでに検討（要相談）\n- 非対象：関係ないことはやらない\n// 実装コードを80行そのまま貼付"
+        },
+        "highlight": {
+          "en": "unified abstraction soon",
+          "zh": "统一架构",
+          "ja": "統一抽象"
+        },
+        "note": {
+          "en": "Mixes status with vision, cites no code, uses TBD as a dumping ground, and embeds raw implementation.",
+          "zh": "现状混入愿景、缺少可核验代码、把「待讨论」当垃圾桶，还在提案里塞实现代码。",
+          "ja": "現状と願望が混在し、コード根拠がなく「要相談」へ範囲を逃がし、実装コードまで貼り込んでいる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Evidence-backed finding",
+          "zh": "规范 Finding 结构",
+          "ja": "根拠付き Finding"
+        },
+        "format": "code",
+        "meta": "markdown",
+        "content": {
+          "en": "### P0. App assembly coupled to domain logic\n#### Evidence         # path:line + scale\n#### Why it fails     # concrete impact\n#### Minimal split    # narrowest boundary\n#### Out of scope     # explicit exclusions\n#### Result (Date)    # fix + kept limits",
+          "zh": "### P0. 后端应用装配与领域逻辑未分层\n#### 证据             # 文件路径+行号/规模\n#### 为什么不合理      # 影响论证\n#### 建议拆分边界      # 最小方案\n#### 暂不建议做的事    # 显式排除防膨胀\n#### 实施结果（日期）  # 已完成方案+保留边界",
+          "ja": "### P0. 組立処理とドメインロジックが密結合\n#### 根拠             # パス・行番号・規模\n#### 問題点           # 具体的な影響\n#### 最小分割境界     # 最小限の対処範囲\n#### 今回やらない事   # 明示的に除外\n#### 実施結果(日付)   # 解決策と維持した境界"
+        },
+        "highlight": {
+          "en": "#### Evidence",
+          "zh": "#### 证据",
+          "ja": "#### 根拠"
+        },
+        "note": {
+          "en": "Every claim cites verified code (or writes unconfirmed), keeps one decision boundary per doc, and prefers restoring single responsibility.",
+          "zh": "每条断言绑定真实路径与函数（未验证写「待确认」），每篇守住单一决策边界，倾向恢复单一职责而非引入统一抽象。",
+          "ja": "全主張を実ファイル・関数へ紐付け（未確認は明記）、1文書1決定境界を守り統一抽象より単一責任の回復を優先。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "verification-gate-pitfalls",
+      "title": {
+        "en": "Verification Gate & Drift Pitfalls",
+        "zh": "验证门禁与真源漂移排坑",
+        "ja": "検証ゲートと文書乖離対策"
+      },
+      "summary": {
+        "en": "Prevents audits from sliding into unapproved edits, half-checked PRs, or proposals that contradict current code.",
+        "zh": "堵住只读越界改代码、门禁漏跑、提案回写滞后和兼容性遗忘四类高频翻车点。",
+        "ja": "確認中の無断編集・検証抜け・提案書の陳腐化・互換性見落としの4大失敗を防ぐ。"
+      },
+      "cases": [
+        {
+          "code": "read-only",
+          "symptom": {
+            "en": "Agent modifies source files during a read-only verification pass",
+            "zh": "收到「只读核查」指令却顺手改了代码",
+            "ja": "読み取り専用確認の依頼中にコードを編集した"
+          },
+          "cause": {
+            "en": "Treating finding verification and implementation as one step skips alignment on what is still valid and what should stay out of scope.",
+            "zh": "把核查与修复混成一步，绕过了对「仍成立/部分成立/不成立」和最小修复顺序的确认。",
+            "ja": "照合と修正を混ぜてしまい、有効性判定や最小修正順の合意前に変更を入れてしまう。"
+          },
+          "fix": {
+            "en": "Keep verification strictly read-only; deliver only the 3-state verdict, file+line evidence, and minimal fix order.",
+            "zh": "严格遵守「核查绝不改代码」，只交三态结论、文件行号证据和最小修复顺序三件套。",
+            "ja": "確認フェーズは完全読み取り専用に徹し、三値判定・根拠・最小修正順の3点だけ提出する。"
+          }
+        },
+        {
+          "code": "gate",
+          "symptom": {
+            "en": "PR passes unit tests yet breaks formatting, perf, or UI flows",
+            "zh": "单测过了但格式、构建、性能或交互仍出问题",
+            "ja": "単体テスト通過後に整形・性能・UI が壊れる"
+          },
+          "cause": {
+            "en": "Stopping after unit tests instead of running the complete verification gate matched to the finding type.",
+            "zh": "只跑了局部测试，跳过全量门禁以及性能/交互专项校验。",
+            "ja": "単体テストだけで満足し、種別ごとの必須検証ゲートを省いた。"
+          },
+          "fix": {
+            "en": "Require lint + format:check + test + build + git diff --check on every fix, plus ms before/after benchmarks for perf and manual browser checks for UI.",
+            "zh": "每次修复必须全过 lint + format:check + test + build + git diff --check；性能带前后毫秒数据，交互做浏览器验证。",
+            "ja": "毎回 lint・format:check・test・build・git diff --check を必須にし、性能は前後ミリ秒比較、UI はブラウザ実測を行う。"
+          }
+        },
+        {
+          "code": "drift",
+          "symptom": {
+            "en": "Proposal document contradicts the repository after PRs land",
+            "zh": "修完提完 PR 后，提案文档与代码真源脱节",
+            "ja": "PR マージ後に提案書が現行コードと食い違う"
+          },
+          "cause": {
+            "en": "Opening PRs before updating proposal status or failing to close out findings rendered invalid by other changes.",
+            "zh": "先提 PR 忘了回写提案，或在排查中发现旧描述失效却没有顺手标注。",
+            "ja": "提案書更新を後回しにして PR を出し、他変更で解消済みの指摘も放置した。"
+          },
+          "fix": {
+            "en": "Always write back implementation results and unchanged boundaries BEFORE opening the draft PR, and mark stale findings invalid/closed in place.",
+            "zh": "固定顺序为「先回写提案，再提 draft PR」；发现旧结论已失效时主动标注不成立或已收口。",
+            "ja": "「提案書を先に更新してから Draft PR」を徹底し、失効した指摘は発見時点で不成立・クローズと追記する。"
+          }
+        },
+        {
+          "code": "compat",
+          "symptom": {
+            "en": "Speculative findings or breaking storage/protocol edits slip in",
+            "zh": "提案混入猜测风险，或协议/存储改动破坏向后兼容",
+            "ja": "推測だけの指摘や互換性を壊す仕様変更が混入する"
+          },
+          "cause": {
+            "en": "Recording unverified risks instead of code-backed findings, and forgetting backward-compatibility constraints in proposals.",
+            "zh": "记录了没有代码和命令支撑的猜测风险，并在涉及协议或持久化变更时漏写兼容方案。",
+            "ja": "コードや実行結果で裏付けない懸念を書き、プロトコルや保存形式変更時の後方互換を落とした。"
+          },
+          "fix": {
+            "en": "Record only claims backed by code or ran commands (performance issues must scale with data size), check backward compatibility explicitly, and defer scope creep to future proposals.",
+            "zh": "只写代码和命令直接支撑的结论（性能只找随数据量放大的问题），协议/存储变更必写向后兼容，范围外需求甩给未来提案。",
+            "ja": "コードとコマンド実行で裏付けた事実のみ記録し（性能はデータ量比例の劣化に限定）、後方互換を明記して範囲外は別提案へ送る。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "parallel-coverage-routing",
+      "title": {
+        "en": "Parallel Coverage Escalation",
+        "zh": "并行子代理提升覆盖率",
+        "ja": "並列テストカバレッジ向上"
+      },
+      "summary": {
+        "en": "Coordinates multi-agent test writing with real coverage baselines, explicit user targets, and non-overlapping test-only write scopes.",
+        "zh": "按真实覆盖率报表拆分模块并锁死「只改测试、互不重叠」写入边界，安全并行拉高整体与单文件覆盖率。",
+        "ja": "実測カバレッジを起点に目標を合意し、テストファイル限定・非重複の書き込み境界で並列サブエージェントを動かす。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Stage & agent role",
+        "zh": "阶段与代理角色",
+        "ja": "段階と担当役割"
+      },
+      "toLabel": {
+        "en": "Hard boundary",
+        "zh": "执行硬边界",
+        "ja": "厳守ルール"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "1. Baseline Coverage & Threshold Config",
+            "zh": "1. 跑覆盖率报表与读阈值配置",
+            "ja": "1. カバレッジ実測としきい値確認"
+          },
+          "target": {
+            "en": "Measure First",
+            "zh": "先建真源",
+            "ja": "実測優先"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Run test:coverage and read current threshold rules before picking any module—never guess where gaps live.",
+            "zh": "先跑 test:coverage 拿真实报表并读取阈值配置，绝不拍脑袋挑模块。",
+            "ja": "まず test:coverage としきい値設定を読み、勘ではなく実測データで低カバレッジ領域を特定する。"
+          }
+        },
+        {
+          "when": {
+            "en": "2. Read-Only Domain Scouts & Target Lock",
+            "zh": "2. 只读分区盘点与锁定目标",
+            "ja": "2. 読み取り調査と目標確定"
+          },
+          "target": {
+            "en": "Confirm Goal",
+            "zh": "先锁目标",
+            "ja": "目標合意"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Have read-only subagents list uncovered core branches, reusable mocks, and priorities; if coverage already passes thresholds, ask the user whether to hold the floor, add tests, or raise thresholds.",
+            "zh": "只读子代理输出未覆盖核心分支、可复用 mock 与优先级；若已过线，先与用户确认是守阈值、补测还是提阈值以及并行粒度。",
+            "ja": "読み取り専用サブエージェントが未通過分岐・再利用モック・優先度を洗い出し、既存基準通過済みなら維持・補完・引上げのどれかをユーザーと確定する。"
+          }
+        },
+        {
+          "when": {
+            "en": "3. Per-Module Parallel Test Workers",
+            "zh": "3. 按领域大模块并行写测试",
+            "ja": "3. モジュール別並列テスト実装"
+          },
+          "target": {
+            "en": "Test Files Only",
+            "zh": "仅写测试文件",
+            "ja": "テスト限定"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Enforce hard prompts: write only disjoint test files, never alter production code or public APIs, reuse mocks (mock external LLM APIs), and never revert another worker's edits.",
+            "zh": "指令写死：写入仅限各自不重叠的测试文件，不改生产代码或对外接口，复用现有 mock（外部大模型 API 用 mock），严禁回退他人改动。",
+            "ja": "書き込み先を重複しないテストファイルのみに限定し、本番コード・公開 API は改変禁止。外部 LLM API はモックし、他ワーカーの変更を戻さない。"
+          }
+        },
+        {
+          "when": {
+            "en": "4. Main-Agent Integration & CI Ratchet",
+            "zh": "4. 主代理整合与上调阈值",
+            "ja": "4. 統合回帰としきい値引上げ"
+          },
+          "target": {
+            "en": "Dual Thresholds",
+            "zh": "整体+单文件双达标",
+            "ja": "全体＋ファイル基準"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Run full regression, exclude pure thin entrypoints rather than padding fake tests, and raise both global and per-file CI thresholds so coverage cannot regress.",
+            "zh": "主代理全量回归，纯入口薄封装做覆盖率排除而非硬凑假测试，并以 CI 严格拦截写法上调「整体 + 单文件」双阈值防回退。",
+            "ja": "全体回帰を走らせ、薄いエントリポイントは水増しテストせず除外設定にする。CI で全体と単一ファイルの二重しきい値を引き上げ後退を防ぐ。"
+          }
+        }
+      ]
+    }
+  ]
+}

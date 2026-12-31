@@ -1,0 +1,389 @@
+{
+  "sourceHash": "b4a248c5e35e25d4",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "single-stock-pipeline",
+      "title": {
+        "en": "Single-Stock Report Pipeline",
+        "zh": "单标的报告执行链路",
+        "ja": "単一銘柄レポート生成手順"
+      },
+      "summary": {
+        "en": "Verifies the ds login, resolves an exact A-share IID, persists raw JSON via repository scripts, and adds agent business commentary after generation.",
+        "zh": "先过 ds 环境门禁，精确识别 A 股 IID，走仓库脚本落盘原始数据并生成 HTML，最后由 Agent 独立补充业务观察。",
+        "ja": "ds 認証を確認し A 株 IID を一意特定、固定スクリプトで生 JSON 保存と HTML 生成を終えてからエージェントが事業考察を補う。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "环境门禁",
+            "ja": "事前確認"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Pre-Flight ds status & python3 Check",
+            "zh": "执行前核查 ds status 与 python3",
+            "ja": "ds status と python3 の実行前確認"
+          },
+          "detail": {
+            "en": "Run ds status first to verify ds is installed, logged in with a valid token, and python3 is runnable; stop immediately if failed instead of building partial reports.",
+            "zh": "先跑 ds status 确认 ds 已安装、已登录且 token 有效、python3 可执行；失败立刻告知环境问题，不继续出半成品。",
+            "ja": "最初に ds status を実行し、ds 導入・ログイン・トークン有効性・python3 実行可否を確認。失敗時は途中生成せず即停止する。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "第 2 步",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Resolve Exact A-Share IID",
+            "zh": "精确识别唯一标的 IID",
+            "ja": "A 株 IID の一意特定"
+          },
+          "detail": {
+            "en": "Use codes like 000728.SZ directly, or run ds iid Stk search \"<name>\" --output json and exact-match the primary A-share security; if ambiguous, stop and ask for an exact IID—never guess.",
+            "zh": "直接收 000728.SZ 等代码；中文名先跑 ds iid Stk search \"<名称>\" --output json 按 A 股主证券精确匹配，无法唯一确认就报错要准确 IID，绝不猜或硬取第一条。",
+            "ja": "000728.SZ 形式はそのまま使い、銘柄名は ds iid Stk search \"<名称>\" --output json で A 株の主銘柄と完全一致照合。一意に決まらなければ推測せず再指定を求める。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "第 3 步",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Fetch Raw JSON & Generate HTML",
+            "zh": "抓取原始 JSON 并生成报告",
+            "ja": "生 JSON 取得と HTML 出力"
+          },
+          "detail": {
+            "en": "Run python3 <skill_path>/scripts/fetch_and_generate_stock_report.py \"<IID>\" to persist data/<code>/raw/, structured JSONs (basic_info, financial_data, shareholders), run_summary.json, and report/report.html.",
+            "zh": "运行 fetch_and_generate_stock_report.py 抓取固定专题落盘到 data/<代码>/raw/，调用 generate_ds_report.py 产出结构化 JSON、run_summary.json 与 report/report.html。",
+            "ja": "fetch_and_generate_stock_report.py を実行して data/<コード>/raw/ へ生 JSON を保存し、generate_ds_report.py で各種 JSON・run_summary.json・report/report.html を出力する。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "交付核验",
+            "ja": "出力確認"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Author Chapter 4 Analysis & Deliver Honestly",
+            "zh": "单独输出第 4 章论证并如实交付",
+            "ja": "第4章考察の個別出力と実行報告"
+          },
+          "detail": {
+            "en": "Write Chapter 4's business observations and thesis via the agent from the run's actual data (never code-templated); report exact file paths, any empty-data topics, and whether scripts actually ran.",
+            "zh": "第 4 章「主营业务行业数据」的业务观察与论证由 Agent 基于本次数据单独输出（不走代码模板）；交付时写明文件路径、暂无数据专题，未实跑不暗示已成功。",
+            "ja": "第4章の事業考察と論拠はテンプレート生成せず、今回データに基づきエージェントが別途出力する。出力パス・空データ項目・実際の実行有無を正確に伝える。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Source of truth: cli-data-fetch-guide.md, scripts/fetch_and_generate_stock_report.py, and scripts/generate_ds_report.py.",
+        "zh": "本链路唯一真源：cli-data-fetch-guide.md、scripts/fetch_and_generate_stock_report.py、scripts/generate_ds_report.py。",
+        "ja": "基準ファイル：cli-data-fetch-guide.md、scripts/fetch_and_generate_stock_report.py、scripts/generate_ds_report.py。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "fixed-ds-query-scope",
+      "title": {
+        "en": "Fixed DS Query Scope",
+        "zh": "固定 DS 查询专题范围",
+        "ja": "固定 DS クエリ取得範囲"
+      },
+      "summary": {
+        "en": "Locks the complete DS topic manifest so agents never trim queries ad hoc and distinguish required tables from allowed-empty topics.",
+        "zh": "锁定整套 DS 专题编号清单，禁止临场删改，并明确区分必有数据与允许为空的专题处理规则。",
+        "ja": "固定の DS トピック番号一覧を厳守し、必須データと空許容データの扱いを明確に分ける。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Topic group & DS IDs",
+        "zh": "专题分组与编号",
+        "ja": "トピック群と番号"
+      },
+      "toLabel": {
+        "en": "Missing-data rule",
+        "zh": "缺数处理规则",
+        "ja": "欠損時の扱い"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Profile & Governance (1000933, 1001034, 1000987, 1000991, 1000996, 1000183, 1000989)",
+            "zh": "基本信息与股东结构（1000933、1001034、1000987、1000991、1000996、1000183、1000989）",
+            "ja": "基本情報・株主構造（1000933・1001034・1000987・1000991・1000996・1000183・1000989）"
+          },
+          "target": {
+            "en": "Required",
+            "zh": "必须有数",
+            "ja": "必須取得"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Covers company profile, executive pay, share capital, top 10 & tradable shareholders, holder count, and major holder ratio; missing datasets abort the run.",
+            "zh": "涵盖基本信息、高管薪酬、股本结构、十大股东、十大流通股东、股东户数与大股东持股比例；缺失时立即中止并指出失败专题。",
+            "ja": "基本情報・役員報酬・株式構成・大株主上位10社・流通上位10社・株主数・大株主比率を網羅。欠損時は即中断し失敗番号を報告する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Financials & Segments (1000964, 1000965, 1000966, 1000970, 1000971, 1000961)",
+            "zh": "三大报表与主营构成（1000964、1000965、1000966、1000970、1000971、1000961）",
+            "ja": "財務諸表・事業構成（1000964・1000965・1000966・1000970・1000971・1000961）"
+          },
+          "target": {
+            "en": "Required",
+            "zh": "必须有数",
+            "ja": "必須取得"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Covers annual balance sheet, annual & quarterly income and cash flow statements, plus main business breakdown; never skip persisting raw DS files.",
+            "zh": "涵盖年度资产负债表、年度/季度利润表与现金流量表及主营业务构成；不得跳过原始数据落盘直接出报告。",
+            "ja": "年次貸借対照表、年次・四半期の損益計算書とキャッシュフロー計算書、主営事業構成を取得。生 JSON 保存は省略不可。"
+          }
+        },
+        {
+          "when": {
+            "en": "Controller, Lock-ups, Dividends & Ratings (1000998, 1001006, 1000978, 1001348/1001352/1001351/1001353)",
+            "zh": "实控人、解禁、分红与一致评级（1000998、1001006、1000978、1001348/1001352/1001351/1001353）",
+            "ja": "実質支配者・解除・配当・コンセンサス（1000998・1001006・1000978・1001348/1001352/1001351/1001353）"
+          },
+          "target": {
+            "en": "Empty Allowed",
+            "zh": "允许为空",
+            "ja": "空データ許容"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Write an empty raw file, keep running, and render an explicit \"no such data for this stock\" empty state instead of reporting a fetch error.",
+            "zh": "允许无数据：写空文件并继续流程，最终报告明确展示「该标的暂无此类数据」，不要表述成抓取异常。",
+            "ja": "データ不在時は空ファイルを書き出して続行し、取得異常ではなく「該当データなし」の空状態としてレポートに表示する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Batch orchestration or MCP / alternate sources",
+            "zh": "批量编排、改 DS CLI 或切换 MCP 数据源",
+            "ja": "バッチ実行・DS CLI 改修・MCP 切替"
+          },
+          "target": {
+            "en": "Out of Scope",
+            "zh": "明确越界",
+            "ja": "対象外"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Keep this skill focused on single-stock validation and report generation; handle batching separately and never auto-switch to MCP.",
+            "zh": "不把本 skill 扩展成批量任务编排器，也不自动切换到 MCP 或其他数据源；改 DS CLI 本身需回代码仓库。",
+            "ja": "単一銘柄の検証・生成に専念し、一括バッチ化は別設計とする。MCP や他データ源への自動切替も行わない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "pipeline-failure-diagnosis",
+      "title": {
+        "en": "Pipeline Failure Diagnosis",
+        "zh": "采集与生成故障排查",
+        "ja": "取得・生成エラー診断"
+      },
+      "summary": {
+        "en": "Separates environment, symbol lookup, missing-dataset, and script bugs so agents fix the real source instead of patching HTML.",
+        "zh": "把登录环境、标的检索、缺数据集和脚本报错四类故障彻底分层，优先修真源脚本，严禁手改 HTML 兜底。",
+        "ja": "認証・銘柄検索・データ欠損・スクリプト異常を正確に切り分け、HTML 手修正ではなく元のスクリプトを直す。"
+      },
+      "cases": [
+        {
+          "code": "ds status",
+          "symptom": {
+            "en": "Pre-flight status check exits non-zero",
+            "zh": "执行前 ds status 检查失败",
+            "ja": "事前の ds status が失敗する"
+          },
+          "cause": {
+            "en": "The local ds CLI is missing, not logged in, or its auth token has expired.",
+            "zh": "本地 ds 未安装、未登录或登录 token 已失效。",
+            "ja": "ローカルの ds が未導入、未ログイン、または認証トークンが期限切れ。"
+          },
+          "fix": {
+            "en": "Report an environment/login blocker right away and ask the user to verify ds, login state, and token—do not generate partial files.",
+            "zh": "优先按环境或登录问题告知用户核实 ds 安装、登录与 token，停止后续生成。",
+            "ja": "環境・認証の問題として即報告し、ds 導入・ログイン・トークン確認を依頼して途中生成を止める。"
+          }
+        },
+        {
+          "code": "iid search",
+          "symptom": {
+            "en": "Stock name lookup returns zero or ambiguous matches",
+            "zh": "ds iid Stk search 无结果或无法唯一确认",
+            "ja": "ds iid Stk search で該当なし・複数候補"
+          },
+          "cause": {
+            "en": "The supplied Chinese name does not uniquely match a single primary A-share security.",
+            "zh": "输入的中文简称无法唯一精确匹配到一只 A 股主证券。",
+            "ja": "入力した銘柄名が単一の A 株の主銘柄へ一意に一致しない。"
+          },
+          "fix": {
+            "en": "Report \"stock not identified\" and ask the user for an exact IID like 000728.SZ; never guess or pick the first match.",
+            "zh": "直接报「未识别到标的」，请用户提供如 000728.SZ 的准确 IID，绝不猜测或直接取第一条。",
+            "ja": "「銘柄を特定できない」と伝え、000728.SZ のような正確な IID の提示を求め、先頭候補を勝手に選ばない。"
+          }
+        },
+        {
+          "code": "dataset",
+          "symptom": {
+            "en": "A single DS topic returns \"missing dataset\"",
+            "zh": "单个专题返回「缺少数据集」",
+            "ja": "単一トピックが「データセット不足」を返す"
+          },
+          "cause": {
+            "en": "Either the topic belongs to the allowed-empty list (controller, lock-ups, dividends, ratings) or a required table failed.",
+            "zh": "可能是实控人/解禁/分红/一致评级等允许为空的专题，也可能是必选专题真实拉取失败。",
+            "ja": "空許容トピック（実質支配者・解除・配当・格付け）の正常な空データか、必須トピックの取得障害。"
+          },
+          "fix": {
+            "en": "For allowed-empty topics, write an empty file and display an empty state; for required topics, abort and name the exact failed topic.",
+            "zh": "允许为空专题写空文件并继续，在报告显示空状态；非允许为空专题立即中止并报出具体失败专题。",
+            "ja": "空許容トピックは空ファイル保存で続行して空表示にし、必須トピックなら中断して失敗トピックを明示する。"
+          }
+        },
+        {
+          "code": "generate",
+          "symptom": {
+            "en": "generate_ds_report.py fails during HTML/JSON build",
+            "zh": "报告生成脚本执行失败",
+            "ja": "generate_ds_report.py がエラー終了する"
+          },
+          "cause": {
+            "en": "Corrupted non-empty raw JSON, missing target stock directory, or broken Python environment.",
+            "zh": "raw 目录存在空文件以外的损坏内容、标的目录未创建成功或 Python 环境异常。",
+            "ja": "空ファイル以外の破損 raw JSON、対象ディレクトリ未作成、または Python 実行環境の不具合。"
+          },
+          "fix": {
+            "en": "Check raw files, directory state, and python3, then repair the source script—never hand-edit report.html as a fallback.",
+            "zh": "排查 raw 文件内容、目录与 python3，优先修复脚本真源，绝不手工改 report.html 兜底。",
+            "ja": "raw ファイル・ディレクトリ・python3 を点検して元のスクリプトを修正し、HTML の手編集で応急処置しない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "five-chapter-report-contract",
+      "title": {
+        "en": "Fixed 5-Chapter Report Contract",
+        "zh": "固定 5 章报告契约",
+        "ja": "固定5章レポート規約"
+      },
+      "summary": {
+        "en": "Locks chapter structure, period tabs, empty states, and agent-authored analysis so repeated runs produce stable HTML deliverables.",
+        "zh": "统一 5 章结构、年季 Tab 口径、空状态与业务论证边界，确保单标的验证与重跑版式始终稳定。",
+        "ja": "5章構成・年次/四半期タブ・空状態・事業考察の境界を固定し、再実行でも安定した HTML 出力を保つ。"
+      },
+      "before": {
+        "label": {
+          "en": "Ad-hoc output",
+          "zh": "随意生成",
+          "ja": "場当たり出力"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Layout",
+              "zh": "版式",
+              "ja": "構成"
+            },
+            "text": {
+              "en": "Reshuffle chapters or styles ad hoc, render a raw data-sources section on the page, or hand-patch broken HTML.",
+              "zh": "擅自增改章节与样式，在页面里露出数据来源区块，或脚本报错后手改 HTML 凑合交付。",
+              "ja": "章構成やデザインを勝手に変え、画面にデータ出典欄を出し、エラー時は HTML を手直しして済ませる。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Tables",
+              "zh": "口径",
+              "ja": "表示"
+            },
+            "text": {
+              "en": "Mix quarterly tabs onto the balance sheet or label absent lock-ups, dividends, or ratings as fetch failures.",
+              "zh": "资产负债表混入季度口径，或把无解禁、无分红、无一致评级报错成抓取失败。",
+              "ja": "貸借対照表に四半期タブを混ぜたり、解除・配当・格付け不在を取得失敗として表示する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Prose",
+              "zh": "论证",
+              "ja": "考察"
+            },
+            "text": {
+              "en": "Bake boilerplate Chapter 4 business commentary into Python templates, or imply success without running scripts.",
+              "zh": "把第 4 章业务观察写死在代码模板里套话生成，或未实际执行脚本就暗示报告已生成。",
+              "ja": "第4章の事業考察を Python テンプレートの定型文で埋め、未実行のまま成功したように報告する。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "With skill",
+          "zh": "使用后",
+          "ja": "導入後"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Layout",
+              "zh": "版式",
+              "ja": "構成"
+            },
+            "text": {
+              "en": "Keep the fixed 5 chapters (Profile, Share Capital & Holders, Financials, Business Segments, Consensus Ratings) aligned with report_template.html, with no data-sources block on page.",
+              "zh": "严格按 5 章结构（公司简介、股本和股东、财务数据、主营业务行业数据、一致评级）对齐 report_template.html，页面不展示数据来源区块。",
+              "ja": "5章（会社概要・株式と株主・財務データ・主営事業データ・コンセンサス格付け）を report_template.html に揃え、画面上の出典ブロックは非表示にする。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Tables",
+              "zh": "口径",
+              "ja": "表示"
+            },
+            "text": {
+              "en": "Support Annual/Quarterly in-page tabs for income & cash flow, keep balance sheet annual-only, chart dividends when present, and render explicit empty states when absent.",
+              "zh": "利润表与现金流量表提供年度/季度页内 Tab，资产负债表只展年度口径，分红有数出图、无数显空态，解禁与一致评级无数显明确空状态。",
+              "ja": "損益・CF は年次/四半期タブを備え、貸借対照表は年次のみ。配当はデータ有で図表・無で空表示、解除と格付けも明示的な空状態にする。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Prose",
+              "zh": "论证",
+              "ja": "考察"
+            },
+            "text": {
+              "en": "Output Chapter 4 business observations and thesis via the agent after HTML generation using the current stock's data, and state explicitly that script verification ran.",
+              "zh": "报告生成完成后，由执行 Agent 基于当次标的数据单独输出第 4 章业务观察与论证逻辑，并如实交付路径与实跑验证状态。",
+              "ja": "HTML 生成後に今回銘柄データからエージェントが第4章の事業考察を個別出力し、成果物パスとスクリプト実行検証の完了を明記する。"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

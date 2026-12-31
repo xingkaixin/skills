@@ -1,0 +1,381 @@
+{
+  "sourceHash": "e5af7ef3290ed9c6",
+  "cards": [
+    {
+      "kind": "diagnose",
+      "id": "worker-streaming-bottlenecks",
+      "title": {
+        "en": "Four Worker streaming bottlenecks",
+        "zh": "Worker 流式四类根因",
+        "ja": "Worker ストリームの4大ボトルネック"
+      },
+      "summary": {
+        "en": "Eliminate the four highest-frequency stalls when parsing 50–300MB files in Workers before touching exotic runtimes.",
+        "zh": "在 50–300MB 大文件 Worker 流式解析场景下，先治好这四类高频性能根因，再讨论换技术栈。",
+        "ja": "50〜300MB の Worker ストリーム解析で頻発する4つの詰まりを、別技術へ乗り換える前に解消する。"
+      },
+      "cases": [
+        {
+          "code": "O(n²) batch",
+          "symptom": {
+            "en": "Parsing slows down quadratically as more batches arrive",
+            "zh": "随着流式 batch 增多，解析和合入耗时呈二次方恶化",
+            "ja": "バッチが増えるほど取り込み時間が二乗で悪化する"
+          },
+          "cause": {
+            "en": "Merging each batch with array spread copies the entire history on every update.",
+            "zh": "每来一个 batch 就用 spread 复制整份历史记录数组。",
+            "ja": "バッチごとにスプレッド構文で履歴配列全体をコピーしている。"
+          },
+          "fix": {
+            "en": "Accumulate into an append-only backing array with stable reference and drive UI updates via a version counter signal.",
+            "zh": "改用引用稳定的 append-only 底层数组累加，并通过版本号信号驱动 UI 更新。",
+            "ja": "参照が安定した append-only 配列へ追記し、バージョン番号シグナルで UI を更新する。"
+          }
+        },
+        {
+          "code": "Full rescan",
+          "symptom": {
+            "en": "Summary stats and visible counts spike CPU on every incoming batch",
+            "zh": "每个 batch 到达都触发聚合概览与可见集全量重扫",
+            "ja": "バッチ到着のたびに集計・概要・表示件数が全件再走査される"
+          },
+          "cause": {
+            "en": "The aggregation layer treats append-only streams as full snapshots instead of incremental deltas.",
+            "zh": "聚合层没有把 append-only 流当作增量事件，而是每次 O(n) 全量重派生。",
+            "ja": "集計層が追記ストリームを増分として扱わず、毎回 O(n) で再計算している。"
+          },
+          "fix": {
+            "en": "Maintain incremental aggregation state (O(n) → O(delta)), and reuse parser internal stats in O(1) when no filters are active.",
+            "zh": "维护增量聚合状态把 O(n) 降为 O(delta)；无过滤条件时直接复用 parser 内部 stats，达到 O(1)。",
+            "ja": "増分集計状態へ移行して O(n)→O(delta) とし、フィルタ無し時はパーサー内部統計を O(1) で再利用する。"
+          }
+        },
+        {
+          "code": "Observer clash",
+          "symptom": {
+            "en": "Scrolling a virtualized large list still triggers heavy layout observers",
+            "zh": "上了虚拟列表后滚动依然卡顿，观察者回调高频触发",
+            "ja": "仮想リスト導入後もスクロール時に重いオブザーバーが発火する"
+          },
+          "cause": {
+            "en": "An app-level observer and the virtual list observe the same nodes redundantly.",
+            "zh": "应用级 observer 与虚拟列表产生重复观察冲突。",
+            "ja": "アプリ全体のオブザーバーと仮想リストが二重に監視し合っている。"
+          },
+          "fix": {
+            "en": "Export a clear item-count threshold and make the app-level observer early-return once crossed.",
+            "zh": "导出明确的条目数阈值，超过阈值时让应用级 observer 提前返回。",
+            "ja": "件数のしきい値を公開し、超過時はアプリ側オブザーバーを早期リターンさせる。"
+          }
+        },
+        {
+          "code": "Search I/O",
+          "symptom": {
+            "en": "Typing in search freezes when querying file paths, or feels sluggish in memory",
+            "zh": "搜索每次击键触发全量重读卡死，或一刀切防抖拖慢内存检索",
+            "ja": "検索入力ごとに全件再読込で固まる／一律デバウンスでメモリ検索まで鈍る"
+          },
+          "cause": {
+            "en": "File-path disk/worker re-reads and fast in-memory filtering are given the same input handling.",
+            "zh": "把高开销的文件路径搜索和极快的内存内搜索混为一谈。",
+            "ja": "重いファイルパス再読込と高速なメモリ内検索を同じ入力処理にしている。"
+          },
+          "fix": {
+            "en": "Debounce file-path search only; keep in-memory search instant on every keystroke.",
+            "zh": "只对文件路径搜索加 debounce，内存内搜索保持即时响应。",
+            "ja": "デバウンスはファイルパス検索のみに限定し、メモリ内検索は即時応答を保つ。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "benchmark-before-wasm",
+      "title": {
+        "en": "Benchmark first, WASM last",
+        "zh": "先建基准，最后再看 WASM",
+        "ja": "計測が先、WASM は最後の選択肢"
+      },
+      "summary": {
+        "en": "Prove gains with multi-size benchmarks and pass a four-question first-principles test before paying the cost of Rust/WASM.",
+        "zh": "用多规格基准与等价测试验证低成本优化，重写 WASM 前必须先过四道第一性检验。",
+        "ja": "多段階ベンチマークと等価性テストで低コスト改善を検証し、WASM 採用前に4つの第一原理質問を通す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "1. Bench",
+            "zh": "1. 建基准",
+            "ja": "1. 計測"
+          },
+          "title": {
+            "en": "Build multi-size fixtures and set acceptance gates",
+            "zh": "建立多规格基准并设量化门槛",
+            "ja": "多サイズ計測と定量目標を先に設定"
+          },
+          "detail": {
+            "en": "Benchmark 50/150/300MB large files plus a high-record small file with single + 3-run comparisons, and define clear pass thresholds upfront.",
+            "zh": "覆盖 50/150/300MB 大文件与高记录数小文件，每次优化跑单次 + 3-run 对比，达标即停。",
+            "ja": "50/150/300MB の大ファイルと多レコード小ファイルで単発＋3回計測を揃え、目標達成で打ち切る。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "2. Fix",
+            "zh": "2. 低成本",
+            "ja": "2. 改善"
+          },
+          "title": {
+            "en": "Ship low-cost JS/incremental fixes + equivalence tests",
+            "zh": "先做增量化低成本优化并配等价回归测试",
+            "ja": "低コストな増分改善と等価性テストを先に実施"
+          },
+          "detail": {
+            "en": "Pair every optimization with an equivalence regression test; if remaining costs mask a speedup, report that honestly instead of inflating wins.",
+            "zh": "每项优化配等价性回归测试；当收益被剩余成本掩盖时如实报告，绝不虚报提速。",
+            "ja": "各最適化に等価性回帰テストを付け、残りコストで効果が隠れる場合も水増しせず事実を報告する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "3. 过四问",
+            "ja": "3. 関門"
+          },
+          "title": {
+            "en": "Pass the four-question WASM first-principles test",
+            "zh": "重写 WASM 前先过四问",
+            "ja": "WASM 導入前の4つの第一原理チェック"
+          },
+          "detail": {
+            "en": "Check: (1) Is parsing really the bottleneck? (10MB JSON.parse p95 is ~34ms; cost is often object allocation or React render.) (2) Did you count JS double-copy across the boundary? (3) Async init, bundling, CSP, and dual-language schemas? (4) Quantitative target?",
+            "zh": "核对四问：① 瓶颈真在解析吗（10MB JSON.parse p95 仅 ~34ms，常卡在对象构造/内存分配/React 渲染）；② 算了跨边界双份拷贝吗；③ 算了 async init/CSP/双语 schema 成本吗；④ 有量化验收门槛吗。",
+            "ja": "4点を確認：① 解析が本当にボトルネックか（10MB JSON.parse p95 は約34ms、実因は JS 構築や React 描画が多い）② 境界越え二重コピー ③ async init/CSP/二重スキーマ維持 ④ 定量基準。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Spike",
+            "zh": "4. 兜底",
+            "ja": "4. 検証"
+          },
+          "title": {
+            "en": "Run a scoped WASM spike only if targets still fail",
+            "zh": "仅当目标规格未达标时才做限定范围 WASM spike",
+            "ja": "目標未達時のみ範囲限定の WASM スパイクを実施"
+          },
+          "detail": {
+            "en": "Treat WASM/Rust as a strategic option triggered by failing benchmarks, never a default rewrite path.",
+            "zh": "把 WASM/Rust 当作基准未达标后的战略选项，而不是遇到大文件就默认走的路线。",
+            "ja": "WASM/Rust はベンチマーク未達時に選ぶ戦略オプションであり、既定ルートではない。"
+          },
+          "state": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "streaming-llm-ui-protocol",
+      "title": {
+        "en": "Streaming LLM UI without flicker",
+        "zh": "流式 LLM 界面防闪烁协议",
+        "ja": "ちらつかない LLM ストリーム UI"
+      },
+      "summary": {
+        "en": "Keep rendered nodes stable, stream charts and tool widgets incrementally, and avoid moving content across panels mid-stream.",
+        "zh": "通过稳定组件引用、init/append 增量协议与单一进行中视图，消除流式输出中的重播、报错与跳动。",
+        "ja": "参照の固定、init/append 増分プロトコル、単一の進行中ビューで再アニメーションやレイアウト跳ねを防ぐ。"
+      },
+      "before": {
+        "label": {
+          "en": "Naive streaming UI",
+          "zh": "朴素流式渲染",
+          "ja": "素朴なストリーム描画"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Re-animate",
+              "zh": "重播",
+              "ja": "再アニメ"
+            },
+            "text": {
+              "en": "Rebuilding the markdown components object on every chunk replays word animations on already-rendered text.",
+              "zh": "每次流式更新都新建 components 引用，导致已渲染节点被重建、逐词动画反复重播。",
+              "ja": "チャンクごとに components 参照を作り直し、描画済みテキストの単語アニメが毎回やり直される。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Half JSON",
+              "zh": "残缺 JSON",
+              "ja": "途中 JSON"
+            },
+            "text": {
+              "en": "Asking the frontend to parse half-finished chart JSON breaks rendering until the stream ends.",
+              "zh": "让前端硬 parse 半成品图表 JSON，在流结束前频繁报错或空白。",
+              "ja": "未完成のチャート JSON をフロントで無理に parse し、完了まで描画が崩れる。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Overwrite",
+              "zh": "整段替换",
+              "ja": "全置換"
+            },
+            "text": {
+              "en": "Replacing entire widget payloads on each delta causes flickering states and lost local UI focus.",
+              "zh": "流式部件每次整段替换内容，造成闪烁与状态重置。",
+              "ja": "ウィジェット全体を毎回丸ごと差し替え、ちらつきや状態消失を招く。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Panel jump",
+              "zh": "区域跳动",
+              "ja": "領域移動"
+            },
+            "text": {
+              "en": "Moving text live between thinking, tool, and answer areas makes the viewport jump while users read.",
+              "zh": "流式过程中把内容在思考区、工具区和回答区之间来回搬家，页面剧烈跳动。",
+              "ja": "出力中に思考・ツール・回答エリア間へ要素を移し替え、閲覧中の画面が跳ねる。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Protocol-driven UI",
+          "zh": "增量流式协议",
+          "ja": "増分プロトコル設計"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Stable ref",
+              "zh": "稳定引用",
+              "ja": "参照固定"
+            },
+            "text": {
+              "en": "Keep components stable with memo/ref (and use a CJK segmentation plugin) so rendered nodes never re-animate.",
+              "zh": "用 memo/ref 保持 components 引用稳定，CJK 分词配对应插件，已渲染内容绝不重动画。",
+              "ja": "memo/ref で components 参照を固定し CJK 分割プラグインを併用。描画済みノードは再アニメさせない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "init/append",
+              "zh": "增量图表",
+              "ja": "init/append"
+            },
+            "text": {
+              "en": "Mount an empty frame + skeleton at [[chart:x]], then stream split append deltas to add points immediately.",
+              "zh": "文本流出现 [[chart:x]] 时先 init 空图框与骨架，再用多次 append 增量加点并立即渲染。",
+              "ja": "[[chart:x]] 出現時に空枠＋スケルトンを init し、長系列は複数回の append で増分描画する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Upsert",
+              "zh": "按 id 更新",
+              "ja": "ID Upsert"
+            },
+            "text": {
+              "en": "Consume SDK partial_json chunks incrementally, accumulate buffers by toolUseId, and upsert by id.",
+              "zh": "逐 chunk 消费 SDK 的 partial_json，按 toolUseId 累积 buffer 并按 id upsert，不整段替换。",
+              "ja": "SDK の partial_json チャンクを toolUseId ごとに蓄積し、id 単位で upsert する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Single view",
+              "zh": "单一视图",
+              "ja": "単一ビュー"
+            },
+            "text": {
+              "en": "Render one in-progress view while streaming, then reorganize once into final thinking/answer/tool sections on finish.",
+              "zh": "流式期间只保留单一「进行中视图」，完成后一次性重组最终布局，避免内容搬家跳动。",
+              "ja": "ストリーム中は単一の「進行中ビュー」に留め、完了時に一度だけ最終レイアウトへ再編成する。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "large-doc-and-runtime-traps",
+      "title": {
+        "en": "Large-doc reflow and runtime traps",
+        "zh": "大文档重排与运行时坑",
+        "ja": "長文リフローと実行時の落とし穴"
+      },
+      "summary": {
+        "en": "Handle 10k+ word pagination, Bun's 10-second stream cutoff, and masked benchmark gains with proven guardrails.",
+        "zh": "解决万字级长文档重排卡顿、Bun 默认 10 秒断流与收益掩盖问题，守住端到端流畅体验。",
+        "ja": "万字超えドキュメントのリフロー遅延、Bun の10秒切断、計測の錯覚を実績ある手法で防ぐ。"
+      },
+      "cases": [
+        {
+          "code": "10k+ words",
+          "symptom": {
+            "en": "Scrolling or resizing fonts on a huge document stalls the main thread",
+            "zh": "万字级超长文档直接滚动或改字号时出现明显卡顿",
+            "ja": "長大なドキュメントのスクロールや文字サイズ変更で描画が止まる"
+          },
+          "cause": {
+            "en": "Continuous raw DOM scrolling forces full-document layout reflow on every typography change.",
+            "zh": "超长内容直接放进单滚动容器，改字号会触发全文同步重排，延迟暴露给用户。",
+            "ja": "単一スクロールに全文を載せると文字サイズ変更のたびに全文リフローが走る。"
+          },
+          "fix": {
+            "en": "Use a proven paginator engine (foliate-js reflow + CFI progress/annotations) and hide page numbers during slow reflows to soften perceived latency.",
+            "zh": "改用成熟分页引擎（EPUB 选 foliate-js 分页 + CFI 定位进度与批注），重排期间隐藏页码弱化延迟感。",
+            "ja": "成熟したページ分割エンジン（EPUB は foliate-js＋CFI 位置管理）を使い、リフロー中はページ番号を隠して遅延感を出さない。"
+          }
+        },
+        {
+          "code": "idleTimeout",
+          "symptom": {
+            "en": "Long LLM streams abort unexpectedly after 10 seconds on Bun",
+            "zh": "Bun 承载长流式响应时，约 10 秒后莫名中断并触发 abort",
+            "ja": "Bun 上の長い LLM ストリームが10秒ほどで突然 abort される"
+          },
+          "cause": {
+            "en": "Bun's default idleTimeout of 10 seconds cuts off long-running streams waiting on slow model tokens.",
+            "zh": "Bun 默认 idleTimeout 仅为 10 秒，长流式间隙会直接切断连接并触发 abort。",
+            "ja": "Bun の既定 idleTimeout が10秒のため、応答待ちの長いストリームが強制切断される。"
+          },
+          "fix": {
+            "en": "Set idleTimeout: 0 at the Bun server entry point so long streaming responses remain open.",
+            "zh": "在 Bun 服务入口显式配置 idleTimeout: 0，避免长流式被提前掐断。",
+            "ja": "Bun サーバーのエントリーポイントで idleTimeout: 0 を設定する。"
+          }
+        },
+        {
+          "code": "Masked gain",
+          "symptom": {
+            "en": "A real micro-optimization shows almost no improvement in end-to-end latency",
+            "zh": "局部优化明明做了，端到端耗时却几乎看不出变化",
+            "ja": "個別の高速化を入れても全体レイテンシがほぼ変わらない"
+          },
+          "cause": {
+            "en": "Larger downstream costs mask the speedup—guessing or over-reporting gains hides the real bottleneck.",
+            "zh": "收益被剩余瓶颈掩盖；若靠体感虚报或盲目继续堆优化，只会偏离真正热点。",
+            "ja": "他の重い処理に改善分が隠れており、水増し報告や当てずっぽうの最適化では真因を外す。"
+          },
+          "fix": {
+            "en": "Verify with single + 3-run benchmarks and equivalence tests, report masked gains honestly, and stop once thresholds pass.",
+            "zh": "用单次 + 3-run 基准和等价回归测试核实，如实记录「收益被剩余成本掩盖」，达到量化门槛即停。",
+            "ja": "単発＋3回ベンチと等価性テストで検証し、隠れた改善は事実通り報告。定量目標を満たしたら止める。"
+          }
+        }
+      ]
+    }
+  ]
+}

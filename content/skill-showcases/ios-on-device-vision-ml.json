@@ -1,0 +1,394 @@
+{
+  "sourceHash": "69c2042f19139300",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "single-mask-pipeline",
+      "title": {
+        "en": "Single-Mask Vision Pipeline",
+        "zh": "单次分割贯穿全链路",
+        "ja": "単一マスク貫通パイプライン"
+      },
+      "summary": {
+        "en": "Drives preview cutout, classification, color extraction, and storage from one subject mask so error sources never diverge.",
+        "zh": "用同一份前景主体分割结果贯通预览抠图、识别、主色提取与落库，避免各链路偏差源发散。",
+        "ja": "プレビュー切り抜き・分類・主要色抽出・保存を単一の前景マスクで一貫処理し、誤差の分岐を防ぐ。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "第 1 步",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "WYSIWYG Crop & Dual-Frame Capture",
+            "zh": "显式几何裁切与双帧捕获",
+            "ja": "幾何逆算クロップと2フレーム保存"
+          },
+          "detail": {
+            "en": "Invert the exact crop box from raw frame size, preview bounds, and aspectFill (never metadataOutputRectConverted); keep both the full raw archive frame and the cropped working frame.",
+            "zh": "用原始完整帧尺寸、preview 实际 bounds 和 aspectFill 反推裁切框（不用 metadataOutputRectConverted），同时保留完整原图存档与取景框工作帧。",
+            "ja": "元フレーム寸法・preview 実 bounds・aspectFill から切り出し領域を逆算（metadataOutputRectConverted は使わない）。保存用の元画像と認識用クロップを分けて保持する。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "分割门禁",
+            "ja": "分割選別"
+          },
+          "state": "gate",
+          "title": {
+            "en": "Per-Instance Foreground Mask",
+            "zh": "逐实例生成并筛选中心主 Mask",
+            "ja": "インスタンス別マスク選定"
+          },
+          "detail": {
+            "en": "Run VNGenerateForegroundInstanceMaskRequest (iOS 16+, zero bundle weight) per instance, combine geometry and classification scores to pick the center subject, and expand the mask by 1–2px to suppress edge bleed.",
+            "zh": "用零体积的 VNGenerateForegroundInstanceMaskRequest（iOS 16+）逐实例生成 mask，结合几何与分类评分选中心主实例，并外扩 1–2px 压住边缘漏光。",
+            "ja": "ゼロ容量の VNGenerateForegroundInstanceMaskRequest（iOS 16+）でインスタンスごとにマスクを生成し、幾何・分類スコアで中央の主対象のみ選び 1–2px 拡張して縁漏れを抑える。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "第 3 步",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Tightened Zones & Mask-Only Color",
+            "zh": "收紧采集区与 Mask 内主色峰值",
+            "ja": "領域絞り込みとマスク内主要色"
+          },
+          "detail": {
+            "en": "Tighten capture to center ~86% for analysis and ~72% for storage; compute dominant color inside the foreground mask via high-threshold, center-weighted peaks instead of mean RGB.",
+            "zh": "分析帧收紧至中心约 86%、入库图收紧至中心约 72%；主色仅在前景 mask 内用高阈值筛选、中心加权和分布峰值计算，弃用平均 RGB。",
+            "ja": "解析フレームは中央約 86%、保存画像は約 72% に絞り、主要色は前景マスク内で高しきい値・中央重み・分布ピークから算出して平均 RGB を避ける。"
+          }
+        },
+        {
+          "badge": {
+            "en": "Fallback",
+            "zh": "纠偏兜底",
+            "ja": "補正経路"
+          },
+          "state": "fallback",
+          "title": {
+            "en": "Layered Accuracy & Manual Correction",
+            "zh": "分层误差统计与手动修正闭环",
+            "ja": "階層精度計測と手動補正ループ"
+          },
+          "detail": {
+            "en": "Track exact label, coarse category, and color accuracy separately—close sub-labels (shorts vs. swim trunks) are tolerable while color errors are not—and let users tap candidate labels into a local correction log.",
+            "zh": "将 exact label、coarse category、color 三类准确率分开统计（近义细类如短裤与泳裤可容错，颜色错误不可接受），并开放候选细类点选修正写入本地记录表。",
+            "ja": "exact label・coarse category・color の精度を分離計測し（短パンと水着の近接誤りは許容、色誤りは不可）、候補タップによる手動補正をローカル履歴へ残す。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Prevent duplicate triggers with a state machine (change starts -> re-stabilizes -> single frame capture) plus short-window visual deduplication.",
+        "zh": "用「变化开始 → 重新稳定 → 单次截帧」状态机配合短时视觉重复抑制，根治事件边界过早导致的重复识别。",
+        "ja": "「変化開始 → 再安定 → 単一フレーム取得」の状態遷移と短時間重複抑制で、早すぎる発火による重複認識を防ぐ。"
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "crop-and-mask-pitfalls",
+      "title": {
+        "en": "Viewfinder, Mask & Color Pitfalls",
+        "zh": "取景框、抠图与主色排坑",
+        "ja": "切り出し・マスク・主要色の罠"
+      },
+      "summary": {
+        "en": "Fixes the geometry, segmentation, color, and lens bugs that silently poison on-device vision accuracy before model tuning.",
+        "zh": "在动模型权重之前，先排除取景框错位、前景串扰、主色失真和默认焦段错乱四类静默杀手。",
+        "ja": "モデル調整の前に、認識精度を静かに壊す切り出しズレ・前景混入・色ブレ・レンズ順序の罠を潰す。"
+      },
+      "cases": [
+        {
+          "code": "aspectFill",
+          "symptom": {
+            "en": "Cropped image includes background outside the viewfinder box",
+            "zh": "裁切后的图片混入取景框外的背景杂物",
+            "ja": "切り出し画像にファインダー外の背景が混入する"
+          },
+          "cause": {
+            "en": "The viewfinder overlay is only a visual hint while capture runs a fixed-ratio center crop, or relies on black-box metadataOutputRectConverted coordinates.",
+            "zh": "取景框只是视觉提示，拍照链路仍在做固定比例中心裁切，或依赖语义不透明的 metadataOutputRectConverted。",
+            "ja": "枠線が視覚ガイドのみで実際は固定比率の中央クロップをしており、あるいは座標仕様が不透明な metadataOutputRectConverted に依存している。"
+          },
+          "fix": {
+            "en": "Compute the crop explicitly from full frame size, actual preview bounds, and aspectFill scaling; archive the raw frame separately from the cropped working frame.",
+            "zh": "用完整帧尺寸、preview 实际 bounds 和 aspectFill 显式反推裁切区，并把完整原图与工作裁剪帧拆开保存。",
+            "ja": "元フレーム寸法・preview 実 bounds・aspectFill から明示的にクロップを逆算し、元画像と認識用クロップを分けて保存する。"
+          }
+        },
+        {
+          "code": "allInstances",
+          "symptom": {
+            "en": "Bed, floor, or nearby furniture remains in the foreground cutout",
+            "zh": "床、地板等显著背景一起被保留在前景抠图中",
+            "ja": "ベッドや床など周囲の物体が前景マスクに残る"
+          },
+          "cause": {
+            "en": "Calling allInstances merges every salient foreground object returned by VNGenerateForegroundInstanceMaskRequest instead of isolating the target.",
+            "zh": "直接调用 allInstances 会把画面里所有显著前景合并保留，没有分离中心主体。",
+            "ja": "allInstances を使うと画面内の目立つ前景がすべて結合され、主対象だけを分離できない。"
+          },
+          "fix": {
+            "en": "Generate masks per instance, score each by geometry and classification to select only the center main instance, and dilate 1–2px to kill edge bleed.",
+            "zh": "改逐实例生成 mask，结合几何评分与分类评分只选中心主实例，再外扩 1–2px 消除边缘漏光。",
+            "ja": "インスタンスごとにマスクを生成し、幾何・分類スコアで中央の主対象のみ選定して 1–2px 拡張する。"
+          }
+        },
+        {
+          "code": "RGB mean",
+          "symptom": {
+            "en": "Dominant color flips under shadows, glare, or messy backgrounds",
+            "zh": "遇到阴影、反光或脏背景时，主色结果频繁跑偏",
+            "ja": "影・反射・雑多な背景で主要色が誤判定される"
+          },
+          "cause": {
+            "en": "Averaging RGB over the image or bounding box weights shadow/glare outliers and leftover background pixels.",
+            "zh": "用平均 RGB 提取主色，对阴影、高光和残留背景像素过于脆弱。",
+            "ja": "平均 RGB は影や反射の外れ値や残存背景ピクセルの影響を強く受ける。"
+          },
+          "fix": {
+            "en": "Sample strictly inside the foreground mask with high-threshold filtering, center weighting, and dominant-color distribution peak detection.",
+            "zh": "只在前景 mask 内采样，采用高阈值筛选 + 中心加权 + 主色分布峰值提取。",
+            "ja": "前景マスク内のみを対象に、高しきい値フィルタ・中央重み付け・主要色分布ピークで抽出する。"
+          }
+        },
+        {
+          "code": "zoom order",
+          "symptom": {
+            "en": "Default lens or zoom presets break across iPhone camera models",
+            "zh": "不同多摄 iPhone 真机上默认焦段错乱",
+            "ja": "複数カメラ iPhone 実機で初期焦点距離がズレる"
+          },
+          "cause": {
+            "en": "Assuming the system camera array is ordered from widest to narrowest instead of probing device hardware at runtime.",
+            "zh": "直接依赖系统设备数组顺序，没有按真机硬件能力实时推导切换焦段。",
+            "ja": "システム配列の並びをそのまま信じ、実機のカメラ構成と切替倍率を実行時に取得していない。"
+          },
+          "fix": {
+            "en": "Bind rear virtual multi-cam by priority (triple -> dualWide -> dual -> wide -> ultraWide -> telephoto), derive real zoom steps from constituentDevices + virtualDeviceSwitchOverVideoZoomFactors, and sort widest first.",
+            "zh": "按 triple→dualWide→dual→wide→ultraWide→telephoto 绑定虚拟多摄，读取 constituentDevices 与 virtualDeviceSwitchOverVideoZoomFactors 推导焦段并按视角从广到窄取最广默认。",
+            "ja": "triple→dualWide→dual→wide→ultraWide→telephoto の順で仮想カメラを取得し、constituentDevices と virtualDeviceSwitchOverVideoZoomFactors から実倍率を算出し最広角を初期値にする。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "eval-and-synthetic-routing",
+      "title": {
+        "en": "Mac Eval & Synthetic Routing",
+        "zh": "Mac 评估与合成数据分工",
+        "ja": "Mac 評価と合成データの分担"
+      },
+      "summary": {
+        "en": "Assigns runtime-accurate formats, synthetic images, and real photos to the exact evaluation or training role each can honestly support.",
+        "zh": "把运行时模型格式、合成图和真机图分配到各自胜任的评估或训练环节，防止被纹理偏差和离线格式误导。",
+        "ja": "実機互換フォーマット・合成画像・実機写真の役割を切り分け、オフライン形式や生成テクスチャの偏りを防ぐ。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Artifact or dataset",
+        "zh": "格式或数据集",
+        "ja": "形式・データ種別"
+      },
+      "toLabel": {
+        "en": "Designated role",
+        "zh": "正确用途",
+        "ja": "適切な役割"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "CoreML .mlpackage / LiteRT .litertlm on Mac",
+            "zh": "Mac 上跑 CoreML .mlpackage / LiteRT .litertlm",
+            "ja": "Mac 上の CoreML .mlpackage / LiteRT .litertlm"
+          },
+          "target": {
+            "en": "Accuracy Regression",
+            "zh": "准确性回归",
+            "ja": "精度回帰テスト"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Never judge app accuracy from Transformers/Safetensors; run raw, int8, and p4 models against one manifest.csv + contact sheet, verify true size with du -sh, and save latency testing for the real device (CLI cold load != resident app engine).",
+            "zh": "不用 Transformers/Safetensors 代替 App 内表现；原始/int8/p4 量化模型跑同一 manifest.csv 回归并配合 contact sheet 抽检，先 du -sh 核实真实体积，延迟与体验留给真机实测。",
+            "ja": "Transformers/Safetensors で代用せず、元モデル・int8・p4 を同一 manifest.csv とコンタクトシートで比較。実容量は du -sh で確認し、遅延計測は常駐エンジンに近い実機で行う。"
+          }
+        },
+        {
+          "when": {
+            "en": "Synthetic images (24–48 pilot -> chunked API)",
+            "zh": "合成数据（24–48 张试产 → 分块 API 批量）",
+            "ja": "合成データ（24〜48枚試作 → 分割 API 量産）"
+          },
+          "target": {
+            "en": "Coverage & Boundary Eval",
+            "zh": "补覆盖率与边界集",
+            "ja": "網羅性補強・境界評価"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Encode labels in filenames (syn_001_tshirt_red_good.png) across a 6-axis matrix (label × placement × background × lighting × pattern × quality); pair synthetic coverage with real-photo direction and teacher-model distillation to curb generator texture bias.",
+            "zh": "文件名编码标签（syn_001_tshirt_red_good.png）并固化 6 维标签矩阵（label × placement × background × lighting × pattern × quality）；用生成图补覆盖率、真实图定方向、大模型蒸馏做约束，控制合成比例。",
+            "ja": "ファイル名にラベルを埋め込み（syn_001_tshirt_red_good.png）、6軸マトリクスで多様性を固定。生成画像で網羅性を補いつつ、実画像で方向を定め大型モデル蒸留でテクスチャ偏りを抑える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Real device photos & masked domain composites",
+            "zh": "真机拍摄图与前景贴图域增强",
+            "ja": "実機撮影写真とマスク合成のドメイン拡張"
+          },
+          "target": {
+            "en": "Product Acceptance",
+            "zh": "真实产品验收",
+            "ja": "実製品の本番検証"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Real product metrics must come from device-captured photos, never synthetic sets alone; bridge e-commerce public dataset shift by pasting segmented foreground masks onto target-scene backgrounds.",
+            "zh": "真实产品指标必须基于真机拍摄验收集；针对电商图与真实场景的分布差异，可用分割 mask 把前景贴到目标背景做域增强。",
+            "ja": "本番指標は必ず実機撮影の検証セットで測る。EC 画像など公開データの分布差には、分割マスクで前景を対象シーン背景へ貼るドメイン拡張を使う。"
+          }
+        },
+        {
+          "when": {
+            "en": "High-value fine-grained weights & user photos",
+            "zh": "高价值细粒度模型与用户图片",
+            "ja": "高価値細分類モデルとユーザー画像"
+          },
+          "target": {
+            "en": "Cloud / Opt-In Boundary",
+            "zh": "云端与隐私边界",
+            "ja": "クラウド・同意境界"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Treat bundled models as extractable assets: keep coarse/allowlist capabilities on device and move high-value fine-grained recognition to the cloud or a separate update path; disclose exported fields and keep user images opt-in.",
+            "zh": "端侧模型即可提取资产：只放粗分类和白名单能力，高价值细粒度放云端或独立更新；用户修正走本地优先，导出前明示字段且图片默认由用户主动勾选。",
+            "ja": "端末内モデルは抽出可能な資産とみなし、粗分類・許可リストのみ端末へ配置。高価値な細分類はクラウドまたは別更新とし、ユーザー修正はローカル優先で画像添付は明示同意にする。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "model-iteration-tradeoffs",
+      "title": {
+        "en": "Monolith vs. Decoupled Heads",
+        "zh": "单一大模型 vs 拆头迭代",
+        "ja": "巨大モデル vs 独立ヘッド"
+      },
+      "summary": {
+        "en": "Replaces heavy single-model bets and ungrounded benchmarks with lightweight Vision masks, independent heads, and staged upgrades.",
+        "zh": "摒弃把所有任务塞进重型大模型的做法，改为轻量分割、多头独立评估与按错误样本渐进升级。",
+        "ja": "重い単一モデルへの丸投げをやめ、軽量 Vision 分割・独立ヘッド評価・実誤り駆動の段階強化へ切り替える。"
+      },
+      "before": {
+        "label": {
+          "en": "Heavy shortcut",
+          "zh": "常见误区",
+          "ja": "ありがちな近道"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Model",
+              "zh": "模型",
+              "ja": "モデル"
+            },
+            "text": {
+              "en": "Reach for heavy SAM-class segmentation and pack category, color, pattern, and quality into one opaque model.",
+              "zh": "一上来就上 SAM 类重型分割，并把类别、颜色、图案、质量压进单个大模型。",
+              "ja": "最初から SAM 級の重い分割を入れ、分類・色・柄・品質を1つの巨大モデルに詰め込む。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Eval",
+              "zh": "评估",
+              "ja": "評価"
+            },
+            "text": {
+              "en": "Trust Python Safetensors metrics, assume compressed size without checking, and judge speed from single CLI runs.",
+              "zh": "拿 Python Safetensors 指标当真机效果，不查体积，并用单次 CLI 加载耗时代替常驻延迟。",
+              "ja": "Python の Safetensors 指標を信じ、実容量を確認せず、CLI 単発起動で実機遅延を見積もる。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Data",
+              "zh": "数据",
+              "ja": "データ"
+            },
+            "text": {
+              "en": "Mix synthetic images into headline KPIs and silently bundle user photos when collecting feedback.",
+              "zh": "把合成图直接算进真实产品 KPI，且在收集反馈时默认打包上传用户原图。",
+              "ja": "合成画像をそのまま本番 KPI に混ぜ、フィードバック収集時にユーザー画像を黙って送信する。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "With skill",
+          "zh": "使用后",
+          "ja": "導入後"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Model",
+              "zh": "模型",
+              "ja": "モデル"
+            },
+            "text": {
+              "en": "Prefer lightweight Vision segmentation and split category, color, pattern, and quality into independently evaluated heads.",
+              "zh": "轻量分割优先于重型模型，并把类别、颜色、图案、质量拆成可独立评估的多个头。",
+              "ja": "軽量な Vision 分割を優先し、カテゴリ・色・柄・品質を独立評価できる複数ヘッドに分ける。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Upgrade",
+              "zh": "演进",
+              "ja": "段階強化"
+            },
+            "text": {
+              "en": "Follow a fixed ladder: lock eval set + collect real errors -> compress -> distill a small model -> add a downloadable on-device VLM only if needed.",
+              "zh": "按序演进：固定评估集与真实错例 → 模型压缩 → 蒸馏小模型 → 必要时再引入可下载端侧 VLM。",
+              "ja": "固定評価セット＋実誤り収集 → 圧縮 → 小型モデル蒸留 → 必要時のみ端末内ダウンロード VLM の順で進める。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Latency",
+              "zh": "体验",
+              "ja": "体感速度"
+            },
+            "text": {
+              "en": "Prioritize accuracy over raw speed when upgrading to a slower model by binding inference to a low-frequency user action.",
+              "zh": "准确率优先于速度：把较慢的高精度识别绑定到低频动作上，让延迟在产品体验上可接受。",
+              "ja": "精度を速度より優先しつつ、遅い推論は低頻度のユーザー操作に紐付けて体感上の許容範囲へ収める。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Vision's public API shines when subject-background contrast is clear; Photos cutout looks stronger because of product-layer post-processing.",
+          "zh": "公开 Vision API 擅长主体与背景边界清晰的场景；系统相册抠图更强来自产品层后处理。",
+          "ja": "公開 Vision API は境界が明瞭な場面に強く、標準写真アプリの精度は製品層の後処理による差がある。"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "sourceHash": "01f7a5af378496ea",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "issues-directory-layers",
+      "title": {
+        "en": "Four-Layer .issues/ Directory Structure",
+        "zh": ".issues/ 四层目录结构",
+        "ja": ".issues/ の4階層ディレクトリ構造"
+      },
+      "summary": {
+        "en": "Issues live inside the repository as plain YAML and Markdown folders, organized from project config down to archived milestones.",
+        "zh": "需求、缺陷与版本迭代全部以纯 Markdown 和 YAML 存在仓库内，从全局配置分层落到单个 issue 与归档目录。",
+        "ja": "課題とマイルストーンをリポジトリ内の純粋な YAML と Markdown で階層管理し、設定からアーカイブまで完結させる。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Layer",
+        "zh": "层级",
+        "ja": "レイヤー"
+      },
+      "toLabel": {
+        "en": "Path & files",
+        "zh": "路径与文件",
+        "ja": "パスと構成"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Project configuration & global queue",
+            "zh": "项目配置与未排期池",
+            "ja": "プロジェクト設定と未割当プール"
+          },
+          "target": {
+            "en": ".issues/.config.yaml + backlog/",
+            "zh": ".issues/.config.yaml + backlog/",
+            "ja": ".issues/.config.yaml + backlog/"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Defines the project prefix (e.g. RD) and starting init_number alongside unscheduled issues in global backlog/.",
+            "zh": "在 .config.yaml 保存项目前缀与起始编号（init_number），全局 backlog/ 存放尚未排入版本的 issue。",
+            "ja": ".config.yaml にプロジェクト接頭辞と開始番号（init_number）を置き、未割当の課題をグローバル backlog/ に収める。"
+          }
+        },
+        {
+          "when": {
+            "en": "Milestone & six status lanes",
+            "zh": "里程碑与六个状态泳道",
+            "ja": "マイルストーンと6つの状態レーン"
+          },
+          "target": {
+            "en": "v0.5.0/ (milestone.yaml + 6 status lanes)",
+            "zh": "v0.5.0/（含 milestone.yaml 与 6 个状态目录）",
+            "ja": "v0.5.0/（milestone.yaml ＋ 6状態フォルダ）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Each milestone directory carries milestone.yaml and physical status folders; moving a folder changes its lane.",
+            "zh": "每个版本目录包含 milestone.yaml 和六条状态泳道，物理移动目录即完成状态切换。",
+            "ja": "各バージョン配下に milestone.yaml と6つの状態フォルダを置き、ディレクトリ移動でステータスを切り替える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Individual issue folder",
+            "zh": "单个 Issue 目录",
+            "ja": "個別 Issue フォルダ"
+          },
+          "target": {
+            "en": "RD-401/ (meta.yaml + optional docs)",
+            "zh": "RD-401/（meta.yaml 必需 + 按需文档）",
+            "ja": "RD-401/（meta.yaml 必須＋任意ファイル）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "meta.yaml holds structured fields only (no prose); design.md, discussion.md, notes.md, and handcrafted design.html are created on demand.",
+            "zh": "meta.yaml 只放结构化字段不写散文；design.md、倒序 discussion.md、偏差记录 notes.md 与按需生成的 design.html 同目录存放。",
+            "ja": "meta.yaml は構造化データ専用。design.md、時系列逆順の discussion.md、逸脱記録 notes.md、手製 design.html を必要に応じて追加する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Closed milestone archive",
+            "zh": "已关闭里程碑归档",
+            "ja": "完了マイルストーンのアーカイブ"
+          },
+          "target": {
+            "en": ".issues/_archive/v0.5.0/",
+            "zh": ".issues/_archive/v0.5.0/",
+            "ja": ".issues/_archive/v0.5.0/"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Archiving moves the entire milestone folder into _archive/ with all history and files preserved intact.",
+            "zh": "归档时将整个里程碑目录原样移入 _archive/，保留全部元数据与讨论记录。",
+            "ja": "アーカイブ時はマイルストーンフォルダ丸ごと _archive/ へ移動し、履歴と文書をそのまま保全する。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Add .issues/**/*.html to .gitignore during setup if rendered HTML views should stay out of git.",
+        "zh": "初始化时若不想把渲染后的 HTML 提交进 git，可将 .issues/**/*.html 加入 .gitignore。",
+        "ja": "生成した HTML を Git 管理外にしたい場合は、初期化時に .issues/**/*.html を .gitignore へ追加する。"
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "status-pr-lifecycle",
+      "title": {
+        "en": "Status Flow & PR-Gated Transitions",
+        "zh": "状态流转与 PR 门控规则",
+        "ja": "ステータス遷移と PR 連動ゲート"
+      },
+      "summary": {
+        "en": "Issues move physically from backlog to done (or cancelled), with explicit gates for PR creation, merge verification, and clean commits.",
+        "zh": "从 backlog 到 done（或 cancelled）的每一步都对应物理目录移动，PR 关联与合并后更新均设硬门控。",
+        "ja": "backlog から done（または cancelled）までをフォルダ移動で管理し、PR 作成・マージ確認・コミット完了を関門にする。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Create",
+            "zh": "建单",
+            "ja": "作成"
+          },
+          "title": {
+            "en": "backlog → todo",
+            "zh": "backlog → todo",
+            "ja": "backlog → todo"
+          },
+          "detail": {
+            "en": "Read .config.yaml for the next {PREFIX}-{NUMBER}, create RD-401/meta.yaml (plus design.md if given), increment the counter, and move to todo/ when ready.",
+            "zh": "从 .config.yaml 取下一个 {PREFIX}-{NUMBER} 创建目录与 meta.yaml，递增计数器，排定开工后移至 todo/。",
+            "ja": ".config.yaml から次の {PREFIX}-{NUMBER} を採番してフォルダと meta.yaml を作成し、カウンターを更新して todo/ へ移す。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Build",
+            "zh": "实现",
+            "ja": "実装"
+          },
+          "title": {
+            "en": "in-progress on a clean {type}/{slug} branch",
+            "zh": "in-progress：切干净的 {type}/{slug} 分支",
+            "ja": "in-progress：専用 {type}/{slug} ブランチで開発"
+          },
+          "detail": {
+            "en": "Branch without the issue ID (e.g. feat/ipc-contract-map), commit by coherent review unit with a real body + Refs: RD-401, and log material drift in notes.md.",
+            "zh": "分支名用约定式类型但不带 issue 编号（如 feat/ipc-contract-map），按可评审单元拆分 commit 并写明上下文与 Refs 尾注。",
+            "ja": "ブランチ名は issue ID を含めない {type}/{slug}（例: feat/ipc-contract-map）。レビュー単位で分割コミットし、本文と Refs: RD-401 を書く。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "PR Gate",
+            "zh": "PR 门控",
+            "ja": "PR 関門"
+          },
+          "title": {
+            "en": "in-review only after PR exists & meta.yaml is updated",
+            "zh": "仅在 PR 已创建且写完 meta.yaml 后移入 in-review",
+            "ja": "PR 作成と meta.yaml 更新後にのみ in-review へ"
+          },
+          "detail": {
+            "en": "Record PR URL, branch, status, and updated_at in meta.yaml first, then move the folder to in-review/.",
+            "zh": "必须先确认 PR 存在并把 URL、分支、状态和 updated_at 写入 meta.yaml，再物理移动到 in-review/。",
+            "ja": "PR の存在を確認し、URL・ブランチ・状態・updated_at を meta.yaml に記録してから in-review/ へ移動する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Close",
+            "zh": "合并门",
+            "ja": "完了関門"
+          },
+          "title": {
+            "en": "Verify merge → done (or cancelled)",
+            "zh": "确认合并 → done（放弃则入 cancelled）",
+            "ja": "マージ確認 → done（中止は cancelled）"
+          },
+          "detail": {
+            "en": "Confirm merge via GitHub CLI/connector (or state it is user-reported), update pull_requests[*].status, status, and completed_at, then move to done/.",
+            "zh": "通过 GitHub CLI 核实合并状态（无权限时注明依据用户反馈），更新 PR 状态与 completed_at 后移至 done/。",
+            "ja": "GitHub CLI 等でマージを確認し（確認不能ならユーザー申告と明記）、pull_requests[*].status と completed_at を更新して done/ へ移す。"
+          },
+          "state": "gate"
+        }
+      ],
+      "callout": {
+        "en": "Run git status --short before reporting completion; never call an issue done while source edits remain uncommitted.",
+        "zh": "汇报完成前先跑 git status --short；源码仍有未提交改动时不得宣称实现完成（除非用户要求不提交）。",
+        "ja": "完了報告前に git status --short を実行。未コミットのソース変更が残ったまま実装完了と報告しない。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "local-markdown-vs-external",
+      "title": {
+        "en": "External Issue SaaS vs. Repo-Local .issues/",
+        "zh": "外部看板工具 vs. 仓库内 .issues/",
+        "ja": "外部課題ツール vs. リポジトリ内 .issues/"
+      },
+      "summary": {
+        "en": "Keep issue definitions, design docs, review-unit commit hygiene, and visual HTML views offline inside the codebase.",
+        "zh": "无需 Linear 或 GitHub Issues，把需求定义、设计讨论、提交规范与静态 HTML 视图全部沉淀在仓库本地。",
+        "ja": "Linear や GitHub Issues に頼らず、課題定義・設計書・レビュー単位コミット・静的 HTML ビューをオフラインで完結させる。"
+      },
+      "before": {
+        "label": {
+          "en": "External tracker + loose habits",
+          "zh": "外部工具与粗放提交",
+          "ja": "外部ツール・雑な運用"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Access",
+              "zh": "访问",
+              "ja": "接続"
+            },
+            "text": {
+              "en": "Needs network access and API credentials before an agent can read tickets or iteration progress.",
+              "zh": "需要联网和 API 凭据，离线环境下无法读取需求或看板进度。",
+              "ja": "ネットワーク接続と API 認証がないと課題や進捗を読めない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Commits",
+              "zh": "提交",
+              "ja": "コミット"
+            },
+            "text": {
+              "en": "One giant \"feat: implement RD-123\" commit with body containing only \"Refs: RD-123\".",
+              "zh": "把契约、UI、测试和顺手修复全塞进一条 feat: implement RD-123，body 只写 Refs: RD-123。",
+              "ja": "契約・UI・テストを1つの巨大コミットに詰め込み、本文も Refs: RD-123 だけにする。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Branch",
+              "zh": "分支",
+              "ja": "ブランチ"
+            },
+            "text": {
+              "en": "Reuses a dirty branch carrying unrelated changes or encodes issue IDs mechanically.",
+              "zh": "复用已有无关改动的旧分支，或机械按 issue 类型定分支前缀。",
+              "ja": "無関係な変更を含むブランチを使い回し、issue 種別で機械的に命名する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "HTML",
+              "zh": "导出",
+              "ja": "HTML"
+            },
+            "text": {
+              "en": "Dumps raw Markdown through a generic converter when someone asks for an HTML view.",
+              "zh": "用通用 Markdown 转 HTML 脚本直接糊出一页文档。",
+              "ja": "汎用 Markdown-to-HTML 変換スクリプトで機械的に出力する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Splits context across tools and produces hard-to-review git history.",
+          "zh": "上下文割裂在仓库外，代码审查也缺少清晰的变更边界。",
+          "ja": "文脈がツール外へ分散し、レビューしづらい履歴が残る。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Repo-local .issues/ workflow",
+          "zh": "仓库内 .issues/ 体系",
+          "ja": "リポジトリ内 .issues/ 運用"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Access",
+              "zh": "访问",
+              "ja": "接続"
+            },
+            "text": {
+              "en": "Full offline access right inside .issues/, coexisting cleanly with AGENTS.md and KLIP docs.",
+              "zh": "仓库内离线即读即改，与 AGENTS.md 和 KLIP 设计文档自然共存。",
+              "ja": ".issues/ で完全オフライン運用でき、AGENTS.md や KLIP 文書とも共存する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Commits",
+              "zh": "提交",
+              "ja": "コミット"
+            },
+            "text": {
+              "en": "Split by coherent review unit (tokens/schema → logic → UI) with why/boundary/verification in body and Refs: RD-123 in footer.",
+              "zh": "按可评审边界拆提交（如 schema → 读写 → UI），正文说明动机、边界与验证，尾注附 Refs: RD-123。",
+              "ja": "レビュー境界（スキーマ→ロジック→UI）で分割し、理由・境界・検証を本文に書いて末尾へ Refs: RD-123 を置く。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Branch",
+              "zh": "分支",
+              "ja": "ブランチ"
+            },
+            "text": {
+              "en": "Dedicated {type}/{slug} branch without the issue ID, picking type from the actual primary change.",
+              "zh": "切出不含 issue 编号的独立 {type}/{slug} 分支，按实际主变更类型选前缀。",
+              "ja": "issue ID を含まない専用 {type}/{slug} ブランチを、実際の主変更に合わせて切る。"
+            }
+          },
+          {
+            "tag": {
+              "en": "HTML",
+              "zh": "导出",
+              "ja": "HTML"
+            },
+            "text": {
+              "en": "Handcrafted light-theme single-file design.html shaped to the issue's content using DESIGN.md.",
+              "zh": "参照 DESIGN.md 按内容结构定制浅色单文件 design.html，不套通用转换脚本。",
+              "ja": "DESIGN.md に沿い、内容に合わせて構成したライトテーマ単一ファイルの design.html を生成する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "One offline workspace for specs, decisions, focused commits, and shareable issue pages.",
+          "zh": "需求、决策、评审友好的提交与可视化单页全部留在本地仓库。",
+          "ja": "仕様・判断・分割コミット・共有用ページが一つのローカルリポジトリに収まる。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "id-lookup-and-scope-rules",
+      "title": {
+        "en": "Guardrails for IDs, Lookup, Notes, and Context",
+        "zh": "编号、定位、偏差记录与上下文护栏",
+        "ja": "採番・検索・逸脱記録・文脈分離のガードレール"
+      },
+      "summary": {
+        "en": "Four concrete rules keep local issue files from colliding with legacy IDs, mutating the wrong folder, or accumulating noise.",
+        "zh": "四条护栏避免与历史 Linear 编号撞车、找错目录、写脏笔记或在切换任务时误改旧 issue。",
+        "ja": "既存 ID との衝突、誤フォルダ編集、ノートの肥大化、別タスクへの文脈漏れを防ぐ4つの規則。"
+      },
+      "cases": [
+        {
+          "code": "ID-CLASH",
+          "symptom": {
+            "en": "New local issues reuse numbers already taken in Linear",
+            "zh": "新建本地 issue 与原有 Linear 编号冲突",
+            "ja": "新規 issue の番号が既存 Linear チケットと重複する"
+          },
+          "cause": {
+            "en": "Numbering started at 1 instead of setting a high starting offset in .config.yaml.",
+            "zh": "初始化时未设置起始编号偏移量，直接从 1 开始计数。",
+            "ja": "初期化時に .config.yaml の開始番号オフセットを設定していない。"
+          },
+          "fix": {
+            "en": "Set project prefix and init_number in .issues/.config.yaml on init, and increment the counter on every new issue.",
+            "zh": "初始化时在 .issues/.config.yaml 配置 prefix 与 init_number，并在每次建单后递增计数器。",
+            "ja": ".issues/.config.yaml に prefix と init_number を設定し、起票ごとにカウンターを加算する。"
+          }
+        },
+        {
+          "code": "LOOKUP",
+          "symptom": {
+            "en": "Operation targets a stale path or edits the wrong issue from a PR reference",
+            "zh": "按旧路径找不到 issue，或根据 PR 号改错关联单",
+            "ja": "古いパスを参照したり、PR 番号から別の issue を誤編集する"
+          },
+          "cause": {
+            "en": "Location was guessed instead of searched, or multiple issues matched the referenced PR/branch.",
+            "zh": "没有实时检索目录，或在多个 issue 匹配同一 PR/分支时未先确认。",
+            "ja": "現在位置を検索せず決め打ちしたか、同一 PR に複数 issue が一致した。"
+          },
+          "fix": {
+            "en": "Run find .issues -type d -name \"RD-401\" | head -1 and report the path; for PR lookups, edit only on an exact single match and ask if ambiguous.",
+            "zh": "始终先跑 find .issues -type d -name \"RD-401\" | head -1 并汇报当前位置；按 PR 匹配时仅唯一命中才改，多于一条先问用户。",
+            "ja": "毎回 find .issues -type d -name \"RD-401\" | head -1 で現在地を確認。PR 照合は1件一致時のみ更新し、複数一致なら質問する。"
+          }
+        },
+        {
+          "code": "NOTES",
+          "symptom": {
+            "en": "notes.md fills with routine progress logs or rewrites design.md",
+            "zh": "notes.md 堆满流水账进度，或直接篡改了原始 design.md",
+            "ja": "notes.md が日々の進捗メモだらけになる、または design.md を上書きしてしまう"
+          },
+          "cause": {
+            "en": "Normal step updates were logged instead of reserving notes.md for meaningful implementation drift.",
+            "zh": "把常规进度当成实施偏差记了进去。",
+            "ja": "通常の進捗と、仕様や設計を変える実質的な逸脱を区別していない。"
+          },
+          "fix": {
+            "en": "Append to notes.md in reverse chronological order only when reality forces a change in scope, design, validation, or trade-offs.",
+            "zh": "仅当现实与原定义明显不符并引发范围、设计、验证或取舍新决策时，才倒序追加到 notes.md。",
+            "ja": "スコープ・設計・検証・トレードオフの変更を伴う実質的な逸脱が起きたときだけ notes.md へ逆順追記する。"
+          }
+        },
+        {
+          "code": "SCOPE-LEAK",
+          "symptom": {
+            "en": "An unrelated task in the same thread keeps updating the previous issue",
+            "zh": "同一会话切去做无关任务时，仍在自动改写上一个 issue",
+            "ja": "同じスレッドで別作業を始めたのに前の issue が更新され続ける"
+          },
+          "cause": {
+            "en": "Issue context was left active after the conversation moved off the issue ID, branch, or linked PR.",
+            "zh": "未把 issue 上下文限定在当前 ID、分支或关联 PR 内。",
+            "ja": "issue 文脈が現在の ID・ブランチ・PR の範囲外まで引き継がれている。"
+          },
+          "fix": {
+            "en": "Stop touching the old issue as soon as the user starts an unrelated task without referencing it, and fall back to normal git discovery.",
+            "zh": "一旦用户开启不提该 issue 的无关任务，立即停止更新旧 issue，回到正常 git/worktree 探测。",
+            "ja": "言及のない別タスクが始まったら旧 issue の更新を止め、通常の git/worktree 確認から着手する。"
+          }
+        }
+      ]
+    }
+  ]
+}

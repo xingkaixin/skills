@@ -1,0 +1,403 @@
+{
+  "sourceHash": "25ff6a760cb36933",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "multi-agent-hook-bridge",
+      "title": {
+        "en": "Multi-agent hook bridge pipeline",
+        "zh": "多 Agent 桥接链路",
+        "ja": "マルチエージェント Hook 連携"
+      },
+      "summary": {
+        "en": "Collects Claude, Codex, and Cursor hooks via a bundled helper binary and Unix socket into one normalized state machine.",
+        "zh": "把 Claude、Codex、Cursor 的 hook 经内置 helper 与 Unix socket 收敛到统一状态机。",
+        "ja": "Claude・Codex・Cursor の各 Hook を同梱ヘルパーと Unix ソケット経由で単一の状態機械へ統合する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Hooks",
+            "zh": "注入点",
+            "ja": "Hook"
+          },
+          "title": {
+            "en": "Register external agent hooks",
+            "zh": "挂载各 Agent Hook 配置",
+            "ja": "各エージェントの Hook を設定"
+          },
+          "detail": {
+            "en": "Configure ~/.claude settings, ~/.codex/hooks.json, and ~/.cursor/hooks.json for SessionStart, Stop, SubagentStop, Notification, PermissionRequest, and UserPromptSubmit.",
+            "zh": "在 ~/.claude settings、~/.codex/hooks.json、~/.cursor/hooks.json 接入 SessionStart / Stop / SubagentStop / Notification / PermissionRequest / UserPromptSubmit。",
+            "ja": "~/.claude 設定、~/.codex/hooks.json、~/.cursor/hooks.json に SessionStart・Stop・SubagentStop・Notification・PermissionRequest・UserPromptSubmit を登録する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Helper",
+            "zh": "桥接体",
+            "ja": "中継"
+          },
+          "title": {
+            "en": "Invoke the bundled bridge binary",
+            "zh": "调用内置独立桥接二进制",
+            "ja": "同梱ヘルパーバイナリを実行"
+          },
+          "detail": {
+            "en": "Bundle the small standalone bridge binary inside .app/Contents/Helpers and invoke it with --source <claude|codex|cursor>.",
+            "zh": "将独立小二进制打进 .app 的 Contents/Helpers，通过 --source <claude|codex|cursor> 标记事件来源。",
+            "ja": ".app/Contents/Helpers に同梱した軽量バイナリを --source <claude|codex|cursor> 付きで呼び出し、送信元を識別する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Socket",
+            "zh": "IPC 通道",
+            "ja": "ソケット"
+          },
+          "title": {
+            "en": "Send JSON lines over UnixStream",
+            "zh": "经 UnixStream 传单行 JSON",
+            "ja": "UnixStream で1行 JSON を送信"
+          },
+          "detail": {
+            "en": "Write single-line JSON { event: ... } to ~/.<app>/run/<app>.sock; listen on a standard OS thread + UnixStream in Rust instead of a Tokio reactor.",
+            "zh": "写入 ~/.<app>/run/<app>.sock 的单行 JSON { event: ... }；Rust 端用标准线程 + UnixStream 监听，避免无 Tokio reactor 崩溃。",
+            "ja": "~/.<app>/run/<app>.sock へ1行 JSON { event: ... } を書き込む。Rust 側は標準スレッド + UnixStream で受け、Tokio 不在のクラッシュを防ぐ。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "State",
+            "zh": "归一化",
+            "ja": "正規化"
+          },
+          "title": {
+            "en": "Calibrate per-agent state transitions",
+            "zh": "按 Agent 校准统一状态机",
+            "ja": "エージェント別に状態遷移を調整"
+          },
+          "detail": {
+            "en": "Normalize divergent raw payloads per agent so UI status and menu-bar animations react consistently across tools.",
+            "zh": "按不同 Agent 逐个校准字段与状态映射，屏蔽原始结构差异，让菜单栏图标与列表稳定联动。",
+            "ja": "各エージェント固有のフィールド差異を正規化層で吸収し、UI とメニューバー表示を統一的に連動させる。"
+          },
+          "state": "gate"
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "macos-window-and-ipc-crashes",
+      "title": {
+        "en": "macOS window & IPC failures",
+        "zh": "顶层窗口与 IPC 排坑",
+        "ja": "ウィンドウ階層と IPC 診断"
+      },
+      "summary": {
+        "en": "Fixes Tauri v2 transparency crashes, Tokio IPC panics, and menu-bar clipping by dropping down to objc2-app-kit.",
+        "zh": "用 objc2-app-kit 与标准线程绕开纯 Tauri API 局限，根治透明崩溃、层级压盖和贴顶偏移。",
+        "ja": "objc2-app-kit と標準スレッドで Tauri API の制約を超え、透過クラッシュ・階層負け・位置ズレを解決する。"
+      },
+      "cases": [
+        {
+          "code": "transparent",
+          "symptom": {
+            "en": "App crashes immediately when transparent: true is enabled",
+            "zh": "开启 transparent: true 后启动崩溃",
+            "ja": "transparent: true を有効にすると起動時にクラッシュ"
+          },
+          "cause": {
+            "en": "Transparent windows on macOS require Tauri's private API flag to be turned on.",
+            "zh": "macOS 透明窗口需要显式开启 Tauri 的私有 API 开关。",
+            "ja": "macOS の透過ウィンドウには Tauri のプライベート API 有効化が必要。"
+          },
+          "fix": {
+            "en": "Set app.macOSPrivateApi = true in Tauri configuration.",
+            "zh": "在 Tauri 配置中开启 app.macOSPrivateApi = true。",
+            "ja": "Tauri 設定で app.macOSPrivateApi = true を有効にする。"
+          }
+        },
+        {
+          "code": "no reactor",
+          "symptom": {
+            "en": "IPC listener panics with 'no reactor running'",
+            "zh": "IPC 监听报 no reactor running 崩溃",
+            "ja": "IPC リスナーが no reactor running でパニック"
+          },
+          "cause": {
+            "en": "Async socket listener initialized in a context without a running Tokio reactor.",
+            "zh": "在没有 Tokio reactor 的上下文中初始化了异步 IPC 监听。",
+            "ja": "Tokio reactor が起動していない文脈で非同期ソケット待機を初期化した。"
+          },
+          "fix": {
+            "en": "Move socket listening onto a standard OS thread using UnixStream.",
+            "zh": "改用标准线程 + UnixStream 监听，不再依赖 Tokio reactor。",
+            "ja": "標準スレッドと UnixStream による同期リスナーへ切り替える。"
+          }
+        },
+        {
+          "code": "level 25",
+          "symptom": {
+            "en": "Window renders underneath the macOS menu bar",
+            "zh": "窗口被系统菜单栏压住",
+            "ja": "ウィンドウがメニューバーの下に隠れる"
+          },
+          "cause": {
+            "en": "Floating window level (3) is still below the system menu bar.",
+            "zh": "仅设到 Floating (3) 层级不够高，会被系统菜单栏覆盖。",
+            "ja": "Floating (3) レベルではシステムメニューバーより下に配置される。"
+          },
+          "fix": {
+            "en": "Access ns_window() via objc2-app-kit on the main thread and raise the level to NSStatusWindowLevel (25).",
+            "zh": "在主线程通过 objc2-app-kit 拿到 ns_window()，将窗口层级提到 NSStatusWindowLevel (25)。",
+            "ja": "メインスレッドで objc2-app-kit から ns_window() を取得し、NSStatusWindowLevel (25) へ引き上げる。"
+          }
+        },
+        {
+          "code": "flipped Y",
+          "symptom": {
+            "en": "Window cannot sit flush against the top screen edge",
+            "zh": "窗口贴不到屏幕最顶部",
+            "ja": "画面最上端にウィンドウが張り付かない"
+          },
+          "cause": {
+            "en": "setFrameTopLeftPoint uses flipped coordinates below the menu bar, and macOS constraint protection clamps it back.",
+            "zh": "setFrameTopLeftPoint 用 flipped 坐标会落到菜单栏下方，且 macOS constraint 保护会自动纠偏。",
+            "ja": "setFrameTopLeftPoint の反転座標がメニューバー下になり、さらに macOS の制約補正で押し戻される。"
+          },
+          "fix": {
+            "en": "Set collectionBehavior to cover the menu bar and position natively on the main thread—never guess magic offsets like -28.",
+            "zh": "在主线程同时设置 collectionBehavior 允许覆盖菜单栏并做原生精确定位，不猜 -28 这类魔法偏移。",
+            "ja": "メインスレッドでメニューバー重畳を許す collectionBehavior とネイティブ座標指定を併用し、-28 などのマジック値を使わない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "agent-state-machine-normalization",
+      "title": {
+        "en": "Event normalization rules",
+        "zh": "状态机归一化校准点",
+        "ja": "イベント正規化の調整ポイント"
+      },
+      "summary": {
+        "en": "Calibrates per-agent hook quirks and permission states so live sessions never freeze or vanish.",
+        "zh": "逐个校准不同 Agent 的事件语义与 permission 状态，避免日志进来但 UI 不动或误判结束。",
+        "ja": "エージェント固有の Hook 挙動と権限イベントを個別に調整し、UI 未反応や誤終了を防ぐ。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Hook signal / bug",
+        "zh": "事件信号 / 异常现象",
+        "ja": "Hook 信号・症状"
+      },
+      "toLabel": {
+        "en": "Normalization rule",
+        "zh": "归一化校准",
+        "ja": "正規化の対処"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Logs arrive, UI never reacts",
+            "zh": "日志进来了但 UI 没联动",
+            "ja": "ログはあるのに UI が無反応"
+          },
+          "target": {
+            "en": "Expand per-agent mapper",
+            "zh": "补全字段映射",
+            "ja": "個別マッピング拡充"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Raw hook schemas differ per agent; missing field coverage silently drops UI actions until mapped explicitly.",
+            "zh": "各 Agent 原始字段结构不同，归一化覆盖不足会导致事件落地但 UI action 不触发。",
+            "ja": "各エージェントの生フィールド構造が異なるため、対応漏れがあると UI アクションが発火しない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Codex hook sequence",
+            "zh": "Codex 状态映射",
+            "ja": "Codex の状態遷移"
+          },
+          "target": {
+            "en": "Prompt→running / Stop→idle",
+            "zh": "Submit→运行 / Stop→空闲",
+            "ja": "Submit→実行 / Stop→待機"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Map UserPromptSubmit to running and Stop to idle, knowing SessionStart may emit nothing further.",
+            "zh": "按 Codex 特性校准：UserPromptSubmit 即 running，Stop 即 idle，SessionStart 后可能什么都不发生。",
+            "ja": "Codex では UserPromptSubmit を running、Stop を idle とし、SessionStart 後に無発火の場合も想定する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Permission vs question",
+            "zh": "Permission 与提问混淆",
+            "ja": "権限確認と質問の混同"
+          },
+          "target": {
+            "en": "Separate event kinds",
+            "zh": "严格拆分事件",
+            "ja": "イベント種別を分離"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Distinguish permission requests from ask_user_question so an unanswered permission is never misread as session end.",
+            "zh": "区分 permission 请求与 ask_user_question，避免未处理的 permission 被误判成会话结束。",
+            "ja": "permission 要求と ask_user_question を明確に分け、未処理の権限待ちをセッション終了と誤認しない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Stuck running / 2nd process",
+            "zh": "结束后仍运行 / 缺第二进程",
+            "ja": "終了後も実行中 / 第2プロセス欠落"
+          },
+          "target": {
+            "en": "Inspect runtime logs first",
+            "zh": "先看运行时日志",
+            "ja": "実行時ログを先確認"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "When a finished session stays running or a second agent process disappears, add logging and inspect raw output before patching transitions.",
+            "zh": "遇到会话结束仍显示运行中或第二个 agent 进程不可见时，一律先加日志读真实运行时输出再修状态机。",
+            "ja": "終了後も実行中が残る・2つ目のプロセスが見えないといった不具合は、先にログで実行時出力を確認してから直す。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Always log live socket payloads first when debugging state-machine mismatches instead of guessing field names.",
+        "zh": "排查一切状态机 bug 一律先加日志读运行时输出，再按真实字段校准归一化层。",
+        "ja": "状態機械の不具合は必ず実行時ログで生の受信データを確認してから正規化層を修正する。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "restrained-menubar-ux",
+      "title": {
+        "en": "Restrained menu-bar interaction",
+        "zh": "克制的菜单栏交互设计",
+        "ja": "控えめなメニューバー UX"
+      },
+      "summary": {
+        "en": "Signals attention through icon animation and synced permission counts without popping over the user's workspace.",
+        "zh": "靠图标动画与同步计数提醒介入，不主动弹 popover 打断工作，预览区也不塞假占位。",
+        "ja": "ポップオーバーで作業を遮らずアイコン変化と同期カウントで知らせ、空のプレビュー欄も埋めない。"
+      },
+      "before": {
+        "label": {
+          "en": "Interruptive tray behavior",
+          "zh": "打断式弹窗设计",
+          "ja": "割り込み型の挙動"
+        },
+        "format": "list",
+        "meta": "menu bar",
+        "items": [
+          {
+            "tag": {
+              "en": "Popover",
+              "zh": "主动弹窗",
+              "ja": "自動表示"
+            },
+            "text": {
+              "en": "Auto-opens a popover whenever an agent needs attention, breaking focus",
+              "zh": "Agent 需要介入时直接弹出 popover 抢焦点打断当前操作",
+              "ja": "エージェント待機時にポップオーバーを自動で開いて作業を中断する"
+            }
+          },
+          {
+            "tag": {
+              "en": "Desynced",
+              "zh": "无优先级",
+              "ja": "優先度なし"
+            },
+            "text": {
+              "en": "Treats permission events like ordinary alerts with out-of-sync badge counts",
+              "zh": "把 permission 当普通消息处理，菜单栏计数与图标状态不同步",
+              "ja": "権限確認を通常通知と同列に扱い、件数表示とアイコンも連動しない"
+            }
+          },
+          {
+            "tag": {
+              "en": "Filler",
+              "zh": "占位对齐",
+              "ja": "空埋め"
+            },
+            "text": {
+              "en": "Pads empty preview slots with placeholder rows just to keep fixed height",
+              "zh": "消息预览区为了对齐填充空白占位项",
+              "ja": "高さを揃えるためだけに空のプレースホルダ行を並べる"
+            }
+          }
+        ],
+        "note": {
+          "en": "Steals focus during coding and adds visual noise to an ambient status tool.",
+          "zh": "打断编码节奏，还让本应安静的状态栏工具充满视觉噪音。",
+          "ja": "コーディング中の集中を妨げ、常駐ツールに不要な視覚ノイズを増やす。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Calm status indicator",
+          "zh": "克制的状态提醒",
+          "ja": "控えめな状態通知"
+        },
+        "format": "list",
+        "meta": "ambient UI",
+        "items": [
+          {
+            "tag": {
+              "en": "Icon cue",
+              "zh": "图标招手",
+              "ja": "アイコン"
+            },
+            "text": {
+              "en": "Animates the menu-bar icon (e.g. waving) without popping open a popover; the user replies inside the agent itself",
+              "zh": "需要介入时改变图标状态（如招手动画），不主动弹 popover，用户的回应仍回到 Agent 自身完成",
+              "ja": "介入が必要なときだけアイコン動作（手を振る等）で伝え、応答自体はエージェント本体で行う"
+            }
+          },
+          {
+            "tag": {
+              "en": "Top priority",
+              "zh": "权限最高优",
+              "ja": "権限最優先"
+            },
+            "text": {
+              "en": "Prioritizes permission events above all others and updates menu-bar count and icon animation in lockstep",
+              "zh": "涉及 permission 的事件优先级最高，菜单栏计数与动画图标同步更新",
+              "ja": "permission 関連イベントを最優先にし、メニューバー件数とアニメーションアイコンを同期更新する"
+            }
+          },
+          {
+            "tag": {
+              "en": "No padding",
+              "zh": "不做占位",
+              "ja": "実件数表示"
+            },
+            "text": {
+              "en": "Renders 0 items when empty and caps at the latest N messages without padding for alignment",
+              "zh": "消息预览区 0 条就显示 0 条，最多展示最近 N 条，不为对齐而填充",
+              "ja": "0件なら0件のまま表示し、最新 N 件を上限にして整列用のダミー埋めをしない"
+            }
+          }
+        ],
+        "note": {
+          "en": "Keeps the menu bar quiet while surfacing blocked permissions immediately.",
+          "zh": "平时保持安静不打扰，卡在权限确认时又能一眼看到。",
+          "ja": "普段は静かに見守りつつ、権限待ちだけは確実に目に入る。"
+        }
+      }
+    }
+  ]
+}

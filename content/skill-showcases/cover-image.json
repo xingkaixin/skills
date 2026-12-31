@@ -1,0 +1,407 @@
+{
+  "sourceHash": "9c701d847dd1f239",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "five-dimensions-routing",
+      "title": {
+        "en": "Five Visual Dimensions & Typography Controls",
+        "zh": "五大视觉维度与字体配置",
+        "ja": "5つの視覚次元とフォント指定"
+      },
+      "summary": {
+        "en": "Mix 6 cover types, 11 palettes, 8 renderings, 4 text levels, 3 moods, and 4 fonts — or collapse palette + rendering into one --style preset.",
+        "zh": "自由组合 6 类版式、11 套调色板、8 种渲染、4 级文字密度、3 种情绪和 4 类字体，或用 --style 一步到位。",
+        "ja": "6種のタイプ、11配色、8描画、4段階のテキスト量、3種のムード、4書体を組み合わせ、--style で短縮もできる。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Design Control",
+        "zh": "画面控制项",
+        "ja": "調整したい要素"
+      },
+      "toLabel": {
+        "en": "Flag & Options",
+        "zh": "参数与可选值",
+        "ja": "フラグと選択肢"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Composition & visual angle",
+            "zh": "构图结构与视觉切入",
+            "ja": "構図と表現アプローチ"
+          },
+          "target": {
+            "en": "--type",
+            "zh": "--type",
+            "ja": "--type"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "hero, conceptual, typography, metaphor, scene, or minimal (default: auto).",
+            "zh": "可选 hero、conceptual、typography、metaphor、scene、minimal（默认 auto）。",
+            "ja": "hero / conceptual / typography / metaphor / scene / minimal（既定は auto）。"
+          }
+        },
+        {
+          "when": {
+            "en": "Color system & contrast intensity",
+            "zh": "配色方案与情绪对比度",
+            "ja": "配色パレットとコントラスト"
+          },
+          "target": {
+            "en": "--palette + --mood",
+            "zh": "--palette + --mood",
+            "ja": "--palette + --mood"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "11 palettes (warm, elegant, cool, dark, earth, vivid, pastel, mono, retro, duotone, macaron) × subtle / balanced / bold.",
+            "zh": "11 种调色板（warm 至 macaron）搭配 subtle、balanced（默认）或 bold 情绪强度。",
+            "ja": "11種の配色（warm〜macaron）に subtle / balanced（既定）/ bold の強度を掛け合わせる。"
+          }
+        },
+        {
+          "when": {
+            "en": "Surface & line rendering",
+            "zh": "笔触与渲染材质",
+            "ja": "描画タッチと質感"
+          },
+          "target": {
+            "en": "--rendering",
+            "zh": "--rendering",
+            "ja": "--rendering"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "flat-vector, hand-drawn, painterly, digital, pixel, chalk, screen-print, or line-sketch.",
+            "zh": "8 种风格：flat-vector、hand-drawn、painterly、digital、pixel、chalk、screen-print、line-sketch。",
+            "ja": "flat-vector / hand-drawn / painterly / digital / pixel / chalk / screen-print / line-sketch の8種。"
+          }
+        },
+        {
+          "when": {
+            "en": "Title density & lettering",
+            "zh": "画面文字量与字体风格",
+            "ja": "文字量と書体スタイル"
+          },
+          "target": {
+            "en": "--text + --font",
+            "zh": "--text + --font",
+            "ja": "--text + --font"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "none (--no-title), title-only (default), title-subtitle, or text-rich; font: clean, handwritten, serif, or display.",
+            "zh": "支持 none（--no-title）、title-only（默认）、title-subtitle、text-rich；字体可选 clean、handwritten、serif、display。",
+            "ja": "none（--no-title）/ title-only（既定）/ title-subtitle / text-rich と、clean / handwritten / serif / display を指定。"
+          }
+        },
+        {
+          "when": {
+            "en": "Shorthand for palette + rendering",
+            "zh": "一次选定配色与渲染",
+            "ja": "配色と描画を一括指定"
+          },
+          "target": {
+            "en": "--style <name>",
+            "zh": "--style <name>",
+            "ja": "--style <name>"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Preset shortcut such as --style blueprint paired with default 16:9 (or 2.35:1, 4:3, 3:2, 1:1, 3:4) aspect ratios.",
+            "zh": "如 --style blueprint 等预设简写，可再配合 16:9（默认）、2.35:1、1:1 等画幅比例。",
+            "ja": "--style blueprint などのプリセット短縮形。画角は既定 16:9 のほか 2.35:1 や 1:1 も選べる。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Composition rules keep 40–60% whitespace, a centered or left-offset anchor, simplified silhouettes, and the exact source title.",
+        "zh": "构图原则：留白占 40–60%，主体居中或偏左，人物用简笔剪影，标题严守原文不自造。",
+        "ja": "構図原則：余白 40〜60%、主役は中央または左寄せ、人物は簡略シルエット、タイトルは原文厳守。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "auto-vs-explicit-modes",
+      "title": {
+        "en": "Auto-Select vs. Quick & Explicit Modes",
+        "zh": "自动推荐、快捷模式与全显式参数分流",
+        "ja": "自動選択・クイック・明示指定の分岐"
+      },
+      "summary": {
+        "en": "Control how many confirmation prompts appear based on flags and EXTEND.md preferences.",
+        "zh": "根据传入参数和 EXTEND.md 偏好，自动决定要弹哪些确认题、跳过哪些步骤。",
+        "ja": "指定フラグと EXTEND.md の設定に応じて、確認質問の範囲を自動で切り替える。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Invocation Mode",
+        "zh": "调用方式",
+        "ja": "呼び出し条件"
+      },
+      "toLabel": {
+        "en": "Confirmation Behavior",
+        "zh": "确认与输出行为",
+        "ja": "確認・出力の挙動"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "/cover-image article.md",
+            "zh": "/cover-image article.md",
+            "ja": "/cover-image article.md"
+          },
+          "target": {
+            "en": "Auto-select + Confirm",
+            "zh": "自动推荐 + 交互确认",
+            "ja": "自動推薦＋対話確認"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Recommends dimensions from content and asks up to 4 interactive choices via AskUserQuestion (recommended option first).",
+            "zh": "根据文章自动推荐维度，通过一次 AskUserQuestion（最多 4 题，首项为推荐项）交互确认。",
+            "ja": "本文から次元を自動推薦し、AskUserQuestion（最大4問・推薦案を先頭）で対話確認する。"
+          }
+        },
+        {
+          "when": {
+            "en": "--quick or quick_mode: true",
+            "zh": "--quick 或 quick_mode: true",
+            "ja": "--quick または quick_mode: true"
+          },
+          "target": {
+            "en": "Skip 6 dimensions",
+            "zh": "跳过 6 维度确认",
+            "ja": "6次元確認を省略"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Accepts auto-selected dimensions directly; still asks aspect ratio unless --aspect is provided.",
+            "zh": "直接采用自动推荐结果，仅在未传 --aspect 时询问画幅比例。",
+            "ja": "自動選択をそのまま採用し、--aspect 未指定時のみアスペクト比を確認する。"
+          }
+        },
+        {
+          "when": {
+            "en": "All 6 dimensions + --aspect set",
+            "zh": "已显式指定全部 6 维度 + --aspect",
+            "ja": "6次元すべて＋--aspect を指定"
+          },
+          "target": {
+            "en": "Skip all questions",
+            "zh": "零提问直出",
+            "ja": "質問なしで生成"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Bypasses Step 2 completely and writes cover.md straight into the article directory.",
+            "zh": "完整跳过步骤 2 确认，直接按指定参数生成 cover.md。",
+            "ja": "手順 2 の確認を完全に飛ばし、記事フォルダへ cover.md を直接書き出す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Direct pasted content (no article file)",
+            "zh": "直接粘贴正文（无文章路径）",
+            "ja": "記事ファイル無しで本文を貼り付け"
+          },
+          "target": {
+            "en": "Write to CWD",
+            "zh": "写入当前目录",
+            "ja": "カレントディレクトリ出力"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Generates cover.md in the current working directory; with an article path, never copies the article elsewhere.",
+            "zh": "在当前工作目录生成 cover.md；若有文章文件，则在文章同目录输出，绝不拷贝原文章。",
+            "ja": "現在の作業ディレクトリに cover.md を出力。記事ファイルがある場合は元記事を他所へ複製しない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "prompt-leak-and-ref-pitfalls",
+      "title": {
+        "en": "Prevent Color-Code Leaks & Broken References",
+        "zh": "防色号混入画面与参考图人物失效",
+        "ja": "色コードの文字化と参照画像崩れを防ぐ"
+      },
+      "summary": {
+        "en": "Downstream image models fail in predictable ways when palette metadata, human references, or filenames are underspecified.",
+        "zh": "配色元数据、人物参考图与文件名稍有疏忽，下游生图就会出现典型翻车。",
+        "ja": "配色メタ情報・人物参照・ファイル名の記述が甘いと、下流の画像生成で定番の失敗が起きる。"
+      },
+      "cases": [
+        {
+          "code": "HEX LEAK",
+          "symptom": {
+            "en": "Hex codes, color names, or palette labels render as visible text inside the cover image.",
+            "zh": "十六进制色号、颜色名称或调色板标签被生图模型直接画成了封面文字。",
+            "ja": "カラーコードや色名、パレットラベルが表紙画像内の文字として描画されてしまう。"
+          },
+          "cause": {
+            "en": "Concrete palette colors were copied into the prompt without an explicit visual-exclusion rule.",
+            "zh": "把具体色值写进提示词时，漏掉了禁止色名和色号出现在可见文字中的约束。",
+            "ja": "具体的な色指定をプロンプトへ記載した際、画面文字への出力禁止制約を添え忘れている。"
+          },
+          "fix": {
+            "en": "Include concrete colors and rendering rules from reference files AND state explicitly that color names, hex codes, and palette labels must not appear as visible text.",
+            "zh": "从参考文件拷贝具体色值与渲染规则的同时，明确写上：色名、十六进制色号与调色板标签严禁作为可见文字出现。",
+            "ja": "参照ファイルから具体色と描画規則を転記した上で、色名・HEX コード・パレット名を画面内の文字として描かない制約を明記する。"
+          }
+        },
+        {
+          "code": "PEOPLE REF",
+          "symptom": {
+            "en": "A person from a --ref image disappears or turns into an unrecognizable generic face.",
+            "zh": "参考图里需要出镜的人物消失，或被替换成毫不相干的通用面孔。",
+            "ja": "--ref 画像の人物が消えるか、別人の汎用シルエットに置き換わってしまう。"
+          },
+          "cause": {
+            "en": "Reference was marked usage: style/palette, described vaguely (\"a man\"), or missing from prompt frontmatter.",
+            "zh": "参考图被标成了 style/palette、人物描述过于笼统（如“一个男人”），或 frontmatter 漏列了参考图路径。",
+            "ja": "usage を style や palette にした、「男性」など曖昧に書いた、あるいは frontmatter の references から漏れた。"
+          },
+          "fix": {
+            "en": "Set usage: direct, describe per-character traits (hair, glasses, skin tone, clothing) in refs/ref-NN-{slug}.md, and verify test -f before listing the path in frontmatter references.",
+            "zh": "三项齐备：设为 usage: direct；在 refs/ref-NN-{slug}.md 逐人细写发型、眼镜、肤色与衣着；写入 frontmatter references 前先用 test -f 校验文件存在。",
+            "ja": "usage: direct を指定し、refs/ref-NN-{slug}.md に髪型・眼鏡・肌色・服装を人物ごとに詳述、test -f で存在確認後に frontmatter の references へ記載する。"
+          }
+        },
+        {
+          "code": "COLLISION",
+          "symptom": {
+            "en": "Re-running cover generation overwrites a previous prompt or drifts from the article headline.",
+            "zh": "重复生成时覆盖了旧封面提示词，或封面标题被 AI 擅自改写。",
+            "ja": "再生成で既存の cover.md を上書きしたり、表紙タイトルが元記事から逸脱する。"
+          },
+          "cause": {
+            "en": "Writing unconditionally to cover.md or paraphrasing the title during prompt drafting.",
+            "zh": "写入前未检查同名文件，或生成提示词时顺手改写了原文标题。",
+            "ja": "既存ファイルを確認せず cover.md へ上書きし、見出しを要約・意訳してしまった。"
+          },
+          "fix": {
+            "en": "Check for existing cover.md first and increment to cover-1.md / cover-2.md; copy the exact title from user or source without inventing copy.",
+            "zh": "写盘前先查重，已有 cover.md 则顺延为 cover-1.md、cover-2.md；标题原样照搬用户或正文标题。",
+            "ja": "既存確認のうえ cover-1.md / cover-2.md へ連番回避し、タイトルはユーザー指定または原文をそのまま使う。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "cover-prompt-pipeline",
+      "title": {
+        "en": "Five-Step Cover Prompt Pipeline",
+        "zh": "封面提示词五步生成流程",
+        "ja": "表紙プロンプト生成の5ステップ"
+      },
+      "summary": {
+        "en": "Enforce project preference setup first, deeply analyze references, confirm via interactive choices, and output a self-contained cover.md.",
+        "zh": "先过根目录偏好卡点，再深度解析正文与参考图，交互确认维度后生成自包含的 cover.md。",
+        "ja": "最初に設定ファイルを確認し、本文と参照画像を深く分析、対話確認を経て cover.md を書き出す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 0",
+            "zh": "步骤 0",
+            "ja": "手順 0"
+          },
+          "title": {
+            "en": "Load project EXTEND.md",
+            "zh": "读取项目根目录 EXTEND.md",
+            "ja": "プロジェクト直下の EXTEND.md を確認"
+          },
+          "detail": {
+            "en": "Blocking check in project root only (test -f EXTEND.md). If missing, collect preferences and create EXTEND.md before any other step.",
+            "zh": "阻塞检查：只查项目根目录，不扫其他目录；缺失时必须先完成偏好问答并生成 EXTEND.md。",
+            "ja": "ブロッキング関門。プロジェクト直下のみ確認し、無ければ他の工程より先に初期設定を完了する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "步骤 1",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Analyze content & deep-parse refs",
+            "zh": "分析正文并深度拆解参考图",
+            "ja": "本文分析と参照画像の詳細抽出"
+          },
+          "detail": {
+            "en": "Extract topic, tone, keywords, metaphors, and language; save --ref files under refs/ with concrete style or character descriptions.",
+            "zh": "提取主题、语气、关键词、视觉隐喻与语言；有 --ref 时存至 refs/ 并写清风格或人物特征。",
+            "ja": "主題・語調・キーワード・比喩・言語を抽出し、--ref は refs/ へ保存して要素や人物特徴を記述する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "步骤 2",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Confirm dimensions interactively",
+            "zh": "交互确认 6 个维度",
+            "ja": "6次元を対話形式で確定"
+          },
+          "detail": {
+            "en": "Use AskUserQuestion (not plain text tables) with up to 4 questions; skipped when --quick or all dimensions + --aspect are set.",
+            "zh": "必须用 AskUserQuestion 呈现选项（而非纯文本表格）；开启 --quick 或已全显式指定时按规则跳过。",
+            "ja": "テキスト表ではなく AskUserQuestion で最大4問提示。--quick や全指定時は該当質問を省略。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "步骤 3",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Assemble & verify cover.md",
+            "zh": "组装并写入 cover.md",
+            "ja": "cover.md を組み立てて保存"
+          },
+          "detail": {
+            "en": "Merge palette colors, rendering rules, anti-hex-leak rule, MUST/REQUIRED ref cues, and verified refs/ paths into {article-dir}/cover.md.",
+            "zh": "合并具体色值、渲染规则、防色号文字化约束、MUST/REQUIRED 参考要素及校验过的参考图路径写入 cover.md。",
+            "ja": "具体色・描画規則・色文字化禁止・MUST/REQUIRED 参照要素・検証済みパスを統合し cover.md へ保存する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 4",
+            "zh": "步骤 4",
+            "ja": "手順 4"
+          },
+          "title": {
+            "en": "Output completion report",
+            "zh": "输出完成报告",
+            "ja": "完了レポートを出力"
+          },
+          "detail": {
+            "en": "Summarize topic, all chosen dimensions, aspect ratio, title, watermark state, reference count, and generated filename.",
+            "zh": "汇报主题、全部维度取值、画幅、标题、水印状态、参考图情况及最终生成的 cover.md 路径。",
+            "ja": "主題・全次元・画角・タイトル・透かし状態・参照数・出力ファイル名を一覧報告する。"
+          },
+          "state": "normal"
+        }
+      ],
+      "callout": {
+        "en": "Only reference files physically saved in refs/ go into frontmatter references; verbally extracted styles stay in the body.",
+        "zh": "只有实际保存在 refs/ 的文件才写入 frontmatter references；口头提取的风格只写在正文里。",
+        "ja": "frontmatter の references には refs/ に実在するファイルのみ記載し、口頭抽出スタイルは本文に留める。"
+      }
+    }
+  ]
+}

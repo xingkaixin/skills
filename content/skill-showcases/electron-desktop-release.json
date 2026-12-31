@@ -1,0 +1,385 @@
+{
+  "sourceHash": "3df033a24a31e3c3",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "secret-storage-architecture",
+      "title": {
+        "en": "Main-process secret boundary",
+        "zh": "凭据分层与主进程隔离",
+        "ja": "メインプロセス限定の秘密保管"
+      },
+      "summary": {
+        "en": "Keeps plaintext keys out of renderer memory and SQLite by isolating credential storage and API calls inside the main process.",
+        "zh": "禁止渲染进程与 SQLite 存明文 key，凭据统一由主进程通过系统密钥链存取并直接发起调用。",
+        "ja": "レンダラーや SQLite から平文キーを排除し、メインプロセス経由で OS 保管領域へ隔離する。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Runtime layer",
+        "zh": "应用层级",
+        "ja": "アプリ層"
+      },
+      "toLabel": {
+        "en": "Security rule",
+        "zh": "安全边界",
+        "ja": "セキュリティ境界"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Renderer process",
+            "zh": "Renderer 渲染进程",
+            "ja": "Renderer プロセス"
+          },
+          "target": {
+            "en": "Never holds plaintext",
+            "zh": "永不持有明文 key",
+            "ja": "平文キー非保持"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Sends a newly entered key to main over IPC and clears frontend state immediately; never reads credentials back.",
+            "zh": "用户输入新 key 后经 IPC 发给 main 保存并立即清空前端态，主进程绝不向渲染进程回传明文。",
+            "ja": "入力されたキーは IPC で main へ送って即座にフロント状態を消去し、平文は返さない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Main process",
+            "zh": "Main 主进程",
+            "ja": "Main プロセス"
+          },
+          "target": {
+            "en": "Sole secret caller",
+            "zh": "独占凭据读写",
+            "ja": "秘密の単独利用"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Reads secrets through Electron safeStorage and executes every request that needs an API key directly.",
+            "zh": "通过 Electron safeStorage 读写凭据，凡是需要 key 的外部请求统一由主进程执行。",
+            "ja": "Electron safeStorage で認証情報を読み出し、キーが必要な通信はすべてメインプロセス側で実行する。"
+          }
+        },
+        {
+          "when": {
+            "en": "OS store vs SQLite",
+            "zh": "系统密钥链 vs SQLite",
+            "ja": "OS 保管先 vs SQLite"
+          },
+          "target": {
+            "en": "Keychain / DPAPI only",
+            "zh": "仅存 Keychain / DPAPI",
+            "ja": "Keychain / DPAPI のみ"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Store keys in macOS Keychain or Windows Credential Manager + DPAPI; SQLite stores only metadata and a hasApiKey boolean.",
+            "zh": "真凭据交给 macOS Keychain 或 Windows Credential Manager + DPAPI；SQLite 只留元数据与 hasApiKey 布尔位。",
+            "ja": "実体は macOS Keychain や Windows Credential Manager + DPAPI に置き、SQLite はメタデータと hasApiKey 真偽値のみ持つ。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "SQLite (including WAL files) retains plaintext: migrate old keys to safeStorage, clear the column, then run WAL checkpoint + VACUUM. DPAPI protects against other users and file theft, not malware already running in the same user session.",
+        "zh": "SQLite 连同 WAL 文件都会留明文：旧明文迁入安全存储后需清空原字段并执行 WAL checkpoint + VACUUM。DPAPI 防同机他人与文件窃取，不防同会话已运行的恶意进程。",
+        "ja": "SQLite は WAL を含め平文が残るため、移行後は元カラムを空にして WAL checkpoint と VACUUM を実行する。DPAPI は他ユーザーやファイル奪取を防ぐが、同一セッション内の悪性プロセスは防げない。"
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "macos-signing-notarization-chain",
+      "title": {
+        "en": "macOS sign-to-staple chain",
+        "zh": "macOS 签名公证验证链",
+        "ja": "macOS 署名・公証・検証フロー"
+      },
+      "summary": {
+        "en": "Chains Developer ID signing, hardened runtime, Team API notarization, and stapling so builds pass Gatekeeper outside the App Store.",
+        "zh": "串联 Developer ID 签名、notarytool 公证、staple 装订与 Gatekeeper 校验，打通站外分发全链路。",
+        "ja": "Developer ID 署名・強化ランタイム・Team API 公証・チケット添付・Gatekeeper 検証を順に通す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Sign",
+            "zh": "签名",
+            "ja": "署名"
+          },
+          "title": {
+            "en": "Developer ID + hardened runtime",
+            "zh": "Developer ID 签名与强化运行时",
+            "ja": "Developer ID 署名＋強化ランタイム"
+          },
+          "detail": {
+            "en": "Sign every binary and .pak with codesign --timestamp using a local Keychain CSR cert (qualified NAME (TEAMID), no prefix). First runs take minutes; never bypass with signIgnore.",
+            "zh": "用本机 Keychain 生成 CSR 配对的证书（传限定名 NAME (TEAMID)，不带前缀）逐个 codesign --timestamp；首次需数分钟，严禁用 signIgnore 跳过。",
+            "ja": "ローカル Keychain の CSR で得た証明書（接頭辞なしの NAME (TEAMID)）で各 .pak まで codesign --timestamp を実行。初回は数分かかるが signIgnore は使わない。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Notarize",
+            "zh": "公证",
+            "ja": "公証"
+          },
+          "title": {
+            "en": "Submit with Team API Key",
+            "zh": "用 Team API Key 提交公证",
+            "ja": "Team API Key で公証提出"
+          },
+          "detail": {
+            "en": "Run notarytool submit --wait using an App Store Connect Team API Key in a chmod 600 env file (never shell rc). Expect ~10 minutes of Apple queue time; do not abort.",
+            "zh": "读取 chmod 600 专用 env 文件里的 App Store Connect Team API Key（不放 shell rc）执行 notarytool submit --wait，苹果排队约 10 分钟，勿中途停掉。",
+            "ja": "chmod 600 の専用 env（shell rc 不可）に置いた App Store Connect Team API Key で notarytool submit --wait を実行。約10分の待機を中断しない。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Staple",
+            "zh": "装订",
+            "ja": "添付"
+          },
+          "title": {
+            "en": "Attach ticket with stapler staple",
+            "zh": "执行 stapler staple 装订票据",
+            "ja": "stapler staple でチケット埋め込み"
+          },
+          "detail": {
+            "en": "Staple the notarization ticket onto the distributable artifact so macOS can verify it offline.",
+            "zh": "运行 stapler staple 将公证票据装订进安装包，保证离线环境也能通过验证。",
+            "ja": "stapler staple で公証チケットを成果物へ添付し、オフライン検証を通せるようにする。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Verify",
+            "zh": "验收",
+            "ja": "検証"
+          },
+          "title": {
+            "en": "Validate via spctl and stapler",
+            "zh": "用 spctl 与 stapler validate 验收",
+            "ja": "spctl と stapler validate で確認"
+          },
+          "detail": {
+            "en": "Confirm Gatekeeper acceptance and stapled ticket integrity before uploading release assets.",
+            "zh": "发布上传前执行 spctl 与 stapler validate，确认安装包能顺利通过 Gatekeeper 检查。",
+            "ja": "公開前に spctl と stapler validate を実行し、Gatekeeper 通過とチケット整合性を確認する。"
+          },
+          "state": "gate"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "ci-vs-release-build-split",
+      "title": {
+        "en": "Dev CI vs tag-release builds",
+        "zh": "日常 CI 与发版构建分流",
+        "ja": "通常 CI とタグ公開の切り分け"
+      },
+      "summary": {
+        "en": "Keeps daily CI fast with ad-hoc checks and reserves slow signing, notarization, and hybrid Mac uploads for tag releases.",
+        "zh": "日常 CI 用 ad-hoc 快速验包，把耗时签名公证留给 tag release，CI 时间不够时本地补传 Mac 产物。",
+        "ja": "通常 CI は ad-hoc で素早く検証し、時間のかかる署名・公証はタグ公開時やローカル実行へ分離する。"
+      },
+      "before": {
+        "label": {
+          "en": "Unseparated build config",
+          "zh": "混在一起的配置",
+          "ja": "未分離ビルドの罠"
+        },
+        "format": "list",
+        "meta": "electron-builder",
+        "items": [
+          {
+            "tag": {
+              "en": "Ad-hoc",
+              "zh": "写死身份",
+              "ja": "署名固定"
+            },
+            "text": {
+              "en": "Leaves mac.identity: '-' or hardcodes certificate names in repo config",
+              "zh": "配置里保留 mac.identity: '-' 或把证书名写死进仓库",
+              "ja": "設定に mac.identity: '-' や証明書名を直書きしている"
+            }
+          },
+          {
+            "tag": {
+              "en": "Slow CI",
+              "zh": "拖慢 CI",
+              "ja": "CI 遅延"
+            },
+            "text": {
+              "en": "Runs full timestamp signing and ~10-minute notarization on ordinary dev commits",
+              "zh": "普通开发提交也跑完整 timestamp 签名和 10 分钟公证",
+              "ja": "通常コミットごとに署名と約10分の公証を回している"
+            }
+          },
+          {
+            "tag": {
+              "en": "Mixed dist",
+              "zh": "产物混杂",
+              "ja": "出力混在"
+            },
+            "text": {
+              "en": "Mixes per-app dist with release artifacts and forgets pnpm onlyBuiltDependencies",
+              "zh": "各 app 的 dist 与发布产物混放，且漏放行 pnpm onlyBuiltDependencies",
+              "ja": "各 app の dist と配布物が混在し、pnpm onlyBuiltDependencies も漏れる"
+            }
+          }
+        ],
+        "note": {
+          "en": "Either bypasses Developer ID silently or stalls routine PR builds waiting on Apple.",
+          "zh": "要么悄悄绕开 Developer ID，要么让日常 PR 构建白白卡死在苹果公证队列。",
+          "ja": "知らぬ間に Developer ID 署名を迂回するか、通常 PR が毎回公証待ちで詰まる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Split release workflow",
+          "zh": "分层构建与混合发布",
+          "ja": "分離リリース構成"
+        },
+        "format": "list",
+        "meta": "make:app / tag",
+        "items": [
+          {
+            "tag": {
+              "en": "Tag only",
+              "zh": "发版公证",
+              "ja": "タグ限定"
+            },
+            "text": {
+              "en": "Delete mac.identity: '-' so Keychain/CI picks the identity; run full timestamp + notarization + staple only on tag release",
+              "zh": "删掉 mac.identity: '-' 由 Keychain/CI 决定身份，仅 tag release 跑完整 timestamp + 公证 + staple",
+              "ja": "mac.identity: '-' を消して Keychain/CI に委ね、完全な署名・公証・staple はタグ公開時のみ実行"
+            }
+          },
+          {
+            "tag": {
+              "en": "Hybrid",
+              "zh": "混合发布",
+              "ja": "併用配布"
+            },
+            "text": {
+              "en": "Use ad-hoc in regular CI to confirm packaging; when CI time is tight, sign/notarize Mac locally and upload after CI ships other platforms",
+              "zh": "日常 CI 用 ad-hoc 验证能打能跑；CI 时间紧张时本地跑 Mac 签名公证，release 后补传，CI 只打其他平台",
+              "ja": "通常 CI は ad-hoc で動作確認。CI 時間が足りなければ Mac 版だけローカルで署名・公証して後から添付"
+            }
+          },
+          {
+            "tag": {
+              "en": "Monorepo",
+              "zh": "产物分离",
+              "ja": "出力分離"
+            },
+            "text": {
+              "en": "Split app dist from root dist/app/mac-arm64 & dist/ext/chrome-mv3 via make / make:app / make:ext and whitelist electron-builder in pnpm onlyBuiltDependencies",
+              "zh": "分离 app dist 与根 dist/app/mac-arm64、dist/ext/chrome-mv3，按 make / make:app / make:ext 分层并放行 pnpm onlyBuiltDependencies",
+              "ja": "各 app の dist とルート dist/app/mac-arm64・dist/ext/chrome-mv3 を分け、make 系スクリプトと pnpm onlyBuiltDependencies を設定"
+            }
+          }
+        ],
+        "note": {
+          "en": "Fast routine verification paired with clean, notarized macOS releases.",
+          "zh": "日常验证轻快，正式发版也能稳定交付过公证的桌面安装包。",
+          "ja": "日常の検証速度と、正式版の確実な署名・公証を両立できる。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "macos-signing-pitfalls",
+      "title": {
+        "en": "Signing & packaging pitfalls",
+        "zh": "签名、公证与打包排坑",
+        "ja": "署名・公証・ビルドの診断"
+      },
+      "summary": {
+        "en": "Pinpoints why macOS builds fail with missing private keys, bad identity strings, rejected notarytool keys, or broken seals.",
+        "zh": "快速定位证书缺私钥、identity 命名被拒、notarytool 报错与 Gatekeeper 拦截根因。",
+        "ja": "秘密鍵欠落、identity 形式誤り、notarytool 拒否、Gatekeeper 遮断の原因を即座に特定する。"
+      },
+      "cases": [
+        {
+          "code": "no private key",
+          "symptom": {
+            "en": "Imported .cer reports 'certificate has no private key'",
+            "zh": "导入 .cer 后提示「证书没有私钥」",
+            "ja": "取り込んだ .cer に秘密鍵が紐付かない"
+          },
+          "cause": {
+            "en": "The CSR was created on another machine, so the matching private key is absent from local Keychain.",
+            "zh": "CSR 不是在本机 Keychain 生成的，导致本机缺少配对私钥。",
+            "ja": "CSR を別マシンで生成したため、ローカル Keychain にペアの秘密鍵が存在しない。"
+          },
+          "fix": {
+            "en": "Generate the CSR in this machine's Keychain first, then import the issued .cer so the pair matches.",
+            "zh": "在本机 Keychain 重新生成 CSR，再下载并导入对应的 .cer 完成配对。",
+            "ja": "このマシンの Keychain で CSR を作り直し、発行された .cer を取り込んで紐付ける。"
+          }
+        },
+        {
+          "code": "identity",
+          "symptom": {
+            "en": "electron-builder fails to find the Developer ID identity",
+            "zh": "electron-builder 找不到签名身份",
+            "ja": "electron-builder が署名 ID を認識しない"
+          },
+          "cause": {
+            "en": "Identity includes the 'Developer ID Application:' prefix, or mac.identity: '-' forces ad-hoc signing.",
+            "zh": "传入了 Developer ID Application: 前缀，或配置残留 mac.identity: '-' 绕开了 Developer ID。",
+            "ja": "Developer ID Application: 接頭辞を付けたまま渡しているか、mac.identity: '-' が残っている。"
+          },
+          "fix": {
+            "en": "Remove mac.identity: '-' and pass only the qualified name such as NAME (TEAMID).",
+            "zh": "删除 mac.identity: '-'，只传限定名如 NAME (TEAMID)。",
+            "ja": "mac.identity: '-' を削除し、接頭辞なしの NAME (TEAMID) だけを渡す。"
+          }
+        },
+        {
+          "code": "notarytool",
+          "symptom": {
+            "en": "notarytool rejects the App Store Connect API Key",
+            "zh": "notarytool 拒绝 App Store Connect API Key",
+            "ja": "notarytool が API キーを拒否する"
+          },
+          "cause": {
+            "en": "An Individual API Key was provided, which notarytool does not support.",
+            "zh": "使用了 Individual API Key，而 notarytool 只接受 Team API Key。",
+            "ja": "notarytool 非対応の Individual API Key を指定している。"
+          },
+          "fix": {
+            "en": "Issue a Team API Key in App Store Connect and store it in a chmod 600 env file outside shell rc.",
+            "zh": "改用 App Store Connect Team API Key，放进 chmod 600 专用 env 文件（不写进 shell rc）。",
+            "ja": "App Store Connect で Team API Key を発行し、shell rc 以外の chmod 600 専用 env に置く。"
+          }
+        },
+        {
+          "code": "Gatekeeper",
+          "symptom": {
+            "en": "Gatekeeper rejects the app or native build scripts never run",
+            "zh": "包被 Gatekeeper 拦截或原生构建脚本被跳过",
+            "ja": "Gatekeeper 拒否やネイティブビルド未実行"
+          },
+          "cause": {
+            "en": "Slow .pak files were skipped with signIgnore (breaking the seal), or pnpm's onlyBuiltDependencies blocked electron-builder.",
+            "zh": "为省时间给 .pak 加了 signIgnore 破坏 seal，或 pnpm 的 onlyBuiltDependencies 拦住了 electron-builder 原生构建脚本。",
+            "ja": "遅い .pak 署名を signIgnore で省いて seal が壊れたか、pnpm の onlyBuiltDependencies がビルドスクリプトを遮断した。"
+          },
+          "fix": {
+            "en": "Let codesign --timestamp sign all .pak files without signIgnore, and explicitly whitelist electron-builder in pnpm onlyBuiltDependencies.",
+            "zh": "不要随意加 signIgnore，完整等待 codesign --timestamp，并在 pnpm onlyBuiltDependencies 中显式放行 electron-builder。",
+            "ja": "signIgnore を使わず全 .pak を codesign --timestamp し、pnpm onlyBuiltDependencies に electron-builder を明示追加する。"
+          }
+        }
+      ]
+    }
+  ]
+}

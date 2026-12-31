@@ -1,0 +1,266 @@
+{
+  "sourceHash": "4b8204f4850fc4e4",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "buzzwords-and-numberless-claims",
+      "title": {
+        "en": "Replace Buzzwords & Vague Feelings with Mechanisms",
+        "zh": "把黑话动词与感觉词换成具体机制和数字",
+        "ja": "中国語のバズワード・感覚表現を具体的な仕組みと数値へ"
+      },
+      "summary": {
+        "en": "Scan Chinese prose for AI verbs (#3), corporate jargon (#4), \"不仅是…更是…\" (#5), vague feelings (#25), and numberless claims (#2).",
+        "zh": "扫描 AI 写作腔动词（#3）、商业黑话（#4）、「不仅是……更是……」（#5）、感觉词（#25）与无数字「数据感」（#2）。",
+        "ja": "中国語テキストから AI 動詞（#3）、ビジネス俗語（#4）、「不仅是…更是…」（#5）、感覚表現（#25）、数値なしの強調（#2）を取り除く。"
+      },
+      "before": {
+        "label": {
+          "en": "AI buzzwords (Chinese)",
+          "zh": "黑话与感觉词",
+          "ja": "バズワード過多（中国語原文）"
+        },
+        "format": "prose",
+        "meta": "#2 #3 #4 #5 #25",
+        "content": {
+          "en": "这套方案不仅是开发工具，更是团队的底层逻辑抓手，旨在深度赋能研发闭环，让上手非常简单，性能大幅提升。",
+          "zh": "这套方案不仅是开发工具，更是团队的底层逻辑抓手，旨在深度赋能研发闭环，让上手非常简单，性能大幅提升。",
+          "ja": "这套方案不仅是开发工具，更是团队的底层逻辑抓手，旨在深度赋能研发闭环，让上手非常简单，性能大幅提升。"
+        },
+        "highlight": "深度赋能研发闭环",
+        "note": {
+          "en": "Packs \"不仅是…更是…\" (#5), jargon \"底层逻辑 / 抓手 / 闭环\" (#4), AI verb \"赋能\" (#3), transferable feeling \"上手非常简单\" (#25), and numberless \"大幅提升\" (#2).",
+          "zh": "一句叠了「不仅是……更是……」（#5）、黑话「抓手 / 闭环」（#4）、AI 动词「赋能」（#3）、放哪都能抄的感觉词（#25）与无数字「大幅提升」（#2）。",
+          "ja": "「不仅是…更是…」（#5）、俗語「抓手 / 闭环」（#4）、AI 動詞「赋能」（#3）、他プロジェクトにもそのまま貼れる感覚表現（#25）、数値なしの「大幅提升」（#2）が重なっている。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Mechanism & measurement (Chinese)",
+          "zh": "具体机制与数字",
+          "ja": "仕組みと実測値（改稿後）"
+        },
+        "format": "prose",
+        "meta": "Plain Chinese",
+        "content": {
+          "en": "运行 npm run dev 后打开 localhost:3003，改完代码立刻生效；实测构建耗时从 18 秒降到 6 秒。",
+          "zh": "运行 npm run dev 后打开 localhost:3003，改完代码立刻生效；实测构建耗时从 18 秒降到 6 秒。",
+          "ja": "运行 npm run dev 后打开 localhost:3003，改完代码立刻生效；实测构建耗时从 18 秒降到 6 秒。"
+        },
+        "highlight": "从 18 秒降到 6 秒",
+        "note": {
+          "en": "Replaces jargon with the actual local dev flow (npm run dev -> localhost:3003) and a measured build drop from 18s to 6s.",
+          "zh": "删掉黑话，直接写清可验证的本地机制（#25）与实测数字（#2），放到别的项目里原样照搬不了。",
+          "ja": "抽象語を削り、実際の起動手順（npm run dev → localhost:3003）とビルド時間「18秒→6秒」の実測値だけを残した。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "europeanized-syntax-and-dashes",
+      "title": {
+        "en": "Untangle Europeanized Syntax & Dash/Colon Overuse",
+        "zh": "拆开欧化语法、连环「的」与破折号滥用",
+        "ja": "欧化構文・長い「的」修飾・ダッシュ乱用をほどく"
+      },
+      "summary": {
+        "en": "Convert \"进行/予以 + noun\" (#21), stacked \"的\" clauses (#22), passive \"被\" (#23), stacked dashes (#9), and connector colons (#10) into crisp active Chinese.",
+        "zh": "把「进行 / 予以 + 名词」（#21）、超过两层的「的」（#22）、滥用被字句（#23）、多处破折号（#9）与连接冒号（#10）改回利落短句。",
+        "ja": "名詞化動詞（#21）、多重「的」（#22）、受身「被」（#23）、ダッシュ連発（#9）、接続コロン（#10）を簡潔な能動文へ直す。"
+      },
+      "before": {
+        "label": {
+          "en": "Europeanized draft (Chinese)",
+          "zh": "欧化句式与破折号",
+          "ja": "欧化構文・記号過多（中国語原文）"
+        },
+        "format": "prose",
+        "meta": "#9 #10 #21 #22 #23",
+        "content": {
+          "en": "这是一个能够帮助开发者快速构建高性能应用的框架——它被广泛用于对代码进行审查——如果你要从旧版本迁移：先对配置予以备份。",
+          "zh": "这是一个能够帮助开发者快速构建高性能应用的框架——它被广泛用于对代码进行审查——如果你要从旧版本迁移：先对配置予以备份。",
+          "ja": "这是一个能够帮助开发者快速构建高性能应用的框架——它被广泛用于对代码进行审查——如果你要从旧版本迁移：先对配置予以备份。"
+        },
+        "highlight": "对代码进行审查",
+        "note": {
+          "en": "Stacks a long pre-modifier (#22), passive \"被广泛用于\" (#23), nominalized \"进行审查 / 予以备份\" (#21), two em dashes (#9), and a superfluous colon (#10).",
+          "zh": "长定语前置（#22）、被动「被广泛用于」（#23）、「进行审查 / 予以备份」（#21）、两处破折号（#9）与多余冒号（#10）挤成一句。",
+          "ja": "長い連体修飾（#22）、受身「被广泛用于」（#23）、「进行审查 / 予以备份」（#21）、ダッシュ2箇所（#9）、不要なコロン（#10）が詰まっている。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Active short sentences (Chinese)",
+          "zh": "主动短句",
+          "ja": "自然な能動短文（改稿後）"
+        },
+        "format": "prose",
+        "meta": "Direct Chinese",
+        "content": {
+          "en": "这个框架帮开发者快速构建高性能应用，团队常用它审查代码。从旧版本迁移前，先备份配置。",
+          "zh": "这个框架帮开发者快速构建高性能应用，团队常用它审查代码。从旧版本迁移前，先备份配置。",
+          "ja": "这个框架帮开发者快速构建高性能应用，团队常用它审查代码。从旧版本迁移前，先备份配置。"
+        },
+        "highlight": "审查代码",
+        "note": {
+          "en": "Splits into two short active sentences (\"teams use it to review code; back up config before migrating\"), cutting both dashes and the colon.",
+          "zh": "拆成两句主谓齐全的短句，直接用「审查代码」「备份配置」，去掉破折号与连接冒号。",
+          "ja": "主語のある2つの短文に分け、「审查代码」「备份配置」の直接動詞へ置換。ダッシュもコロンも削っている。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "chat-residue-and-hollow-closings",
+      "title": {
+        "en": "Delete Chatbot Residue, Cliché Openers & Forced Hype",
+        "zh": "删掉对话痕迹、套话开头与强行升华",
+        "ja": "チャット調・常套導入・空虚な結びを削除する"
+      },
+      "summary": {
+        "en": "Cut sycophantic greetings (#16), chatbot sign-offs (#15), era clichés (#17), filler phrases (#19), stacked hedges (#20), and \"未来可期\" endings (#18).",
+        "zh": "清掉谄媚开场（#16）、客服收尾（#15）、时代套话（#17）、填充短语（#19）、三重对冲（#20）与「综上所述 / 未来可期」（#18）。",
+        "ja": "お世辞（#16）、チャット結び（#15）、時代常套句（#17）、つなぎ語（#19）、過剰ぼかし（#20）、空虚な総括（#18）を削る。"
+      },
+      "before": {
+        "label": {
+          "en": "Chat wrapper & hype (Chinese)",
+          "zh": "对话痕迹与强行升华",
+          "ja": "チャット調・空虚な締め（中国語原文）"
+        },
+        "format": "prose",
+        "meta": "#15 #16 #17 #18 #19 #20",
+        "content": {
+          "en": "好问题！随着前端工程的不断发展，值得一提的是，缓存策略可能在一定程度上或许会影响首屏。综上所述，未来可期，希望这对你有帮助！",
+          "zh": "好问题！随着前端工程的不断发展，值得一提的是，缓存策略可能在一定程度上或许会影响首屏。综上所述，未来可期，希望这对你有帮助！",
+          "ja": "好问题！随着前端工程的不断发展，值得一提的是，缓存策略可能在一定程度上或许会影响首屏。综上所述，未来可期，希望这对你有帮助！"
+        },
+        "highlight": "综上所述，未来可期",
+        "note": {
+          "en": "Opens with \"Great question!\" (#16) and \"With the continuous development of...\" (#17), triples hedges (#20), and closes with \"In summary, the future is bright; hope this helps!\" (#18, #15).",
+          "zh": "谄媚开场（#16）、时代套话（#17）、填充词「值得一提的是」（#19）、三重对冲（#20）、空洞结尾（#18）与客服收尾（#15）占了绝大部分篇幅。",
+          "ja": "「好问题！」（#16）、「随着…不断发展」（#17）、つなぎ語（#19）、三重ぼかし（#20）、「综上所述，未来可期」（#18）、チャット定型結び（#15）で水増しされている。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Fact first & concrete next step (Chinese)",
+          "zh": "直入事实与具体下一步",
+          "ja": "事実と次の一手のみ（改稿後）"
+        },
+        "format": "prose",
+        "meta": "Zero Filler",
+        "content": {
+          "en": "缓存策略可能影响首屏加载速度。下一步先在开发环境测一次冷启动耗时，再决定是否调整过期时间。",
+          "zh": "缓存策略可能影响首屏加载速度。下一步先在开发环境测一次冷启动耗时，再决定是否调整过期时间。",
+          "ja": "缓存策略可能影响首屏加载速度。下一步先在开发环境测一次冷启动耗时，再决定是否调整过期时间。"
+        },
+        "highlight": "测一次冷启动耗时",
+        "note": {
+          "en": "Starts straight with the fact (\"Caching policy may affect first-screen load time\"), trims hedging to one \"可能\", and ends with a real next step.",
+          "zh": "第一句直说事实，对冲只留一个「可能」，把「未来可期」换成具体的下一步动作。",
+          "ja": "冒頭から事実を述べ、ぼかし表現は「可能」1語へ整理。「未来可期」の代わりに「冷起動時間を測る」という具体策で締める。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "preserve-voice-and-output-rules",
+      "title": {
+        "en": "Preserve Chinese Typography, Tone & Clean Output",
+        "zh": "保留中文标点规范、原语气与干净输出",
+        "ja": "中国語組版・元の語調・クリーンな出力を守る規則"
+      },
+      "summary": {
+        "en": "Unslop removes mechanical AI patterns without overwriting Chinese typography, flattening valid formatting, or adding unrequested commentary.",
+        "zh": "去 AI 腔不按英文排版乱改中文标点，不误杀合理的引导句与词汇重复，默认只输出改写正文不加说教。",
+        "ja": "AI 臭だけを抜き、中国語本来の約物・自然な語反復・元のトーンは壊さない。既定では解説を添えず本文のみを返す。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Pattern encountered",
+        "zh": "遇到的情况",
+        "ja": "該当パターン"
+      },
+      "toLabel": {
+        "en": "Required rule",
+        "zh": "处理规则",
+        "ja": "適用ルール"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Chinese curly quotes “” / 「」 and full-width punctuation",
+            "zh": "中文弯引号（“” 与 「」）及全角标点",
+            "ja": "中国語の曲線引用符（“”・「」）と全角句読点"
+          },
+          "target": {
+            "en": "Preserve as standard (#14)",
+            "zh": "保留中文标准（#14）",
+            "ja": "標準組版として維持（#14）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Never apply English typography rules to \"fix\" Chinese curly quotes into straight quotes or mix half-width marks into Chinese sentences.",
+            "zh": "弯引号与全角标点（，。：；？！）是中文标准，禁止按英文去 AI 规则改成直引号或混入半角标点。",
+            "ja": "英語向け規則を誤適用して直線引用符や半角記号へ「修正」してはならない。"
+          }
+        },
+        {
+          "when": {
+            "en": "\"性能：性能提升了 30%\" vs. \"配置即类型。表定义和 TS 类型同住一个文件。\"",
+            "zh": "「标签：复述本行」伪列表 vs. 加粗引导句",
+            "ja": "「ラベル：同語反復」の擬似リスト vs. 太字リード文"
+          },
+          "target": {
+            "en": "Flatten fake list, keep lead-in (#12)",
+            "zh": "压平伪列表，保留引导句（#12）",
+            "ja": "擬似リストは段落化、リード文は維持（#12）"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Rewrite redundant bold-label colons into prose, but keep a bold topic sentence ending in 。 when real new information follows.",
+            "zh": "加粗标签加冒号再复述本行时改成自然段；以句号结尾且后接真正新信息的加粗引导句不算伪列表。",
+            "ja": "太字ラベル＋コロンで内容を繰り返す箇条書きは段落へ戻す。句点で終わり新情報が続く太字導入文は残す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Rotating synonyms like 该项目 / 此项目 / 这一方案 for one subject",
+            "zh": "用「该项目 / 此项目 / 这一方案」轮换指代同一对象",
+            "ja": "同一対象を「该项目 / 此项目 / 这一方案」と言い換える"
+          },
+          "target": {
+            "en": "Repeat one noun (#8)",
+            "zh": "选定一个称呼重复用（#8）",
+            "ja": "同じ呼称をそのまま繰り返す（#8）"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Chinese prose accepts repetition; picking one stable name reads cleaner than forced synonym rotation.",
+            "zh": "中文接受名词重复，选定一个准确称呼一贯使用，比刻意同义词轮换更自然。",
+            "ja": "中国語は同じ名詞の反復を自然に受け入れるため、無理な言い換えより呼称の統一が読みやすい。"
+          }
+        },
+        {
+          "when": {
+            "en": "Returning the edited result to the user",
+            "zh": "输出改写结果",
+            "ja": "改稿結果の出力形式"
+          },
+          "target": {
+            "en": "Full rewrite only (hit list on request)",
+            "zh": "只输出改写全文（按需附命中清单）",
+            "ja": "改稿全文のみ（要望時のみ検出一覧）"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Preserve the author's meaning and intended voice with no commentary by default. Attach rule number + original snippet only when asked.",
+            "zh": "保留原意并贴合预期语气，默认不附任何解释；只有用户要求时，才附上「规则编号 + 原句片段」命中清单。",
+            "ja": "元の意味と語調を保ち、既定では解説を付けない。求められたときだけ「規則番号＋元の抜粋」の検出一覧を添える。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "sourceHash": "c4ce3d8a539b0461",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "stage-and-format-routing",
+      "title": {
+        "en": "Route Checklist by Writing Stage & Format",
+        "zh": "按写作阶段与篇幅分流自检清单",
+        "ja": "執筆段階と記事形式別のチェック分岐"
+      },
+      "summary": {
+        "en": "Pre-writing tests topic sharpness; post-writing switches between the 5-beat long-form sheet and the 3-element fast-take check.",
+        "zh": "动笔前只测选题与标题，成稿后再按长文 Beat Sheet 或快评三要素分流审稿，不适用项直接跳过。",
+        "ja": "執筆前は題材と見出しに絞り、推敲時は長文 Beat Sheet と短評3要素を使い分ける。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Draft Stage / Input",
+        "zh": "当前阶段 / 输入",
+        "ja": "段階・入力"
+      },
+      "toLabel": {
+        "en": "Checklist Path",
+        "zh": "执行清单",
+        "ja": "適用チェック"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Idea pitch or topic hesitation (pre-writing)",
+            "zh": "选题构思或犹豫要不要写（写作前）",
+            "ja": "題材選び・執筆前の構想段階"
+          },
+          "target": {
+            "en": "§1 Logline + §2 Headline",
+            "zh": "§1 Logline + §2 标题测试",
+            "ja": "§1 ログライン + §2 見出し"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Verify the ironic premise and pitch headline first; never jump ahead to body structure checks.",
+            "zh": "先检验反直觉前提与带态度的标题，不提前跳到正文结构检查。",
+            "ja": "逆説的な前提と見出しの強さだけを先に検証し、本文構成チェックへ進まない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Long-form draft (post-writing)",
+            "zh": "完整长文草稿（写作后）",
+            "ja": "長文ドラフトの推敲"
+          },
+          "target": {
+            "en": "§3–§6 + §8 (Beat Sheet)",
+            "zh": "§3–§6 + §8（五节点结构）",
+            "ja": "§3〜§6 + §8（Beat Sheet）"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Audits opening hook, 5 narrative beats plus midpoint escalation, thesis sharpness, closing loop, and final cuts.",
+            "zh": "依次过开场钩子、旧世界→触发→挫败→顿悟→新世界（含中段升高赌注）、锋利度、结尾与发布前精简。",
+            "ja": "冒頭フック・5段階ビート（中盤の山場含む）・論点の鋭さ・結び・公開前削減を通しで診断する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Fast-take commentary (500–800 chars)",
+            "zh": "500–800 字快评",
+            "ja": "500〜800字の短評"
+          },
+          "target": {
+            "en": "§7 Fast-Take + §3 / §5 / §6",
+            "zh": "§7 快评三要素 + §3/§5/§6",
+            "ja": "§7 短評3要素 + §3/§5/§6"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Replaces §4 Beat Sheet with a movie-poster triad: 1 concrete event, 1 non-consensus judgment, 1 shareable closer.",
+            "zh": "用“具体事件 + 非显而易见判断 + 可转发收束语”替代 §4，同时保留开场、锋利度与结尾检查。",
+            "ja": "§4 Beat Sheet の代わりに「具体事例・非自明な判断・引用したくなる結び」の3要素で点検する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Snippet only (e.g., opening or title)",
+            "zh": "只贴了开头或标题片段",
+            "ja": "冒頭や見出しだけの部分提示"
+          },
+          "target": {
+            "en": "Single matching section",
+            "zh": "只跑对应单节",
+            "ja": "該当セクションのみ"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Skip every inapplicable section cleanly rather than padding the diagnostic report.",
+            "zh": "只过 §3 或 §2，不硬凑其他章节内容。",
+            "ja": "§2 や §3 など該当項目だけを診断し、不要な節は潔く省く。"
+          }
+        },
+        {
+          "when": {
+            "en": "Core thesis fails §5 (consensus or hedged)",
+            "zh": "§5 论点锋利度不通过（正确但无聊）",
+            "ja": "§5 論点の鋭さが不合格（無難・両論併記）"
+          },
+          "target": {
+            "en": "Rewrite, don't polish",
+            "zh": "建议重写而非微调",
+            "ja": "推敲せず書き直し"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "If nobody could disagree with the thesis, surface edits cannot save the post — tell the author directly.",
+            "zh": "所有人都同意的观点救不回来，直接建议重构论点，不在烂论点上堆修饰意见。",
+            "ja": "反論の余地がない主張は小手先で救えないため、修正案を積まずに論点の再構築を伝える。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "When the user's stage is ambiguous, ask first instead of running both pre-writing and post-writing lists.",
+        "zh": "不确定处于写作前还是写作后时，先问清阶段，绝不两套清单一起跑。",
+        "ja": "執筆前か推敲後か曖昧な場合は先に確認し、両方のチェックリストを同時実行しない。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "logline-headline-sharpening",
+      "title": {
+        "en": "Sharpen the Logline & Headline (§1–§2)",
+        "zh": "把平淡题目打磨成带冲突的标题（§1–§2）",
+        "ja": "無難な題名を対立軸ある見出しへ磨く（§1–§2）"
+      },
+      "summary": {
+        "en": "The headline itself is the pitch: trigger cognitive clash (\"I thought A, actually B\"), take a clear stance, and keep searchable dev keywords.",
+        "zh": "标题本身就是 pitch：用“以为是 A、其实是 B”制造认知冲突，亮出态度，并带上开发者会搜的关键词。",
+        "ja": "見出し自体をピッチにする。「Aだと思ったら実はB」という認知ギャップ、明確な立場、検索キーワードを揃える。"
+      },
+      "before": {
+        "label": {
+          "en": "Fails §1–§2",
+          "zh": "不通过示例",
+          "ja": "不合格例"
+        },
+        "format": "prose",
+        "meta": "headline",
+        "content": {
+          "en": "Some Thoughts on Spec-Driven Development",
+          "zh": "聊聊 Spec 驱动开发的几点思考",
+          "ja": "Spec 駆動開発についてのいくつかの考察"
+        },
+        "highlight": {
+          "en": "Some Thoughts on",
+          "zh": "聊聊",
+          "ja": "いくつかの考察"
+        },
+        "note": {
+          "en": "Neutral topic description with no counter-intuitive claim, no stance, and no scene.",
+          "zh": "中性主题概述，没有反直觉判断、没有画面感，看不出为什么要点进来。",
+          "ja": "中立的な題材紹介に留まり、逆説的な主張も情景もクリック理由も無い。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Passes §1–§2",
+          "zh": "通过示例",
+          "ja": "合格例"
+        },
+        "format": "prose",
+        "meta": "headline",
+        "content": {
+          "en": "You Think You're Writing a Spec — You're Just Taking the Long Way to Write Code",
+          "zh": "你以为在写 Spec，其实在绕路写代码",
+          "ja": "Spec を書いているつもりで、実は遠回りしてコードを書いている"
+        },
+        "highlight": {
+          "en": "Taking the Long Way to Write Code",
+          "zh": "其实在绕路写代码",
+          "ja": "実は遠回りしてコードを書いている"
+        },
+        "note": {
+          "en": "Packs ironic premise, clear judgment, and the searchable \"Spec\" keyword into one punchy line.",
+          "zh": "一句话立住认知反转与态度立场，同时保留开发者可搜的 Spec 关键词。",
+          "ja": "逆説的前提と明確な判断を1行に凝縮しつつ、検索される Spec キーワードを保っている。"
+        }
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "flat-vs-save-the-cat-hook",
+      "title": {
+        "en": "Flat Background vs. Save-the-Cat Hook (§3)",
+        "zh": "泛泛背景对比 Save the Cat 开场钩子（§3）",
+        "ja": "平板な前置き vs. Save the Cat の冒頭フック（§3）"
+      },
+      "summary": {
+        "en": "Open inside a concrete Old World pain moment with at least one firsthand detail (error, iteration count, or parameter) in the first three paragraphs.",
+        "zh": "前两段直接抛进读者能代入的“旧世界”痛点场景，前三段内必须给出至少一个亲手干过的具体细节。",
+        "ja": "冒頭2段落で読者が共感する「旧世界」の痛みへ飛び込み、3段落以内に実体験の具体細部を示す。"
+      },
+      "before": {
+        "label": {
+          "en": "Flat Opening",
+          "zh": "平淡开场（不通过）",
+          "ja": "平板な冒頭（不合格）"
+        },
+        "format": "prose",
+        "meta": "§3 opening",
+        "content": {
+          "en": "AI coding tools have been popping up everywhere lately. Today I want to share some of my thoughts on using them.",
+          "zh": "最近 AI 编程工具越来越多了，今天来聊聊我的使用心得。",
+          "ja": "最近 AI コーディングツールがどんどん増えています。今日は自分の使用感を共有しようと思います。"
+        },
+        "highlight": {
+          "en": "share some of my thoughts",
+          "zh": "聊聊我的使用心得",
+          "ja": "使用感を共有しよう"
+        },
+        "note": {
+          "en": "Generic backdrop anyone could write; zero tension, zero scene, zero proof of firsthand work.",
+          "zh": "谁都能写的泛泛铺垫，既无画面感，也看不出作者真的踩过坑。",
+          "ja": "誰でも書ける一般論の導入で、情景も切迫感も一次体験の証拠も無い。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Save the Cat Hook",
+          "zh": "画面感开场（通过）",
+          "ja": "情景フック（合格）"
+        },
+        "format": "prose",
+        "meta": "§3 opening",
+        "content": {
+          "en": "On the 17th time I asked Codex to fix the same function, I started wondering who was actually working for whom.",
+          "zh": "第 17 次让 Codex 改同一个函数的时候，我开始怀疑到底谁在给谁打工。",
+          "ja": "同じ関数の修正を Codex に17回目で頼んだとき、一体どちらがどちらのために働いているのか疑い始めた。"
+        },
+        "highlight": {
+          "en": "17th time I asked Codex",
+          "zh": "第 17 次让 Codex",
+          "ja": "Codex に17回目"
+        },
+        "note": {
+          "en": "Concrete iteration count (17th) + tool (Codex) proves firsthand experience and hooks into shared developer pain.",
+          "zh": "“第 17 次”与 Codex 瞬间证明一手实战经历，精准戳中开发者正在经历的旧世界困境。",
+          "ja": "具体的な回数（17回目）とツール名で一次体験を示し、開発者共通の痛みに一瞬で引き込む。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "pre-publish-audit-and-cut",
+      "title": {
+        "en": "Audit & Pre-Publish Cutting Flow",
+        "zh": "审稿诊断与发布前精简流程",
+        "ja": "推敲診断と公開前カットの流れ"
+      },
+      "summary": {
+        "en": "Deliver a blunt section-by-section report quoting original lines verbatim, verify thesis sharpness, and trim every \"correct but boring\" paragraph.",
+        "zh": "以报告形式逐项给明确通过/不通过结论，原话引用定位问题，并做发布前最后一轮狠砍。",
+        "ja": "原文引用つきで合否をはっきり報告し、論点の強度を検証した上で「正しいが退屈な段落」を削り切る。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "§4 / §7",
+            "zh": "§4 / §7",
+            "ja": "§4 / §7"
+          },
+          "title": {
+            "en": "Check narrative drive or fast-take triad",
+            "zh": "检验推进感或快评三要素",
+            "ja": "推進力または短評3要素を検証"
+          },
+          "detail": {
+            "en": "Verify all 5 beats and midpoint stakes escalation on long posts (no mechanical transitions), or event + non-consensus take + closer on fast takes.",
+            "zh": "长文查五节点与中段“升高赌注”转折（禁机械过渡），快评查具体事件、非共识判断与可传播金句。",
+            "ja": "長文は5ビートと中盤の山場（機械的な繋ぎ禁止）、短評は事例・非自明判断・結びの3点を点検する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "§5 Gate",
+            "zh": "§5 核心关",
+            "ja": "§5 関門"
+          },
+          "title": {
+            "en": "Stress-test thesis sharpness",
+            "zh": "审视论点锋利度",
+            "ja": "論点の鋭さを厳しく判定"
+          },
+          "detail": {
+            "en": "Require a firsthand, falsifiable stance with zero \"both sides have merit\" hedging. Failing §5 stops editing and triggers a rewrite call.",
+            "zh": "必须是一手经验支撑的可反驳判断，零容忍“两边都有道理”；此项不过直接劝重写。",
+            "ja": "一次体験に基づく反証可能な主張を求め、両論併記を排除。ここが落ちたら書き直しを宣告する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "§6",
+            "zh": "§6",
+            "ja": "§6"
+          },
+          "title": {
+            "en": "Close the loop looking forward",
+            "zh": "检查结尾闭环与收束语",
+            "ja": "結びの回収と余韻を確認"
+          },
+          "detail": {
+            "en": "Echo the opening scene, include one standalone shareable line, and give the reader something forward-looking instead of recapping.",
+            "zh": "回扣开场形成闭环，留一句可单摘转发的收束语，向前看而非把全文再复述一遍。",
+            "ja": "冒頭の情景を回収し、単独で引用できる一文を置き、要約ではなく読者が持ち帰る視点で締める。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "§8 Cut",
+            "zh": "§8 精简",
+            "ja": "§8 削減"
+          },
+          "title": {
+            "en": "Final pre-publish cut pass",
+            "zh": "发布前最后一遍删减",
+            "ja": "公開前の最終カット"
+          },
+          "detail": {
+            "en": "Flag \"correct but boring\" paragraphs to cut, drop basic explanations (like CI/CD), link overlapping past posts in one line, and align Title + Cover + Summary.",
+            "zh": "标出所有“正确但无聊”的段落删或压，去过度科普，旧文重合处一句带过，核对标题/首图/摘要一致性。",
+            "ja": "「正しいが退屈」な段落や基礎用語の過剰説明を削り、過去記事との重複は一行リンクへ圧縮、見出し・表紙・要約を揃える。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Report",
+            "zh": "诊断原则",
+            "ja": "報告規約"
+          },
+          "title": {
+            "en": "Give one direct fix, never ghostwrite",
+            "zh": "直给单一修改方向、不软化不代写",
+            "ja": "曖昧語を禁じ唯一の改善方向を提示"
+          },
+          "detail": {
+            "en": "Quote source text verbatim, ban hedging (\"maybe\"/\"consider\"), pass strong sections honestly, and pick the single highest-impact fix.",
+            "zh": "原话引用对照，禁用“可以考虑/也许”；写得好直接说通过，有问题只给最该改的一个方向而不越俎代庖。",
+            "ja": "原文をそのまま引用し「検討してもよい」等の曖昧語を排除。良い箇所は合格とし、最重要の改善方向を1つだけ示す。"
+          },
+          "state": "fallback"
+        }
+      ],
+      "callout": {
+        "en": "If making an article read smoother conflicts with stating a real judgment, always back the judgment.",
+        "zh": "底层逻辑：当“文章更好看”与“说出真正判断”冲突时，永远支持后者。",
+        "ja": "基本方針：「読みやすく整える」ことと「本音の判断を言い切る」ことが衝突したら、常に後者を採る。"
+      }
+    }
+  ]
+}

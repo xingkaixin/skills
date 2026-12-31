@@ -1,0 +1,347 @@
+{
+  "sourceHash": "51ecef59fb8db3fd",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "facts-vs-preferences",
+      "title": {
+        "en": "Split Unknowns: Repo Facts vs. User Preferences",
+        "zh": "区分两类未知：仓库事实与用户偏好",
+        "ja": "不明点を二分する：リポジトリの事実とユーザーの選択"
+      },
+      "summary": {
+        "en": "Never ask the user for facts you can verify in code. Save questions for product trade-offs that cannot be read from the repo.",
+        "zh": "能从代码查到的事实禁止提问，只把无法从仓库推导的产品取舍留给用户拍板。",
+        "ja": "コードで確認できる事実は質問せず、リポジトリから導けない仕様の選択だけをユーザーに確認する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Type of unknown",
+        "zh": "未知类型",
+        "ja": "不明点の種類"
+      },
+      "toLabel": {
+        "en": "Required action",
+        "zh": "处理动作",
+        "ja": "取るべき行動"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Discoverable codebase fact (where code lives, how it works)",
+            "zh": "可发现的仓库事实（模块位置、现有组件、真实根因）",
+            "ja": "コードで調べられる事実（実装箇所、既存部品、真の原因）"
+          },
+          "target": {
+            "en": "Explore & cite path:line",
+            "zh": "自行检索并附 路径:行号",
+            "ja": "調査して path:line を根拠提示"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Grep and read files first. Concrete code evidence can overturn a wrong initial assumption, such as a wrapper bug mistaken for a migration.",
+            "zh": "先 grep 和读文件确认真相；代码证据可以直接纠偏初始假设（比如把一层包装问题误判成大迁移）。",
+            "ja": "先に検索とファイル確認を行う。大規模移行に見えた問題が単なるラッパー層の原因だった場合など、初期仮定も事実で正す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Undiscoverable preference or product trade-off",
+            "zh": "不可发现的偏好或产品取舍",
+            "ja": "コードから決められない好みや仕様トレードオフ"
+          },
+          "target": {
+            "en": "Batch 2–4 options + default",
+            "zh": "集中给 2–4 互斥选项 + 推荐默认",
+            "ja": "2〜4個の排他案＋推奨デフォルトで一括確認"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "After exploration finishes, lock 2–4 high-impact behavior decisions in one round before drafting the plan.",
+            "zh": "探索完成后集中锁定 2–4 个高影响行为决策，列出互斥选项与推荐值，拍板后再写计划。",
+            "ja": "調査完了後に影響の大きい2〜4件の挙動判断をまとめて提示し、合意を得てから計画を書く。"
+          }
+        },
+        {
+          "when": {
+            "en": "User leaves a preference unanswered",
+            "zh": "用户未回复某项偏好",
+            "ja": "ユーザーが選択に回答しなかった項目"
+          },
+          "target": {
+            "en": "Lock as explicit assumption",
+            "zh": "按推荐走并记入显式假设",
+            "ja": "推奨案を採用し前提セクションへ明記"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Freeze the recommended default in the Assumptions section so the implementer never pauses to ask later.",
+            "zh": "把推荐默认值写进计划的「假设与默认」段，避免执行会话在实现阶段二次决策。",
+            "ja": "推奨デフォルトを「前提とデフォルト」に固定し、実装担当セッションが後から迷わないようにする。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "During exploration, add one short sentence explaining why you open the next file so the user can follow your reasoning.",
+        "zh": "探索时每轮用一句简短说明交代为何看下一个文件，让用户跟得上收敛节奏。",
+        "ja": "調査中は次のファイルを開く理由を一言添え、収束の道筋を共有する。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "vague-vs-decision-complete",
+      "title": {
+        "en": "Vague Outline vs. Decision-Complete Handoff",
+        "zh": "模糊提纲 vs. 决策完整的八段式交接",
+        "ja": "曖昧な骨子 vs. 判断不要の8セクション引き継ぎ計画"
+      },
+      "summary": {
+        "en": "A plan succeeds when a fresh session can run it verbatim via PLEASE IMPLEMENT THIS PLAN: without reading the prior chat.",
+        "zh": "检验计划是否合格的唯一标准：脱离原对话上下文，新会话直接照搬执行也无歧义。",
+        "ja": "元の会話履歴なしで別セッションがそのまま実行できるかどうかが、計画の完成基準になる。"
+      },
+      "before": {
+        "label": {
+          "en": "Vague outline",
+          "zh": "模糊提纲",
+          "ja": "曖昧な骨子"
+        },
+        "format": "code",
+        "meta": "plan.md",
+        "content": {
+          "en": "## Plan\n- Refactor cache layer as needed\n- Update storage keys if appropriate\n- Add some tests to verify\n\nShould I proceed?",
+          "zh": "## 计划\n- 视情况重构缓存层\n- 按需调整持久化 key 命名\n- 补充一些测试验证效果\n\n是否继续执行？",
+          "ja": "## 計画\n- 必要に応じてキャッシュ層をリファクタリング\n- 状況に応じて保存キーを更新\n- 確認用のテストをいくつか追加\n\n進めてよいですか？"
+        },
+        "highlight": {
+          "en": "as needed",
+          "zh": "视情况",
+          "ja": "必要に応じて"
+        },
+        "note": {
+          "en": "Leaves files, keys, boundaries, and pass criteria to guesswork, and ends by asking permission.",
+          "zh": "把路径、常量、改动边界和验收标准留给实现者猜测，还在结尾追问是否继续。",
+          "ja": "対象ファイル・定数・変更境界・合格基準を実装者任せにし、末尾で許可を求めている。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Decision-complete plan",
+          "zh": "决策完整计划",
+          "ja": "判断不要の計画"
+        },
+        "format": "code",
+        "meta": "plan.md",
+        "content": {
+          "en": "## Summary: Fixable via TTL wrap; affects cache reads only.\n## Root Cause: /app/src/cache/store.ts:42 skips expiry check\n## Scope: edit store.ts only; do NOT touch /app/src/api/*\n## Changes: key \"v2:session\", TTL_MS = 900_000\n## Public API: No external interface or type changes\n## Verify: pnpm test (142 pass) + new TTL expiry case\n## Defaults: keep LRU cap 500 (unconfirmed -> locked)",
+          "zh": "## 摘要：可修，根因在缓存读取层包装，仅影响读路径。\n## 根因：/app/src/cache/store.ts:42 漏检过期时间\n## 最小改动：仅改 store.ts，不改动 /app/src/api/*\n## 具体改动：持久化 key \"v2:session\"，TTL_MS = 900_000\n## 对外接口：无变更（显式声明）\n## 测试验收：pnpm test（142 通过）+ 新增 TTL 过期用例\n## 假设与默认：LRU 上限保持 500（未确认项已固化）",
+          "ja": "## 要約：TTL ラッパー修正で対応可。キャッシュ読取のみ影響。\n## 根本原因：/app/src/cache/store.ts:42 が期限確認を省略\n## 最小変更：store.ts のみ変更。/app/src/api/* は変更しない\n## 変更点：キー \"v2:session\"、TTL_MS = 900_000\n## 公開 API：外部インターフェース・型の変更なし\n## 検証：pnpm test（142件通過）＋ TTL 期限切れテスト追加\n## 前提：LRU 上限は 500 を維持（未確認事項を固定）"
+        },
+        "highlight": {
+          "en": "do NOT touch",
+          "zh": "不改动",
+          "ja": "変更しない"
+        },
+        "note": {
+          "en": "Conclusion first, explicit non-goals, exact paths and constants, and no \"should I proceed?\" prompt.",
+          "zh": "结论与根因先行，单列不改范围，写死绝对路径与常量，本身即交付物。",
+          "ja": "結論と根拠を先頭に置き、非対象・絶対パス・定数を明記。計画単体でそのまま実行できる。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "three-stage-convergence",
+      "title": {
+        "en": "Three-Stage Convergence Before Writing the Plan",
+        "zh": "动笔写计划前的三阶段收敛",
+        "ja": "計画を書く前の3段階収束プロセス"
+      },
+      "summary": {
+        "en": "Ground in the repository first, align intent second, and push implementation details until zero ambiguities remain.",
+        "zh": "先摸清代码真相，再对齐目标约束，最后把实现细节收敛到无歧义，才输出八段式计划。",
+        "ja": "コード調査で足場を固め、意図と制約を揃え、実装詳細の曖昧さをゼロにしてから計画を出力する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Stage 1",
+            "zh": "阶段 1",
+            "ja": "段階 1"
+          },
+          "title": {
+            "en": "Ground in the codebase",
+            "zh": "落地环境：先探索、后提问",
+            "ja": "現状把握：調査を質問より先に"
+          },
+          "detail": {
+            "en": "Read files and grep symbols to verify actual structures and root causes with path:line citations.",
+            "zh": "先 grep 和读源码，用路径与行号证据核实真实结构与根因，不凭印象假设。",
+            "ja": "ファイル閲覧と検索で実装構造と根本原因を path:line の根拠付きで確認する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Stage 2",
+            "zh": "阶段 2",
+            "ja": "段階 2"
+          },
+          "title": {
+            "en": "Align intent and scope",
+            "zh": "意图对齐：目标、边界与约束",
+            "ja": "意図の整合：目標・範囲・制約"
+          },
+          "detail": {
+            "en": "Clarify goals, success criteria, in/out-of-scope boundaries, constraints, baseline, and key user preferences.",
+            "zh": "明确目标与成功标准、范围内与范围外项、约束条件、现状基线和关键偏好。",
+            "ja": "目的と成功基準、スコープ内外、制約、現状ベースライン、重要な好みを明確にする。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "决策门",
+            "ja": "合意関門"
+          },
+          "title": {
+            "en": "Converge implementation & lock 2–4 decisions",
+            "zh": "实现收敛：拍板 2–4 个关键行为决策",
+            "ja": "実装収束：重要判断 2〜4 件を確定"
+          },
+          "detail": {
+            "en": "Settle approach, API/schema/IO contracts, data flow, failure modes, tests, and migration compatibility before drafting.",
+            "zh": "敲定方案、接口与数据流、边界与失败模式、测试验收与迁移兼容，高影响项集中拍板。",
+            "ja": "手法、API/スキーマ/IO、データフロー、失敗時の挙動、検証、互換性を確定させる。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Handoff",
+            "zh": "交付",
+            "ja": "引き渡し"
+          },
+          "title": {
+            "en": "Emit standalone eight-section plan",
+            "zh": "输出可独立执行的八段式计划",
+            "ja": "単体で実行できる8セクション計画を出力"
+          },
+          "detail": {
+            "en": "Deliver all eight sections ready to paste as PLEASE IMPLEMENT THIS PLAN: into a new session.",
+            "zh": "按八段模板输出完整计划，可直接作为新会话开场消息（PLEASE IMPLEMENT THIS PLAN:）执行。",
+            "ja": "新セッションに PLEASE IMPLEMENT THIS PLAN: としてそのまま渡せる8セクション形式で出力する。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "execute-verify-first",
+      "title": {
+        "en": "Execute-Side Verify-Before-Edit Protocol",
+        "zh": "执行侧协议：先核对现状再动手",
+        "ja": "実行側プロトコル：編集前に現状を照合する"
+      },
+      "summary": {
+        "en": "When receiving a plan, never trust stale line assumptions blindly — verify target files first, keep edits minimal, and report with evidence.",
+        "zh": "拿到计划后不能闭眼照改：先重读目标文件确认代码没漂移，按最小改动落地，再用证据收尾。",
+        "ja": "計画を受け取ったら盲目的に編集せず、対象ファイルを再読して差分を確認し、最小変更で実装・報告する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "01",
+            "zh": "01",
+            "ja": "01"
+          },
+          "title": {
+            "en": "Declare rollout order",
+            "zh": "先声明落地顺序",
+            "ja": "作業順序を先に宣言"
+          },
+          "detail": {
+            "en": "State the execution sequence upfront (e.g. update A, then B, then run full regression).",
+            "zh": "动手前先说明步骤顺序（例如先改 A，再改 B，最后跑全量回归）。",
+            "ja": "「A を修正し、次に B を更新し、最後に回帰テストを実行する」と手順を明示する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Verify",
+            "zh": "先核对",
+            "ja": "事前確認"
+          },
+          "title": {
+            "en": "Re-read target files before editing",
+            "zh": "重读涉及文件，核对是否仍与计划一致",
+            "ja": "対象ファイルを再読し計画との乖離を確認"
+          },
+          "detail": {
+            "en": "Confirm current code still matches the plan's baseline. If the repo has drifted, report the mismatch before making edits.",
+            "zh": "核对代码现状是否与计划基线一致；一旦发现偏差，先反馈再改代码。",
+            "ja": "現在のコードが計画の前提と一致するか検証する。乖離があれば編集前に報告する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "03",
+            "zh": "03",
+            "ja": "03"
+          },
+          "title": {
+            "en": "Implement minimal scoped edits",
+            "zh": "按最小改动边界实现",
+            "ja": "計画境界内の最小変更を実装"
+          },
+          "detail": {
+            "en": "Stick strictly to the listed files, keys, and constants without expanding outside the plan's scope.",
+            "zh": "严格按计划清单修改文件与常量，不顺手扩散到范围外模块。",
+            "ja": "記載されたファイル・キー・定数のみを変更し、計画外へ作業を広げない。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Retry",
+            "zh": "回溯",
+            "ja": "原因調査"
+          },
+          "title": {
+            "en": "Run full lint + tests; return to root cause on failure",
+            "zh": "跑全量回归；遇新问题回到根因分析",
+            "ja": "全量 lint・テスト実行。失敗時は根本原因へ戻る"
+          },
+          "detail": {
+            "en": "Execute every regression command in the plan. Never slap a band-aid patch on an unexpected failure.",
+            "zh": "运行计划中的全量 lint 与 test；出现新失败时回到根因定位，不打临时补丁。",
+            "ja": "計画の回帰コマンドをすべて実行する。新たな失敗が出ても対症療法パッチは当てず原因を追う。"
+          },
+          "state": "fallback"
+        },
+        {
+          "badge": {
+            "en": "05",
+            "zh": "05",
+            "ja": "05"
+          },
+          "title": {
+            "en": "Report by file:line with pass counts",
+            "zh": "按 file:line 分块汇报验证结果",
+            "ja": "file:line と通過件数でブロック報告"
+          },
+          "detail": {
+            "en": "Summarize main changes, test changes, and exact verification numbers linked to file:line locations.",
+            "zh": "分块列出主要改动、测试改动和带具体通过数字的验证结果，每项附 file:line。",
+            "ja": "主な変更・テスト変更・通過件数付きの検証結果を file:line とともに整理して報告する。"
+          },
+          "state": "normal"
+        }
+      ]
+    }
+  ]
+}

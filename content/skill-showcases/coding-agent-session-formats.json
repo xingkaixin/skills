@@ -1,0 +1,433 @@
+{
+  "sourceHash": "0a3e4f2cb6226ae4",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "agent-storage-map",
+      "title": {
+        "en": "Per-Agent Storage & Format Map",
+        "zh": "各 Agent 存储与格式",
+        "ja": "エージェント別の保存先と形式"
+      },
+      "summary": {
+        "en": "Locate local session stores across six coding agents with env-first path resolution and exact file/table layouts.",
+        "zh": "按「环境变量优先 → 默认 home 兜底」定位六款 coding agent 的本地会话路径、存储形态与恢复命令。",
+        "ja": "環境変数優先・ホーム既定の順で6種のエージェントの保存先、形式、再開コマンドを特定する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Agent & root override",
+        "zh": "Agent 与根目录优先级",
+        "ja": "エージェントとルート優先順"
+      },
+      "toLabel": {
+        "en": "Session layout",
+        "zh": "存储形态",
+        "ja": "格納形式"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Codex (CODEX_HOME → ~/.codex)",
+            "zh": "Codex（CODEX_HOME → ~/.codex）",
+            "ja": "Codex（CODEX_HOME → ~/.codex）"
+          },
+          "target": {
+            "en": "rollout-*.jsonl",
+            "zh": "rollout-*.jsonl",
+            "ja": "rollout-*.jsonl"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "sessions/YYYY/MM/DD/rollout-<ISO>-<uuid>.jsonl with titles cached in .codex-global-state.json; resume with codex resume {id}.",
+            "zh": "sessions/YYYY/MM/DD/rollout-<ISO>-<uuid>.jsonl，标题缓存在 .codex-global-state.json；恢复命令 codex resume {id}。",
+            "ja": "sessions/YYYY/MM/DD/rollout-<ISO>-<uuid>.jsonl とタイトルキャッシュ .codex-global-state.json。再開は codex resume {id}。"
+          }
+        },
+        {
+          "when": {
+            "en": "Claude Code (CLAUDE_CONFIG_DIR → ~/.claude)",
+            "zh": "Claude Code（CLAUDE_CONFIG_DIR → ~/.claude）",
+            "ja": "Claude Code（CLAUDE_CONFIG_DIR → ~/.claude）"
+          },
+          "target": {
+            "en": "projects/*.jsonl",
+            "zh": "projects/*.jsonl",
+            "ja": "projects/*.jsonl"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "projects/<escaped-cwd>/<sessionId>.jsonl where / in cwd becomes -; resume with claude --resume {id}.",
+            "zh": "projects/<cwd转义>/<sessionId>.jsonl（路径中的 / 转为 -）；恢复命令 claude --resume {id}。",
+            "ja": "projects/<cwd変換>/<sessionId>.jsonl（cwd の / を - へ置換）。再開は claude --resume {id}。"
+          }
+        },
+        {
+          "when": {
+            "en": "Kimi (KIMI_SHARE_DIR → ~/.kimi)",
+            "zh": "Kimi（KIMI_SHARE_DIR → ~/.kimi）",
+            "ja": "Kimi（KIMI_SHARE_DIR → ~/.kimi）"
+          },
+          "target": {
+            "en": "context.jsonl dir",
+            "zh": "context.jsonl 目录",
+            "ja": "context.jsonl 群"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "sessions/<hash>/<uuid>/ holds context.jsonl (primary), wire.jsonl (events/usage fallback), and metadata.json; resume with kimi --r {id}.",
+            "zh": "sessions/<hash>/<uuid>/ 含 context.jsonl（主）、wire.jsonl（事件与 usage 补齐）和 metadata.json；恢复命令 kimi --r {id}。",
+            "ja": "sessions/<hash>/<uuid>/ 内に context.jsonl（主）、wire.jsonl（イベント・usage 補完）、metadata.json。再開は kimi --r {id}。"
+          }
+        },
+        {
+          "when": {
+            "en": "OpenCode / zcode (XDG_DATA_HOME / ~/.zcode)",
+            "zh": "OpenCode / zcode（XDG / ~/.zcode）",
+            "ja": "OpenCode / zcode（XDG / ~/.zcode）"
+          },
+          "target": {
+            "en": "SQLite (3 tables)",
+            "zh": "SQLite 三表",
+            "ja": "SQLite 3テーブル"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "opencode.db or cli/db/db.sqlite (macOS/Win only) using session, message.data (JSON), and part.data (JSON); resume with opencode -s {id}.",
+            "zh": "opencode.db 或 cli/db/db.sqlite（无 Linux 版），同用 session / message.data / part.data 结构；恢复命令 opencode -s {id}。",
+            "ja": "opencode.db または cli/db/db.sqlite（Linux なし）。session・message.data・part.data 構成。再開は opencode -s {id}。"
+          }
+        },
+        {
+          "when": {
+            "en": "Pi (~/.pi)",
+            "zh": "Pi（~/.pi）",
+            "ja": "Pi（~/.pi）"
+          },
+          "target": {
+            "en": "Tree JSONL",
+            "zh": "树状 JSONL",
+            "ja": "ツリー JSONL"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "agent/sessions/--<path>--/<ts>_<uuid>.jsonl with id/parentId branching and itemized Usage.cost (best cost-model template); resume with pi --session {id}.",
+            "zh": "agent/sessions/--<path>--/<ts>_<uuid>.jsonl，以 id/parentId 支持原地分支，自带分项 Usage.cost 是成本建模最佳样板；恢复命令 pi --session {id}。",
+            "ja": "agent/sessions/--<path>--/<ts>_<uuid>.jsonl。id/parentId で分岐し、内訳付き Usage.cost がコスト設計の基準。再開は pi --session {id}。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Cursor has no CLI resume command. Always resolve paths as: official env var → default home → local dev directory fallback.",
+        "zh": "Cursor 无 CLI 恢复命令。路径解析统一按「官方环境变量 → 默认 home → 本地开发目录」回退。",
+        "ja": "Cursor には CLI 再開コマンドが無い。パス解決は常に「公式環境変数 → 既定ホーム → ローカル開発ディレクトリ」の順で行う。"
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "normalize-and-export",
+      "title": {
+        "en": "Normalize to Unified Export Schema",
+        "zh": "消息归一与统一导出流水线",
+        "ja": "統一スキーマへの正規化パイプライン"
+      },
+      "summary": {
+        "en": "Filter injected noise, backfill tool outputs into calls, and group assistant parts strictly across four ordered patterns.",
+        "zh": "过滤注入噪声、按调用 ID 回填工具输出，并用双锚点严格保序组装统一的 parts[] 导出结构。",
+        "ja": "注入ノイズの除外、ツール結果の呼び出し側への埋め戻し、4パターンの順序保証で統一形式へ変換する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "FILTER",
+            "zh": "过滤噪声",
+            "ja": "除外"
+          },
+          "title": {
+            "en": "Drop duplicate events and injected metadata",
+            "zh": "剥离重复事件与系统注入消息",
+            "ja": "重複イベントと注入メッセージを除外"
+          },
+          "detail": {
+            "en": "Drop Codex event_msg, role=developer, and <INSTRUCTIONS>/<environment_context> wrappers; drop Claude isMeta:true and TodoWrite; skip Kimi _checkpoint/_usage and SetTodoList.",
+            "zh": "Codex 滤掉 event_msg、role=developer 与 <INSTRUCTIONS>/<environment_context>；Claude 滤掉 isMeta:true 与 TodoWrite；Kimi 忽略 _checkpoint/_usage 与 SetTodoList。",
+            "ja": "Codex の event_msg・role=developer・環境ラッパー、Claude の isMeta:true・TodoWrite、Kimi の _checkpoint/_usage・SetTodoList を除外する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "PAIR",
+            "zh": "回填配对",
+            "ja": "結果紐付け"
+          },
+          "title": {
+            "en": "Merge tool results into calls & normalize names",
+            "zh": "按 ID 合并工具输出并统一工具名",
+            "ja": "ID でツール結果を統合し名前を統一"
+          },
+          "detail": {
+            "en": "Pair by call_id (Codex), tool_use.id ↔ tool_use_id (Claude), or tool_call_id (Kimi); map exec_command → bash and Kimi's 7 tool names; include MCP namespace in full tool name.",
+            "zh": "分别用 call_id、tool_use.id ↔ tool_use_id、tool_call_id 将 output 回填进 tool part；exec_command 映为 bash、映射 Kimi 7 个工具名，MCP 拼入 namespace。",
+            "ja": "call_id・tool_use_id・tool_call_id で出力を呼び出しへ統合。exec_command→bash や Kimi 7種を正規化し、MCP は namespace を付与する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "ORDER",
+            "zh": "保序分组",
+            "ja": "順序保証"
+          },
+          "title": {
+            "en": "Group assistant turns with two independent anchors",
+            "zh": "用双锚点严格组装 4 种 assistant 模式组",
+            "ja": "2つのアンカーで4種の assistant パターンを維持"
+          },
+          "detail": {
+            "en": "Only 4 valid patterns exist: thinking, thinking+text+tool, text+tool, and text. Track current group and latest text group separately so thinking-only blocks never absorb tools.",
+            "zh": "跨 Agent 只有 4 种合法模式：thinking / thinking+text+tool / text+tool / text；分离「当前分组」与「最近可挂 tool 的 text 分组」，防止 thinking-only 吸附工具。",
+            "ja": "有効パターンは thinking / thinking+text+tool / text+tool / text の4種のみ。現在グループと直近 text グループを分け、thinking 単独へのツール吸着を防ぐ。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "FALLBACK",
+            "zh": "容错兜底",
+            "ja": "欠損補完"
+          },
+          "title": {
+            "en": "Keep orphan tool outputs and backfill missing usage",
+            "zh": "保留孤立工具输出并标记估算成本",
+            "ja": "未紐付け出力の保持とコスト推定の明示"
+          },
+          "detail": {
+            "en": "Export unmatched results as fallback role=tool instead of dropping data; patch missing Kimi tokens from wire.jsonl or estimate via LiteLLM snapshot with cost_source: \"estimated\".",
+            "zh": "无法关联的 tool output 保留为 role=tool 不丢数据；Kimi 缺 token 时从 wire.jsonl 补齐，仍缺则按价格表估算并标记 cost_source: \"estimated\"。",
+            "ja": "紐付け不能な出力は role=tool で保持して欠落を防ぐ。Kimi のトークン欠損は wire.jsonl から補い、推定時は cost_source: \"estimated\" を付ける。"
+          },
+          "state": "fallback"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "streaming-large-files",
+      "title": {
+        "en": "Stream 100–400MB Sessions Without Stalls",
+        "zh": "大文件流式解析铁律",
+        "ja": "巨大ログの高速ストリーム解析"
+      },
+      "summary": {
+        "en": "Eliminate O(n²) batch copies, full rescans, and cache-bypass forks when ingesting huge session logs.",
+        "zh": "针对 100–400MB 会话日志，用逐行流式、append-only buffer 与增量聚合替代整读、展开复制和直读分叉。",
+        "ja": "全量読み込み・バッチごとの配列コピー・全件再集計・キャッシュ迂回を排し、巨大ログを安定処理する。"
+      },
+      "before": {
+        "label": {
+          "en": "Naive batch ingestion",
+          "zh": "朴素批处理写法",
+          "ja": "素朴な一括・バッチ処理"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "READ ALL",
+              "zh": "整文件读入",
+              "ja": "全量読込"
+            },
+            "text": {
+              "en": "Load entire 100–400MB JSONL files into memory before parsing.",
+              "zh": "把 100–400MB JSONL 整文件读进内存再统一解析。",
+              "ja": "100〜400MB の JSONL を丸ごとメモリへ読み込んでから解析する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "O(n²)",
+              "zh": "O(n²) 复制",
+              "ja": "O(n²) 複製"
+            },
+            "text": {
+              "en": "Spread-copy previous history on every worker batch update.",
+              "zh": "Worker 每推一批就 spread 复制全部历史记录。",
+              "ja": "ワーカーのバッチごとに過去配列をスプレッド複製して更新する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "RESCAN",
+              "zh": "全量重扫",
+              "ja": "全件再走査"
+            },
+            "text": {
+              "en": "Re-aggregate token and cost totals over all records on each batch.",
+              "zh": "每批更新都全量重扫所有消息来计算汇总统计。",
+              "ja": "バッチ受信のたびに全メッセージを走査して統計を再計算する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "DUAL PATH",
+              "zh": "直读分叉",
+              "ja": "分岐読込"
+            },
+            "text": {
+              "en": "Bypass SQLite cache and read raw source files whenever they change.",
+              "zh": "源文件一更新就绕过 SQLite 缓存直读原始文件。",
+              "ja": "元ファイル更新時に SQLite キャッシュを迂回して生ファイルを直読する。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Append-only streaming pipeline",
+          "zh": "流式增量 + 单一缓存链路",
+          "ja": "追記型ストリーム + 単一キャッシュ"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "STREAM",
+              "zh": "逐行流式",
+              "ja": "行単位処理"
+            },
+            "text": {
+              "en": "Stream line-by-line in a worker; never load full session files.",
+              "zh": "在 Worker 中逐行流式解析，绝不整读大文件。",
+              "ja": "ワーカーで1行ずつストリーム解析し、大ファイルを丸ごと読まない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "APPEND",
+              "zh": "只增不拷",
+              "ja": "追記バッファ"
+            },
+            "text": {
+              "en": "Push into an append-only buffer (stable reference) and drive UI with a version signal.",
+              "zh": "写入引用稳定的 append-only buffer，用版本号信号驱动 UI 更新。",
+              "ja": "参照一定の追記バッファへ積み、バージョン番号シグナルで UI を駆動する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "O(delta)",
+              "zh": "增量 O(delta)",
+              "ja": "増分 O(delta)"
+            },
+            "text": {
+              "en": "Accumulate aggregates in O(delta); reuse parser stats in O(1) when unfiltered.",
+              "zh": "派生聚合按 O(delta) 增量累积；无过滤条件时直接 O(1) 复用 parser 内部 stats。",
+              "ja": "集計は O(delta) で増分加算し、フィルタ無し時はパーサ内部 stats を O(1) で再利用する。"
+            }
+          },
+          {
+            "tag": {
+              "en": "1-WAY DB",
+              "zh": "读写分离",
+              "ja": "単一経路DB"
+            },
+            "text": {
+              "en": "Frontend reads SQLite cache only while a worker writes; benchmark on 50/150/300MB + high-count small files.",
+              "zh": "前台只读 SQLite 缓存、独立 Worker 写入，并用 50/150/300MB + 高记录数小文件做 benchmark。",
+              "ja": "UI は SQLite キャッシュ専用、書込みは独立ワーカーに一本化し、50/150/300MB と高件数小ファイルで計測する。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "session-parsing-pitfalls",
+      "title": {
+        "en": "Real-World Parsing & Cost Traps",
+        "zh": "会话解析与成本统计高频坑",
+        "ja": "解析・コスト集計の典型的な落とし穴"
+      },
+      "summary": {
+        "en": "Fix the four recurring bugs that corrupt message counts, tool display, and session cost totals.",
+        "zh": "定位并修复成本虚高、Kimi 消息翻倍、Codex 重复噪声与工具归属错位四类典型问题。",
+        "ja": "コスト乖離、Kimi の件数水増し、Codex 重複・出力ノイズ、ツール紐付け誤りを解消する。"
+      },
+      "cases": [
+        {
+          "code": "COST DRIFT",
+          "symptom": {
+            "en": "Computed session spend is noticeably off from actual billing",
+            "zh": "算出的会话 cost 明显过大或与账单对不上",
+            "ja": "算出したセッション費用が実績と大きく食い違う"
+          },
+          "cause": {
+            "en": "Cache write/read tokens were dropped, or model aliases like anthropic--claude-4.6-opus missed the price table.",
+            "zh": "漏算 cache_write / cache_read 成本，或未把 anthropic--claude-4.6-opus 等模型别名归一到价格表。",
+            "ja": "cache_write・cache_read の計上漏れ、または anthropic--claude-4.6-opus 等の別名が価格表に一致していない。"
+          },
+          "fix": {
+            "en": "Compute in + out + cache_write + cache_read, normalize aliases (claude-opus-4-6), use LiteLLM snapshot fallback with ?? 0, and expose cost_source: \"recorded\" | \"estimated\".",
+            "zh": "按四项含缓存公式累加，归一模型别名（如 claude-opus-4-6），用 LiteLLM 快照离线兜底、缺失按 ?? 0 容错，并透传 cost_source。",
+            "ja": "4項目のキャッシュ込み式で集計し別名を正規化。LiteLLM スナップショットと ?? 0 で補完し cost_source を UI へ渡す。"
+          }
+        },
+        {
+          "code": "KIMI 184→113",
+          "symptom": {
+            "en": "Kimi sessions explode from 113 real messages to 184 entries",
+            "zh": "Kimi 会话解析出 184 条消息，远多于真实的 113 条",
+            "ja": "Kimi セッションが実測 113 件ではなく 184 件に水増しされる"
+          },
+          "cause": {
+            "en": "Reading wire.jsonl as primary turns streaming intermediate chunks into separate messages.",
+            "zh": "以 wire.jsonl 为主数据源，把流式中间态事件扩散成了独立消息。",
+            "ja": "wire.jsonl を主ソースとして読み、ストリーム中間イベントを独立メッセージ化している。"
+          },
+          "fix": {
+            "en": "Parse context.jsonl as primary, default Kimi tool status to success, and read wire.jsonl only to backfill missing token usage.",
+            "zh": "必须以 context.jsonl 为主，Kimi 工具状态默认成功，仅在缺 token 时从 wire.jsonl 的 usage 补齐。",
+            "ja": "context.jsonl を主ソースとし、ツール状態は既定で成功、wire.jsonl は欠損 usage の補完のみに使う。"
+          }
+        },
+        {
+          "code": "CODEX DUP",
+          "symptom": {
+            "en": "Codex exports repeat turns and show raw shell metadata headers",
+            "zh": "Codex 导出出现重复正文，且 bash 输出夹带大量头部噪声",
+            "ja": "Codex 出力で発言が重複し、bash 結果にメタデータ行が混ざる"
+          },
+          "cause": {
+            "en": "Both response_item and UI event_msg were imported, and shell headers (Chunk ID, Wall time, Process exited, Original token count) were left raw.",
+            "zh": "同时摄入了 response_item 与重复的 event_msg，且未剥离 bash 输出的 Chunk ID / Wall time / Process exited / Original token count。",
+            "ja": "response_item と重複する event_msg を両方取り込み、bash 出力のヘッダ雑音も未除去のまま表示している。"
+          },
+          "fix": {
+            "en": "Deduplicate event_msg against response_item, strip bash header noise on display, and structure apply_patch into write_file / edit_file.",
+            "zh": "对 event_msg 去重，展示时剥离 bash 头部噪声，并将 apply_patch 结构化为 write_file / edit_file。",
+            "ja": "event_msg の重複を除き、表示時に bash ヘッダを削り、apply_patch は write_file / edit_file へ構造化する。"
+          }
+        },
+        {
+          "code": "TOOL ANCHOR",
+          "symptom": {
+            "en": "Tool calls attach to a thinking-only block instead of the preceding text",
+            "zh": "工具调用错误挂到纯 thinking 块上，打乱消息顺序",
+            "ja": "ツール呼び出しが thinking 単独ブロックに吸着してしまう"
+          },
+          "cause": {
+            "en": "Assistant grouping uses one pointer instead of separating the current group from the last tool-eligible text group.",
+            "zh": "合并 assistant 消息时只维护单一当前分组指针，未隔离 thinking-only 块。",
+            "ja": "assistant グループ化で現在グループとツール接続可能な text グループを1つのポインタで兼用している。"
+          },
+          "fix": {
+            "en": "Merge thinking first, then text, then attach consecutive tools upward to the latest text anchor until the next text arrives.",
+            "zh": "先并 thinking、再并 text、再将连续 tool 向上挂到最近 text 锚点，直到下一条 text 出现。",
+            "ja": "thinking 統合→text 統合の順で組み、連続ツールは直近の text アンカーへ次の text まで上方帰属させる。"
+          }
+        }
+      ]
+    }
+  ]
+}

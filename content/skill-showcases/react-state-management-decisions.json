@@ -1,0 +1,413 @@
+{
+  "sourceHash": "badc731900d0a94b",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "state-ownership-decision-tree",
+      "title": {
+        "en": "Place state by semantic ownership",
+        "zh": "按语义给状态找对归属",
+        "ja": "意味に応じて状態の置き場を決める"
+      },
+      "summary": {
+        "en": "Choose React Query, useRef, useMemo, Zustand, or the URL based on data source and lifecycle—never 'should we add Zustand?'.",
+        "zh": "不是「要不要上 Zustand」，而是按数据来源、共享范围和生命周期把每份状态放到正确归属。",
+        "ja": "Zustand を使うか否かではなく、データ源・共有範囲・寿命ごとに状態の正しい配置先を選ぶ。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "State semantics",
+        "zh": "状态语义",
+        "ja": "状態の性質"
+      },
+      "toLabel": {
+        "en": "Right home",
+        "zh": "正确归属",
+        "ja": "配置先"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Server data (fetch, cache, refresh, mutation invalidation)",
+            "zh": "服务端数据（获取、缓存、刷新、mutation 后失效）",
+            "ja": "サーバーデータ（取得・キャッシュ・更新・無効化）"
+          },
+          "target": {
+            "en": "React Query",
+            "zh": "React Query",
+            "ja": "React Query"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Owns the full server-data lifecycle; never mirror server lists into Zustand or two sources of truth will drift.",
+            "zh": "管理服务端数据全生命周期；不要再塞进 Zustand，否则双份真源必然漂移。",
+            "ja": "サーバーデータの寿命を一元管理。Zustand へ複製すると二重管理で必ずズレる。"
+          }
+        },
+        {
+          "when": {
+            "en": "DOM refs, timers, AbortController, transient gestures",
+            "zh": "DOM 引用、定时器句柄、AbortController、瞬时交互标记",
+            "ja": "DOM 参照・タイマー・AbortController・一時的操作値"
+          },
+          "target": {
+            "en": "useRef",
+            "zh": "useRef",
+            "ja": "useRef"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Leave in place—imperative handles and transient interaction values do not belong in a global store.",
+            "zh": "保持不动；非渲染句柄和瞬时标记不需要放进 store 触发订阅。",
+            "ja": "そのまま useRef に残す。再描画不要なハンドルや中間値はストアに入れない。"
+          }
+        },
+        {
+          "when": {
+            "en": "Single-component view-derived calculations",
+            "zh": "单组件视图派生计算",
+            "ja": "単一コンポーネント内の派生計算"
+          },
+          "target": {
+            "en": "useMemo",
+            "zh": "useMemo",
+            "ja": "useMemo"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Keep per-item transforms and markdown components local to the view layer to avoid global invalidation overhead.",
+            "zh": "强依赖单条消息 props 的内容转换留在视图层，避免全局缓存失效复杂度。",
+            "ja": "単一 props 依存の整形や Markdown 部品化はビュー層に残し、無効化コストを避ける。"
+          }
+        },
+        {
+          "when": {
+            "en": "Cross-component UI state outliving one instance (+ persist)",
+            "zh": "跨组件共享且生命周期长于单组件的 UI 状态（可持久化）",
+            "ja": "複数部品で共有し寿命が長い UI 状態（永続化含む）"
+          },
+          "target": {
+            "en": "Zustand",
+            "zh": "Zustand",
+            "ja": "Zustand"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Use for nav collapse, sidebars, drawers, modals, filters, lightweight preferences, and persist-backed drafts.",
+            "zh": "只放客户端 UI 状态：导航折叠、侧栏、抽屉、modal、筛选条件、轻量偏好或草稿态。",
+            "ja": "サイドバー開閉、ドロワー、モーダル、絞り込み、軽い設定、永続化ドラフト向け。"
+          }
+        },
+        {
+          "when": {
+            "en": "Navigation state and menu selection",
+            "zh": "导航状态与菜单点击",
+            "ja": "ナビゲーション状態・メニュー選択"
+          },
+          "target": {
+            "en": "URL Router",
+            "zh": "路由 URL",
+            "ja": "URL ルーター"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Menu clicks should update the URL so refresh, history, and deep links stay in sync.",
+            "zh": "菜单点击应体现为 URL 变更，保持刷新、历史导航与链接分享一致。",
+            "ja": "メニュー操作は URL 変更として表し、リロードや履歴・共有リンクと整合させる。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Never migrate hooks just 'to standardize on one store'—that turns an implementation tool into the goal.",
+        "zh": "不要为了「统一用 store」而替换——那是把实现手段当成了目标。",
+        "ja": "「ストアへ統一するため」だけの置換は禁物。手段を目的化しない。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "useref-semantic-audit",
+      "title": {
+        "en": "34 useRefs audited: only 1 migrates",
+        "zh": "34 处 useRef 只迁 1 处",
+        "ja": "34箇所の useRef：移行は1箇所だけ"
+      },
+      "summary": {
+        "en": "Classify every useRef by semantics first—almost all refs should stay untouched, with only shared business-state refs migrating.",
+        "zh": "先按语义给 useRef 分类再决定去留：绝大多数 ref 都该原地保留，只有共享业务状态型才值得迁进 store。",
+        "ja": "移行前に全 useRef を意味で分類する。大半はそのまま残し、共有業務状態を持つものだけを移す。"
+      },
+      "before": {
+        "label": {
+          "en": "Stay in useRef (33 / 34)",
+          "zh": "保持 useRef（33 / 34）",
+          "ja": "useRef を維持（33 / 34）"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "DOM",
+              "zh": "DOM",
+              "ja": "DOM"
+            },
+            "text": {
+              "en": "Element references for focus, scroll, or layout measurement.",
+              "zh": "DOM 元素引用（焦点、滚动、测量等）。",
+              "ja": "フォーカス・スクロール・計測用の DOM 要素参照。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Timer",
+              "zh": "句柄",
+              "ja": "ハンドル"
+            },
+            "text": {
+              "en": "Timer and animation frame handles.",
+              "zh": "定时器与动画句柄。",
+              "ja": "タイマーやアニメーションフレームのハンドル。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Request",
+              "zh": "请求控制",
+              "ja": "通信制御"
+            },
+            "text": {
+              "en": "AbortController handles and in-flight concurrency flags.",
+              "zh": "请求控制（AbortController）与并发标记。",
+              "ja": "AbortController や並列実行フラグ。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Transient",
+              "zh": "瞬时态",
+              "ja": "一時状態"
+            },
+            "text": {
+              "en": "Transient interaction state such as mid-drag values.",
+              "zh": "交互瞬时态（拖拽中间值等）。",
+              "ja": "ドラッグ中間値などの一時的な操作状態。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Sentinel",
+              "zh": "哨兵位",
+              "ja": "初期化"
+            },
+            "text": {
+              "en": "Initialization sentinels (initializedRef)—keep unless the store already holds an equivalent flag.",
+              "zh": "初始化哨兵位（initializedRef 等）；通常保持，仅当 store 已有等价标记时改读 store。",
+              "ja": "初期化フラグ（initializedRef 等）。通常は維持し、ストアに同等フラグがある時だけ置き換える。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Migrate to store (1 / 34)",
+          "zh": "唯一迁移候选（1 / 34）",
+          "ja": "ストア移行対象（1 / 34）"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Shared state",
+              "zh": "共享业务态",
+              "ja": "共有業務状態"
+            },
+            "text": {
+              "en": "Shared business-state refs read or coordinated across multiple components—the only true migration candidate.",
+              "zh": "共享业务状态型 ref：跨组件读写或协同的业务状态，是唯一值得迁移的候选。",
+              "ja": "複数コンポーネント間で参照・協調される共有業務状態型の ref のみが本来の移行候補。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Dedupe",
+              "zh": "消除重复",
+              "ja": "重複解消"
+            },
+            "text": {
+              "en": "If an initialization sentinel duplicates a flag already tracked in the store, drop the ref and read the store directly.",
+              "zh": "仅当初始化哨兵位与 store 已有字段重复时，才移除冗余 ref 改读 store。",
+              "ja": "ストア側に同等の初期化フラグが既にある場合のみ、冗長な ref を削ってストア参照へ統一する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Real codebase audit: 34 useRef sites reviewed, 33 stayed in useRef, only 1 migrated.",
+          "zh": "真实代码库实测：34 处 useRef 中只有 1 处值得迁移，其余 33 处原地保留更稳妥。",
+          "ja": "実コード監査の結果：34箇所の useRef のうち移行すべきは1箇所だけだった。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "store-misuse-traps",
+      "title": {
+        "en": "Three costly Zustand anti-patterns",
+        "zh": "三个越改越糟的 store 误用",
+        "ja": "悪化を招く3つのストア誤用"
+      },
+      "summary": {
+        "en": "Prevent re-render amplification, drifting dual caches, and empty database records caused by misplacing state in Zustand or the DB.",
+        "zh": "避免把视图层 useMemo、React Query 列表或未发送草稿放错位置，防止重渲染放大、双真源漂移与脏数据入库。",
+        "ja": "ビュー層 useMemo・サーバー一覧・未送信ドラフトの誤配置を防ぎ、再描画増とデータ不整合を止める。"
+      },
+      "cases": [
+        {
+          "code": "useMemo -> store",
+          "symptom": {
+            "en": "Moving useMemo derivations into Zustand makes streaming UIs re-render more often",
+            "zh": "把 useMemo 派生结果塞进 Zustand 后，流式更新反而触发更多订阅重渲染",
+            "ja": "useMemo の派生結果を Zustand へ移したらストリーム中の再描画がかえって増えた"
+          },
+          "cause": {
+            "en": "Zustand solves sharing and subscription, not recomputation; pushing per-message prop transforms into global state adds sync and cache-invalidation bugs.",
+            "zh": "Zustand 解决共享与订阅而非自动优化重算；强依赖单条 props 的派生进全局 store 只会增加失效同步复杂度。",
+            "ja": "Zustand は共有・購読用であり再計算最適化ではない。個別 props 依存の派生を載せると無効化漏れを招く。"
+          },
+          "fix": {
+            "en": "Split components and extract pure helpers first; cache only cross-component, session-scoped indexes (like citation maps) in the store.",
+            "zh": "优先组件拆分 + 纯函数抽离，其次仅把跨组件复用、长于单组件的会话级索引放进 store。",
+            "ja": "まずコンポーネント分割と純関数抽出を優先し、ストアには複数箇所で使うセッション単位の索引のみ置く。"
+          }
+        },
+        {
+          "code": "RQ + Zustand",
+          "symptom": {
+            "en": "Fetched list items drift out of sync between Zustand and React Query",
+            "zh": "服务端列表在 Zustand 与 React Query 之间频繁不同步",
+            "ja": "サーバー取得一覧が Zustand と React Query の間で食い違う"
+          },
+          "cause": {
+            "en": "Mirroring server lists into Zustand overlaps with React Query's cache and creates two competing sources of truth.",
+            "zh": "与 React Query 缓存职责重叠，双份真源在刷新或 mutation 失效后必然漂移。",
+            "ja": "React Query のキャッシュと責務が重複し、再取得やミューテーション後に二重の真実がズレる。"
+          },
+          "fix": {
+            "en": "Keep all server data exclusively in React Query; limit Zustand to client UI state (sidebars, drawers, modals, filters, preferences).",
+            "zh": "服务端数据全权交给 React Query；Zustand 只放侧栏、抽屉、modal、筛选条件与轻量用户偏好。",
+            "ja": "サーバーデータは React Query に一本化し、Zustand はサイドバー・モーダル・絞り込み等の UI 状態に限定する。"
+          }
+        },
+        {
+          "code": "Draft in DB",
+          "symptom": {
+            "en": "Clicking 'New' inserts empty records into the primary database before anything is sent",
+            "zh": "点「新建」就立即建库，在主数据库中留下大量未发送空记录",
+            "ja": "「新規作成」を押すたびに未送信の空レコードが本DBに溜まる"
+          },
+          "cause": {
+            "en": "Unsent drafts were persisted as backend entities instead of client-side singleton state.",
+            "zh": "把未提交草稿当作正式数据库实体，而非客户端单例草稿态管理。",
+            "ja": "送信前の下書きをローカル単一状態ではなく本DBのエンティティとして作成している。"
+          },
+          "fix": {
+            "en": "Back a singleton draft with zustand + persist (localStorage), persist only required fields (e.g., input text), and create the DB entity on send.",
+            "zh": "用 zustand + persist（localStorage）维护全局单例草稿，只持久化输入文本等必要字段，发送时才建正式实体。",
+            "ja": "zustand + persist（localStorage）で入力文など必要項目だけの単一下書きを保持し、送信時に本レコードを作る。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "progressive-migration-loop",
+      "title": {
+        "en": "Progressive, verified state migration",
+        "zh": "按单一真源渐进迁移核对",
+        "ja": "単一ソース化を段階的に移行・検証"
+      },
+      "summary": {
+        "en": "Converge one state slice per batch instead of big-bang rewrites, and regularly verify migration docs against live code.",
+        "zh": "拒绝大爆炸重构：按模块分批收敛单一来源，用轻量 store 解耦强交互，并定期核对文档与代码现状。",
+        "ja": "一括書き換えを避け、モジュール単位で単一ソース化を進めながら設計文書と実コードを定期照合する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "1. Scope",
+            "zh": "1. 收敛",
+            "ja": "1. 集約"
+          },
+          "title": {
+            "en": "Converge one state slice to a single source per batch",
+            "zh": "每批只把一个状态收敛为单一来源",
+            "ja": "1バッチで1状態を単一ソースへ集約"
+          },
+          "detail": {
+            "en": "Advance module by module around one concrete owner (e.g., converging activeConversationId into a runtime store) rather than doing a big-bang rewrite.",
+            "zh": "围绕具体字段分模块推进（如把 activeConversationId 收敛进 runtime store），不做大爆炸式迁移。",
+            "ja": "activeConversationId を runtime store へ集約するなど、モジュール単位で段階的に進める。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "2. Split",
+            "zh": "2. 解耦",
+            "ja": "2. 分離"
+          },
+          "title": {
+            "en": "Swap deep prop drilling for a lean store + pure views",
+            "zh": "用极轻量 store + 纯展示组件取代深层透传",
+            "ja": "軽量ストア＋純表示部品でバケツリレー解消"
+          },
+          "detail": {
+            "en": "For heavy multi-component interactions like drag-and-drop sorting, replace deep prop drilling or Context with a minimal store and split out pure display components.",
+            "zh": "拖拽排序、多组件通信等复杂强交互用极轻量 store 取代深层 prop drilling / Context，配合纯展示组件二次分离。",
+            "ja": "ドラッグ並び替え等の密な連携は軽量ストアに置き換え、純粋な表示コンポーネントを切り出す。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "3. Draft",
+            "zh": "3. 草稿",
+            "ja": "3. 下書き"
+          },
+          "title": {
+            "en": "Restore singleton drafts via persist without over-engineering",
+            "zh": "用 persist 恢复单例草稿，多标签页先按最后写入生效",
+            "ja": "persist で単一下書きを復元し、競合は後勝ちで割り切る"
+          },
+          "detail": {
+            "en": "Re-triggering 'New' returns to the same localStorage draft with content intact; keep multi-tab conflict handling simple (last-write-wins) first.",
+            "zh": "重复触发新建回到同一草稿并恢复内容；只存必要字段，多标签页冲突可先按「最后写入生效」不额外处理。",
+            "ja": "新規作成の再クリックで同じ localStorage 下書きを復元。複数タブ競合はまず後勝ちに留める。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Audit",
+            "zh": "4. 核对",
+            "ja": "4. 照合"
+          },
+          "title": {
+            "en": "Audit migration docs against live code",
+            "zh": "分模块核对「文档声称 vs 代码现状」",
+            "ja": "移行ドキュメントと実コードを定期照合"
+          },
+          "detail": {
+            "en": "Track migration progress in a doc and periodically dispatch module-level checks to compare documented ownership against actual code so they never drift.",
+            "zh": "用文档跟踪迁移进度，定期用子代理分模块核对文档声称与代码现状，防止文档与实现脱节。",
+            "ja": "進捗を文書で管理し、サブエージェント等で定期的に実コードと突き合わせて乖離を防ぐ。"
+          },
+          "state": "gate"
+        }
+      ],
+      "loopLabel": {
+        "en": "Repeat per module until every state slice has one verified owner",
+        "zh": "按模块逐批循环，直到每份状态都有唯一且核实过的归属",
+        "ja": "各状態の所有者が1つに定まるまでモジュールごとに反復"
+      }
+    }
+  ]
+}

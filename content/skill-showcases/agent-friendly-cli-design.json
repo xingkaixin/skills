@@ -1,0 +1,344 @@
+{
+  "sourceHash": "3e5140fc56238a20",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "two-layer-surface",
+      "title": {
+        "en": "Split Resources and Commands",
+        "zh": "资源与命令两层拆分",
+        "ja": "リソース層とコマンド層の分離"
+      },
+      "summary": {
+        "en": "Prevent --help explosion by routing CRUD to /resource paths and reserving top-level commands for non-CRUD intents.",
+        "zh": "用 /资源路径 承接长尾 CRUD、命令层承接高层意图，避免 --help 膨胀与猜测命令名。",
+        "ja": "CRUD を /resource 層へ、複合意図をコマンド層へ分け、--help 肥大化とコマンド名の推測を防ぐ。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Operation intent",
+        "zh": "操作意图",
+        "ja": "操作の意図"
+      },
+      "toLabel": {
+        "en": "CLI surface",
+        "zh": "落点层级",
+        "ja": "配置レイヤー"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Long-tail resource CRUD",
+            "zh": "长尾资源 CRUD",
+            "ja": "ロングテールなリソース CRUD"
+          },
+          "target": {
+            "en": "/path + 5 verbs",
+            "zh": "/path + 五动词",
+            "ja": "/path + 5動詞"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Address resources with a leading / and one closed verb set (list, get, create, update, delete), separating key=value data from --flag behavior (e.g. cli /issues/42 update state=closed).",
+            "zh": "用 / 前缀定位资源、动词收敛到 list/get/create/update/delete，key=value 传资源参数、--flag 控 CLI 行为（如 cli /issues/42 update state=closed）。",
+            "ja": "先頭 / でリソースを指定し、動詞を list/get/create/update/delete に統一。リソース引数は key=value、CLI 制御は --flag で分ける。"
+          }
+        },
+        {
+          "when": {
+            "en": "Existing REST API coverage",
+            "zh": "已有 REST API 透传",
+            "ja": "既存 REST API の網羅"
+          },
+          "target": {
+            "en": "API passthrough",
+            "zh": "API 透传入口",
+            "ja": "API パススルー"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Expose one passthrough entry like gh api so endpoints such as DELETE /repos/{owner}/{repo}/issues/comments/{id} map 1:1 without hand-writing wrapper commands.",
+            "zh": "提供类似 gh api 的透传入口，让 DELETE /repos/{owner}/{repo}/issues/comments/{id} 直接一一对应，无需为长尾接口手写命令。",
+            "ja": "gh api のような透過口を1つ用意し、REST エンドポイントをそのまま 1:1 呼び出し可能にして個別コマンドの手書きを省く。"
+          }
+        },
+        {
+          "when": {
+            "en": "Cross-cutting or stateful workflows",
+            "zh": "跨资源或工作区意图",
+            "ja": "横断的・状態変更のワークフロー"
+          },
+          "target": {
+            "en": "Command layer",
+            "zh": "Command 层",
+            "ja": "コマンド層"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Keep intents that do not map cleanly to CRUD without a / prefix: login, clone, checkout, merge --squash, and status.",
+            "zh": "无 / 前缀保留无法自然 CRUD 化的高层意图：login、clone、checkout、merge --squash 与 status。",
+            "ja": "CRUD に馴染まない意図（login・clone・checkout・merge --squash・status）は / なしのコマンド層に残す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Inherently visual interaction",
+            "zh": "天然适合网页的交互",
+            "ja": "ブラウザ操作が自然な場面"
+          },
+          "target": {
+            "en": "--web fallback",
+            "zh": "--web 回退",
+            "ja": "--web フォールバック"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Hand off flows better suited to a browser instead of forcing awkward interactive UI into the terminal.",
+            "zh": "不假装用 CLI 覆盖所有交互，需要复杂视觉确认的流程直接交由 --web 打开。",
+            "ja": "端末で無理に複雑な対話 UI を再現せず、Web が適した操作は --web へ逃がす。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "The leading / removes ambiguity between commands and resources, so learning one resource teaches the agent every resource.",
+        "zh": "/ 前缀消除 issues list 到底是命令还是资源的歧义；Agent 学会一个资源就能推断其余所有资源。",
+        "ja": "先頭 / によりコマンドとリソースの曖昧さが消え、エージェントは1つのリソースを覚えれば他も類推できる。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "semantic-default-output",
+      "title": {
+        "en": "Semantic Default, Trimmed JSON",
+        "zh": "默认语义，按需裁剪 JSON",
+        "ja": "既定は意味出力、必要時のみ JSON 抽出"
+      },
+      "summary": {
+        "en": "Keep default output concise and LLM-readable, and filter JSON fields before they enter the agent's context window.",
+        "zh": "默认返回精炼语义文本，串联时用 --json 与 --jq 在进入 context 前完成裁剪，成功结果带回可用 ID/URL。",
+        "ja": "既定出力は読みやすい意味形式にし、連携時のみ --json と --jq でコンテキスト投入前に必要項目へ絞る。"
+      },
+      "before": {
+        "label": {
+          "en": "Raw dump or emoji-only",
+          "zh": "整坨 JSON 或只打 emoji",
+          "ja": "生 JSON 全出力・絵文字のみ"
+        },
+        "format": "code",
+        "meta": "stdout",
+        "content": {
+          "en": "# Unfiltered JSON bloats context\ncli get-issue 42\n# {\"id\":42,\"node_id\":\"...\",\"body\":\"...\", ...}\n\n# Success hides the ID/URL needed next\ncli create-issue \"Fix login\"\n# ✅ Done!",
+          "zh": "# 整坨无关字段直接污染推理\ncli get-issue 42\n# {\"id\":42,\"node_id\":\"...\",\"body\":\"...\", ...}\n\n# 成功只回 emoji，后续拿不到 ID/URL\ncli create-issue \"Fix login\"\n# ✅ Done!",
+          "ja": "# 無関係な項目がコンテキストを圧迫\ncli get-issue 42\n# {\"id\":42,\"node_id\":\"...\",\"body\":\"...\", ...}\n\n# 成功時に次の操作用 ID/URL が返らない\ncli create-issue \"Fix login\"\n# ✅ Done!"
+        },
+        "highlight": "✅ Done!",
+        "note": {
+          "en": "Machine-readable dumps waste tokens, while emoji-only messages force extra lookups.",
+          "zh": "无关 JSON 字段白耗 token，仅输出 emoji 又迫使 Agent 额外查 ID。",
+          "ja": "冗長な JSON はトークンを浪費し、絵文字だけの成功通知は再取得を強いる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Semantic default + pre-context jq",
+          "zh": "语义默认 + --json/--jq 裁剪",
+          "ja": "意味出力 + コンテキスト前抽出"
+        },
+        "format": "code",
+        "meta": "bash",
+        "content": {
+          "en": "# Default: semantic key-value for LLM reading\ncli /issues/42 get\n# Issue #42: Fix login bug\n# State: open  Author: alice  Labels: bug, auth\n\n# Piping: trim fields before entering context\ncli /issues/42 get --json --jq '.title'",
+          "zh": "# 默认：语义化 key-value，LLM 直接读懂\ncli /issues/42 get\n# Issue #42: Fix login bug\n# State: open  Author: alice  Labels: bug, auth\n\n# 串联：在进 context 前裁剪出必要字段\ncli /issues/42 get --json --jq '.title'",
+          "ja": "# 既定：LLM が直読しやすい意味形式\ncli /issues/42 get\n# Issue #42: Fix login bug\n# State: open  Author: alice  Labels: bug, auth\n\n# 連携：コンテキスト投入前に必要値だけ抽出\ncli /issues/42 get --json --jq '.title'"
+        },
+        "highlight": "--json --jq '.title'",
+        "note": {
+          "en": "Return usable IDs and URLs on mutations; keep JSON opt-in for piping and exact extraction.",
+          "zh": "变更成功时返回可用 ID/URL；JSON 留给串联与精确抽取，不当默认界面。",
+          "ja": "変更成功時は ID や URL を返し、JSON はパイプ連携と厳密抽出のオプトインに留める。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "safe-noninteractive-loop",
+      "title": {
+        "en": "Progressive Discovery & Safe Execution",
+        "zh": "渐进发现与安全非交互执行",
+        "ja": "段階的発見と安全な非対話実行"
+      },
+      "summary": {
+        "en": "Let agents discover flags on demand, preview destructive plans, and retry idempotently without stalling on prompts.",
+        "zh": "按需展开带示例的 --help，破坏性变更先 --dry-run 预演，再以非交互与幂等方式稳定执行。",
+        "ja": "例付き --help で段階的に把握し、破壊的操作は --dry-run で確認してから非対話・冪等に実行させる。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "DISCOVER",
+            "zh": "渐进发现",
+            "ja": "段階探索"
+          },
+          "title": {
+            "en": "Explore subcommands with example-rich --help",
+            "zh": "从 cli → 子命令 --help 匹配具体示例",
+            "ja": "例示付き --help で必要分だけ把握"
+          },
+          "detail": {
+            "en": "Avoid dumping full docs up front; give every subcommand concrete examples like cli deploy --env staging --tag v1.2.3 for fast pattern matching.",
+            "zh": "首屏不倾倒全部文档；每个子命令配具体调用示例（如 cli deploy --env staging --tag v1.2.3），让 Agent 靠模式匹配快速上手。",
+            "ja": "全仕様を一括出力せず、cli deploy --env staging --tag v1.2.3 のような具体例を各 --help に載せる。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "DRY-RUN",
+            "zh": "预演门禁",
+            "ja": "事前検証"
+          },
+          "title": {
+            "en": "Preview destructive plans before executing",
+            "zh": "破坏性操作先走 --dry-run 验证计划",
+            "ja": "破壊的操作は --dry-run で計画を確認"
+          },
+          "detail": {
+            "en": "Keep the safe path as default and validate irreversible operations with --dry-run before running for real.",
+            "zh": "把安全路径设为默认，不可逆操作先用 --dry-run 输出执行计划，确认无误再实跑。",
+            "ja": "安全な既定動作を保ち、取り消せない処理は実実行前に --dry-run で計画を検証できるようにする。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "EXECUTE",
+            "zh": "非交互",
+            "ja": "非対話"
+          },
+          "title": {
+            "en": "Drive via flags, stdin, --yes, and idempotent retries",
+            "zh": "全参数走 flag/stdin，支持 --yes 与幂等重试",
+            "ja": "flag・stdin・--yes で実行し再試行を冪等化"
+          },
+          "detail": {
+            "en": "Honor PROMPT_DISABLED=1 and --yes/--force to bypass confirmations; repeated deploy returns already deployed, no-op without duplicate side effects.",
+            "zh": "支持 PROMPT_DISABLED=1 与 --yes/--force 跳过确认，接受管道 stdin；重复 deploy 返回 already deployed, no-op。",
+            "ja": "PROMPT_DISABLED=1 と --yes/--force で確認を回避し、標準入力にも対応。再実行時は already deployed, no-op を返す。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "RECOVER",
+            "zh": "失败自纠",
+            "ja": "自己修正"
+          },
+          "title": {
+            "en": "Fail fast with exact syntax and discovery hint",
+            "zh": "缺参立刻报错并给出修正命令与查询入口",
+            "ja": "欠落時は即時失敗し修正コマンドと取得元を提示"
+          },
+          "detail": {
+            "en": "Print the failing rule, exact invocation (cli deploy --env staging --tag <image-tag>), and how to fetch valid values (cli build list --output tags).",
+            "zh": "立即退出并输出正确调用（cli deploy --env staging --tag <image-tag>）和查值命令（cli build list --output tags）。",
+            "ja": "正しい呼び出し例と候補取得コマンド（cli build list --output tags）を返してエージェントの自己修正を促す。"
+          },
+          "state": "fallback"
+        }
+      ],
+      "loopLabel": {
+        "en": "Self-correct on actionable error and retry safely",
+        "zh": "根据可操作报错自我修正后安全重试",
+        "ja": "具体的なエラー指針で自己修正し安全に再試行"
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "agent-blocking-pitfalls",
+      "title": {
+        "en": "Agent-Blocking CLI Failure Modes",
+        "zh": "常见 CLI 阻塞缺陷",
+        "ja": "エージェントを止める CLI の罠"
+      },
+      "summary": {
+        "en": "Replace interactive stalls, opaque errors, and inconsistent flags with predictable, non-interactive contracts.",
+        "zh": "对照排查交互卡死、无效报错、重试副作用与 flag 漂移四类高频问题。",
+        "ja": "対話プロンプトの停止、曖昧なエラー、再試行の重複実行、フラグ不整合を解消する。"
+      },
+      "cases": [
+        {
+          "code": "TTY HANG",
+          "symptom": {
+            "en": "Command stalls mid-run at ? Which environment? (arrow keys)",
+            "zh": "执行中途弹出 ? Which environment? (arrow keys) 导致卡死",
+            "ja": "実行途中に ? Which environment? (arrow keys) で停止する"
+          },
+          "cause": {
+            "en": "Missing arguments drop into an interactive TUI prompt that an agent cannot drive with arrow keys.",
+            "zh": "缺参默认进入方向键交互模式，且缺少禁用提示的开关。",
+            "ja": "引数不足時に方向キーが必要な対話 TUI へ自動で入ってしまう。"
+          },
+          "fix": {
+            "en": "Make every input passable via flags or stdin, support PROMPT_DISABLED=1, and fail fast when non-interactive.",
+            "zh": "所有输入支持 flag 与 stdin，提供 PROMPT_DISABLED=1，非交互模式下缺参立刻报错。",
+            "ja": "全入力をフラグと標準入力で受け付け、PROMPT_DISABLED=1 対応かつ非対話時は即時失敗にする。"
+          }
+        },
+        {
+          "code": "VAGUE ERR",
+          "symptom": {
+            "en": "Stderr only prints invalid arguments and the agent guesses blindly",
+            "zh": "报错只说「参数错误」，Agent 只能反复盲猜",
+            "ja": "「引数エラー」とだけ出てエージェントが試行錯誤を繰り返す"
+          },
+          "cause": {
+            "en": "Error text omits the required flag template and where to look up valid argument values.",
+            "zh": "错误信息缺少正确调用格式，也没说明缺失值从哪条命令查。",
+            "ja": "正しい構文テンプレートと、有効な値の取得コマンドがエラーに含まれていない。"
+          },
+          "fix": {
+            "en": "Return exact error + invocation + value lookup: Error: No image tag specified. / cli deploy --env staging --tag <image-tag> / cli build list --output tags.",
+            "zh": "直接给出错因、正确调用（cli deploy --env staging --tag <image-tag>）和查值命令（cli build list --output tags）。",
+            "ja": "不足項目、正しい構文（cli deploy --env staging --tag <image-tag>）、候補取得（cli build list --output tags）を併記する。"
+          }
+        },
+        {
+          "code": "RETRY DUP",
+          "symptom": {
+            "en": "Agent retries trigger duplicate deploys or hang at are you sure?",
+            "zh": "Agent 重试造成重复部署，或卡在 are you sure? 确认提示",
+            "ja": "再試行で二重デプロイが起きる、または are you sure? で止まる"
+          },
+          "cause": {
+            "en": "Mutating commands lack idempotency and provide no flag to skip confirmation prompts.",
+            "zh": "写操作未做幂等检查，且无法通过 flag 绕过二次确认。",
+            "ja": "更新系コマンドが冪等でなく、確認プロンプトを飛ばすフラグも無い。"
+          },
+          "fix": {
+            "en": "Make retries return already deployed, no-op, keep safe defaults, and expose --dry-run plus --yes / --force.",
+            "zh": "重复执行返回 already deployed, no-op，默认走安全路径并提供 --dry-run 与 --yes/--force。",
+            "ja": "再実行を already deployed, no-op にして冪等化し、--dry-run と --yes / --force を備える。"
+          }
+        },
+        {
+          "code": "FLAG DRIFT",
+          "symptom": {
+            "en": "Agent passes wrong flag names or positional order across sibling subcommands",
+            "zh": "跨子命令时 Agent 频繁传错 flag 名称或位置参数顺序",
+            "ja": "サブコマンド間でフラグ名や位置引数の順序を誤る"
+          },
+          "cause": {
+            "en": "Each subcommand invents its own conventions instead of reusing a predictable schema and shared flags.",
+            "zh": "同一概念在不同命令里 flag 命名不一，且依赖奇怪顺序的位置参数。",
+            "ja": "コマンドごとに独自規約と位置引数順を作り、共通パターンを再利用していない。"
+          },
+          "fix": {
+            "en": "Reuse consistent flags (--repo, --json, --jq) and one uniform resource/verb grammar everywhere.",
+            "zh": "跨命令统一复用 --repo、--json、--jq 等 flag 语义，保持可推断的一致结构。",
+            "ja": "--repo・--json・--jq などの意味を全コマンドで統一し、推測可能な構造を徹底する。"
+          }
+        }
+      ]
+    }
+  ]
+}

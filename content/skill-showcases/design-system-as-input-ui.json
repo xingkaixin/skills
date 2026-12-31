@@ -1,0 +1,318 @@
+{
+  "sourceHash": "c7581cbca8a7941e",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "vibe-brief-vs-token-contract",
+      "title": {
+        "en": "Brief with tokens, not vibes",
+        "zh": "用具体契约，不用模糊感觉",
+        "ja": "曖昧な指示をトークン契約へ"
+      },
+      "summary": {
+        "en": "Replace vague vibe prompts with concrete colors, typography, density, components, and state rules so every screen pulls from one source of truth.",
+        "zh": "用明确色值、字体、密度、组件清单和状态规则替代泛泛描述，让每屏引用同一份 source of truth。",
+        "ja": "曖昧な一言の代わりに配色・書体・密度・部品・状態規則を明示し、全画面の基準を揃える。"
+      },
+      "before": {
+        "label": {
+          "en": "Vibe prompt",
+          "zh": "模糊描述",
+          "ja": "曖昧な指示"
+        },
+        "format": "prose",
+        "content": {
+          "en": "Build a dashboard for AI. Keep it clean and modern with nice cards, blue buttons, and good spacing across all 10 screens.",
+          "zh": "做一个 AI 仪表盘。风格干净现代，配好看的卡片、蓝色按钮和舒服的间距，一共做 10 屏。",
+          "ja": "AI 向けダッシュボードを作って。きれいなカード、青いボタン、ちょうどよい余白で10画面モダンにまとめて。"
+        },
+        "highlight": {
+          "en": "a dashboard for AI",
+          "zh": "做一个 AI 仪表盘",
+          "ja": "AI 向けダッシュボード"
+        },
+        "note": {
+          "en": "Each screen starts from scratch—ten screens invent ten blues, ten radii, and ten spacing scales.",
+          "zh": "每屏从零重画：十屏发明出十种蓝色、圆角和间距，只是放在同一文件夹里的十张图。",
+          "ja": "画面ごとにゼロから描くため、10画面で別々の青・角丸・余白が生まれる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Design system contract",
+          "zh": "设计系统契约",
+          "ja": "デザインシステム契約"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Tokens",
+              "zh": "Tokens",
+              "ja": "Tokens"
+            },
+            "text": {
+              "en": "Deep navy surface + one high-contrast accent, Inter type scale, high density, fixed spacing and radii.",
+              "zh": "深海军蓝背景 + 单一高对比强调色、Inter 字号阶梯、高密度与固定圆角间距。",
+              "ja": "深いネイビー背景＋高コントラストのアクセント1色、Inter の文字尺度、高密度の余白・角丸。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Components",
+              "zh": "Components",
+              "ja": "Components"
+            },
+            "text": {
+              "en": "Only components the product needs: cards, data tables, tabs, status badges, KPI tiles with variants and states.",
+              "zh": "只列真实会用到的组件：卡片、数据表、标签页、状态徽章、KPI 瓷砖及其变体与状态。",
+              "ja": "実際に使う部品のみ定義：カード、データ表、タブ、状態バッジ、KPI タイルと各状態。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Guidelines",
+              "zh": "Guidelines",
+              "ja": "Guidelines"
+            },
+            "text": {
+              "en": "Composition rules: when to use drawer vs. modal, plus empty and loading state specs.",
+              "zh": "组合规则：何时用 drawer 还是 modal，以及空态和加载态的固定呈现。",
+              "ja": "組み合わせ規則：drawer と modal の使い分け、空状態・読み込み状態の仕様。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Change one rule to fix every screen—work shifts from restyling pixels to reviewing references.",
+          "zh": "改一次规则修全部屏幕；工作从逐屏调像素变成核对引用。",
+          "ja": "規則を1回直せば全画面に反映。作業はピクセル調整から参照レビューへ変わる。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "four-step-contract-pipeline",
+      "title": {
+        "en": "Four-step design-to-code pipeline",
+        "zh": "四步把系统锁进编码流程",
+        "ja": "一貫性を保つ4ステップ手順"
+      },
+      "summary": {
+        "en": "Build a concrete system once, attach it during screen generation, enforce stop-and-ask in code, and pin it as a project rule.",
+        "zh": "先用具体 brief 建系统，生成多屏时直接附加，带 stop-and-ask 交给编码 Agent，再设为项目常驻规则。",
+        "ja": "具体的な契約を一度作り、生成時に添付、実装では確認ルールを課し、常駐規則でドリフトを防ぐ。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "第 1 步",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Build from a concrete brief",
+            "zh": "从具体 brief 建立系统",
+            "ja": "具体的なブリーフで構築"
+          },
+          "detail": {
+            "en": "Spell out product scope, surface/accent colors, font, density, real components, and drawer/modal/empty/loading guidelines. Import existing systems from HTML or Figma SVG.",
+            "zh": "写清产品定位、色值、字体、密度、真实组件清单及空态/加载态规范；导入已有系统时优先用 HTML 或 Figma SVG。",
+            "ja": "製品概要・色・書体・密度・実部品・状態規則を明記。既存システムの取り込みは HTML か Figma SVG を使う。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "第 2 步",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Attach the system when generating screens",
+            "zh": "生成多屏时直接附加系统",
+            "ja": "システムを添付して複数画面を生成"
+          },
+          "detail": {
+            "en": "Generate all screens (overview, alerts, settings, billing, empty/first-run) against the attached pack so nav, cards, KPI tiles, and charts share one palette.",
+            "zh": "附加系统后生成全部目标屏（概览、告警、设置、账单、空态等），让导航、KPI 卡和图表共用同一套 token。",
+            "ja": "概要・アラート・設定・請求・初回空画面などを添付済みシステムで生成し、ナビや図表の配色を統一する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "防发明",
+            "ja": "確認関門"
+          },
+          "title": {
+            "en": "Hand off to Claude Code / Cursor with stop-and-ask",
+            "zh": "导出给编码 Agent 并启用 stop-and-ask",
+            "ja": "実装エージェントへ stop-and-ask 付きで渡す"
+          },
+          "detail": {
+            "en": "Export tokens, specs, guidelines, and assets. Restrict code to defined values only; if something is missing, stop and ask instead of inventing it.",
+            "zh": "导出整份 tokens、组件规格、指南与素材，限定只用已定义的值；系统未覆盖时停下询问，禁止私自发明。",
+            "ja": "トークン・部品仕様・指針を一式渡し、定義済みの値のみ使用させる。未定義なら捏造せず質問させる。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Rule",
+            "zh": "常驻",
+            "ja": "常駐"
+          },
+          "title": {
+            "en": "Pin a standing project rule",
+            "zh": "设为项目级常驻规则",
+            "ja": "プロジェクト常駐ルールに固定"
+          },
+          "detail": {
+            "en": "Require every new screen or component to check the design system before writing any color, spacing, or type value and flag uncovered cases.",
+            "zh": "要求每个新页面或组件在写任何颜色、间距、字号前先查系统，并主动标记系统未覆盖的需求。",
+            "ja": "新画面や部品ごとに色・余白・文字サイズを書く前にシステムを確認し、未定義箇所を報告させる。"
+          },
+          "state": "normal"
+        }
+      ],
+      "loopLabel": {
+        "en": "Check tokens on every task—skip one screen and it drifts back to guessing",
+        "zh": "每个任务都先查系统——跳过任何一屏就会漂回像素猜测",
+        "ja": "毎タスク必ず参照——1画面でも省くと推測に戻る"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "stop-and-ask-contract",
+      "title": {
+        "en": "Stop-and-ask prevents invented tokens",
+        "zh": "用 stop-and-ask 拦住发明色值",
+        "ja": "stop-and-ask で値の捏造を防止"
+      },
+      "summary": {
+        "en": "Flip the coding agent's default habit of filling gaps into flagging gaps before stray hex codes enter the codebase.",
+        "zh": "把编码 Agent「自动填补空白」的本能改成「停下标记空白」，从源头拦住一次性硬编码色值。",
+        "ja": "空白を推測で埋める癖を「立ち止まって確認する」挙動に変え、場当たり的な色や余白の混入を防ぐ。"
+      },
+      "before": {
+        "label": {
+          "en": "Screenshot handoff",
+          "zh": "截图式交接",
+          "ja": "画像ベースの指示"
+        },
+        "format": "code",
+        "meta": "prompt",
+        "content": {
+          "en": "Here is a screenshot of our dashboard.\nBuild the billing and alerts screens\nto match the look and feel.",
+          "zh": "这是我们 dashboard 的截图。\n照着这个视觉风格，把账单页和\n告警页做出来。",
+          "ja": "ダッシュボードのスクリーンショットです。\nこの雰囲気に合わせて請求画面と\nアラート画面を作ってください。"
+        },
+        "highlight": {
+          "en": "match the look and feel",
+          "zh": "照着这个视觉风格",
+          "ja": "この雰囲気に合わせて"
+        },
+        "note": {
+          "en": "Screenshots make the model guess; missing badge colors and radii get hardcoded inline.",
+          "zh": "截图让模型靠猜：未定义的告警色和圆角会被随手硬编码进页面。",
+          "ja": "画像からはトークンが読めず、不足した状態色や角丸が都度ハードコードされる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Contract handoff",
+          "zh": "契约锁定交接",
+          "ja": "契約ロック指示"
+        },
+        "format": "code",
+        "meta": "Claude Code / Cursor",
+        "content": {
+          "en": "Here is our design system (attached).\nBuild [screen] using only its tokens,\ncomponents, and spacing. Do not introduce\nnew colors, radii, or font sizes.\nIf the system doesn't cover something,\nstop and ask instead of inventing it.",
+          "zh": "已附设计系统。只用其中定义的 token、\n组件和间距实现 [页面]，不要引入\n新颜色、圆角或字号。\n遇到系统未覆盖的地方，停下来问我，\n不要自己发明。",
+          "ja": "デザインシステムを添付しました。\n定義済みのトークン・部品・余白のみで実装し、\n新しい色・角丸・文字サイズは追加しないこと。\n未定義の項目があれば捏造せず、\n手を止めて質問してください。"
+        },
+        "highlight": {
+          "en": "stop and ask",
+          "zh": "停下来问我",
+          "ja": "手を止めて質問してください"
+        },
+        "note": {
+          "en": "The final clause turns silent gap-filling into explicit gap-flagging in Claude Code and Cursor.",
+          "zh": "最后一句是防漂移核心：把静默补洞改成明确报缺，适用于 Claude Code 与 Cursor。",
+          "ja": "最後の一文が要。推測による補完を止め、不足トークンを明示させる。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "system-drift-pitfalls",
+      "title": {
+        "en": "Three traps that break consistency",
+        "zh": "三个破坏一致性的常见坑",
+        "ja": "一貫性を崩す3つの落とし穴"
+      },
+      "summary": {
+        "en": "Avoid PNG imports, thin briefs, and skipped checks—and keep code review verifying real token usage.",
+        "zh": "避开 PNG 导入、泛化 brief 和跳过系统三个坑，并在 code review 中持续核查 token 引用。",
+        "ja": "PNG 取り込み・薄いブリーフ・参照スキップを避け、コードレビューでトークン参照を守る。"
+      },
+      "cases": [
+        {
+          "code": "PNG import",
+          "symptom": {
+            "en": "Imported design system comes out as rough visual approximations",
+            "zh": "导入已有设计系统后，生成的样式只是粗略近似",
+            "ja": "既存システムを取り込んでも見た目が粗い近似になる"
+          },
+          "cause": {
+            "en": "PNGs are flat pictures to interpret—they hide real token values and component hierarchy.",
+            "zh": "PNG 只是一张待解读的图片，提供不了真实 token 值和组件层级。",
+            "ja": "PNG は解釈すべき平坦な画像に過ぎず、実トークンや部品階層を取り出せない。"
+          },
+          "fix": {
+            "en": "Import structural formats instead: HTML and Figma SVG preserve real tokens and hierarchy.",
+            "zh": "改用结构化来源：用 HTML 或 Figma SVG 导入，保留真实 token 与层级。",
+            "ja": "構造を持つ HTML または Figma SVG を使い、実際のトークンと階層を保つ。"
+          }
+        },
+        {
+          "code": "Thin brief",
+          "symptom": {
+            "en": "Output still looks generic across screens even with a design system attached",
+            "zh": "虽然附了设计系统，各屏产出依然平庸泛化",
+            "ja": "デザインシステムを添付しても画面全体が汎用的な印象になる"
+          },
+          "cause": {
+            "en": "A vague four-word brief shifts guesswork up one layer—every downstream screen inherits a thin system.",
+            "zh": "泛化 brief 只是把猜测上移一层：系统本身单薄通用，下游每屏都会完整继承。",
+            "ja": "数語の曖昧なブリーフは推測を一段上に移すだけで、薄いシステムが全画面へ継承される。"
+          },
+          "fix": {
+            "en": "Move restyle time upfront: specify exact surface/accent colors, font, density, real components, and state rules.",
+            "zh": "把省下的 restyle 时间前移：一次性写清色值、字体、密度、真实组件清单与空态/加载态规则。",
+            "ja": "後工程の修正時間を前倒しし、配色・書体・密度・実部品・状態規則を最初に具体的に固める。"
+          }
+        },
+        {
+          "code": "Skipped rule",
+          "symptom": {
+            "en": "Later screens quietly reintroduce hardcoded near-match colors and spacing",
+            "zh": "后续新增页面悄悄冒出硬编码近似色值和间距",
+            "ja": "追加画面で直書きの近似色や余白が静かに混入する"
+          },
+          "cause": {
+            "en": "Discipline does not self-enforce—an unreferenced token pack is as good as missing.",
+            "zh": "纪律不会自我执行：某次任务跳过引用，那屏就会漂回像素猜测。",
+            "ja": "規律は自動で維持されない。1回でも参照を省いたタスクから推測へ逆戻りする。"
+          },
+          "fix": {
+            "en": "Pin the standing check-first rule at project level, and verify token references (plus logic) in code review.",
+            "zh": "在项目级常驻「写前先查系统」指令，并在 code review 中核查 token 引用与生成代码的逻辑。",
+            "ja": "プロジェクト常駐ルールを設定し、コードレビューでも直書き値ではなくトークン参照とロジックを確認する。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "sourceHash": "681537a82136197f",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "flat-summary-vs-three-lenses",
+      "title": {
+        "en": "Flat Summary vs. Three-Lens Deep Reading",
+        "zh": "平铺概括对比三重心智深读",
+        "ja": "平板な要約 vs. 3視点の精読出力"
+      },
+      "summary": {
+        "en": "Stop restating what a piece says. Process the same core claims through Challenger, Builder, and Practitioner lenses, then land an independent verdict.",
+        "zh": "不做换词复述的摘要，而是用挑战者、建构者、实践者三副眼镜加工同一批观点，最后给出独立净评价。",
+        "ja": "言い換えだけの要約をやめ、同一の主張を挑戦者・構築者・実践者の3視点で深掘りし、独立した総合判断で締める。"
+      },
+      "before": {
+        "label": {
+          "en": "Flat Summary",
+          "zh": "平铺摘要",
+          "ja": "平板な要約"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Recap 1",
+              "zh": "复述一",
+              "ja": "要約 1"
+            },
+            "text": {
+              "en": "Paraphrases the author's intro and main sections in order without testing whether premises hold.",
+              "zh": "顺着原文段落换种说法复述要点，从不追问前提是否站得住。",
+              "ja": "本文の展開を順番に言い換えるだけで、前提の妥当性を問わない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Recap 2",
+              "zh": "复述二",
+              "ja": "要約 2"
+            },
+            "text": {
+              "en": "Accepts anecdotes as proof and never asks where the framework breaks or extends.",
+              "zh": "照单全收个例当系统证据，不追问边界条件，也不把观点往前推一步。",
+              "ja": "逸話をそのまま根拠扱いし、破綻条件や他領域への展開を考えない。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Wrap-up",
+              "zh": "和稀泥",
+              "ja": "無難締め"
+            },
+            "text": {
+              "en": "Closes with a safe \"both pros and cons exist\" remark and zero actionable next steps.",
+              "zh": "结尾用“各有利弊、值得思考”收场，没有任何可执行动作。",
+              "ja": "「一長一短がある」と無難に締め、具体的な次の一手が残らない。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Produces nothing beyond what is already in the source text.",
+          "zh": "没有产出原文之外的新判断、新框架或行动启发。",
+          "ja": "原文にある情報以上の洞察も行動指針も生み出さない。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Three-Lens Output",
+          "zh": "三重心智输出",
+          "ja": "3視点の精読出力"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "Challenger",
+              "zh": "挑战者",
+              "ja": "挑戦者"
+            },
+            "text": {
+              "en": "Attacks hidden assumptions, sample bias, logic leaps, failure boundaries, author incentives, and simpler explanations.",
+              "zh": "挑弱点：查未说出口的假设、个例偏差、逻辑跳步、失效边界、作者利益立场与更简解释。",
+              "ja": "弱点を突く：隠れた前提・事例バイアス・論理飛躍・適用限界・著者の利害・より単純な説明を検証。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Builder",
+              "zh": "建构者",
+              "ja": "構築者"
+            },
+            "text": {
+              "en": "Abstracts points into a model, generalizes to new domains, links existing theories, and fills missing puzzle pieces.",
+              "zh": "扩观点：抽成框架模型、推广到未提场景、串联已有理论、顺逻辑再推一步并补齐缺失拼图。",
+              "ja": "主張を拡張：散らばる論点を枠組み化し、他分野へ応用、既存理論と接続し欠けたピースを補う。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Practitioner",
+              "zh": "实践者",
+              "ja": "実践者"
+            },
+            "text": {
+              "en": "Derives checklists, diffs against current habits, names the smallest first step, and flags traps and when not to copy.",
+              "zh": "导行动：提炼可操作清单、对照现状找差距、定出最小第一步、点明前置代价与不该照搬的情形。",
+              "ja": "行動へ落とす：実践手順と現状との差、最小の第一歩、落とし穴・前提コスト・真似すべきでない条件を整理。"
+            }
+          },
+          {
+            "tag": {
+              "en": "Net Verdict",
+              "zh": "净评价",
+              "ja": "総合判断"
+            },
+            "text": {
+              "en": "Delivers an independent judgment on credibility, how far to trust it, the single takeaway to keep, and its limits.",
+              "zh": "综合三视角给出独立判断：可信度几何、最该记住的一点以及不适用条件。",
+              "ja": "3視点を統合した独自評価：どこまで信頼できるか、残すべき核心1点、適用外の条件を明言する。"
+            }
+          }
+        ],
+        "note": {
+          "en": "Every lens builds on one anchored core proposition and cross-checks the other two.",
+          "zh": "三视角共享同一句核心命题锚点，彼此交叉补强而非各自为政。",
+          "ja": "1文の核心命題を軸に3視点が連動し、互いの指摘を補強・検証し合う。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "five-step-deep-reading",
+      "title": {
+        "en": "Five-Step Execution & Cross-Pollination Flow",
+        "zh": "五步深读与交叉综合流程",
+        "ja": "5ステップの精読・交差プロセス"
+      },
+      "summary": {
+        "en": "Anchor the real thesis in one sentence, run all three lenses cleanly, cross-check flaws against extensions and risks, then conclude.",
+        "zh": "通读抓骨架并用一句话锚定命题，依次跑完三视角后做交叉互验，最后收束为独立判断。",
+        "ja": "骨格を掴み1文で命題を固定してから3視点を順に回し、弱点・拡張・リスクを交差させて結論づける。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "步骤 1",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Read in full for the argument skeleton",
+            "zh": "通读全文抓论证骨架",
+            "ja": "全文を通読し議論の骨格を掴む"
+          },
+          "detail": {
+            "en": "Capture the author's main claim and reasoning chain as a whole instead of summarizing paragraph by paragraph.",
+            "zh": "先看清作者的核心主张与论证主线，不做逐段复述。",
+            "ja": "段落ごとの要約を避け、著者の中心主張と論証の骨組みを全体で捉える。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "步骤 2",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Anchor the core proposition in one sentence",
+            "zh": "一句话锚定核心命题",
+            "ja": "核心命題を1文で固定する"
+          },
+          "detail": {
+            "en": "State what the piece is truly arguing in a single sentence so all three lenses stay locked onto the same target.",
+            "zh": "用一句话浓缩原文真正的主张，作为贯穿三个视角的共同锚点。",
+            "ja": "原文が本当に主張していることを1文へ凝縮し、3視点共通のアンカーにする。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "步骤 3",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Run Challenger → Builder → Practitioner",
+            "zh": "依次跑完三个独立视角",
+            "ja": "挑戦者 → 構築者 → 実践者を順に実行"
+          },
+          "detail": {
+            "en": "Give each lens its own sharp section with clear stances — push hard in critique, extend boldly, and land concrete actions.",
+            "zh": "三个视角各自独立成段、观点鲜明：挑战者狠狠挑、建构者大胆推、实践者落到具体动作。",
+            "ja": "各視点を独立セクションで鮮明に展開する。批判は鋭く、構築は大胆に、実践は具体的行動へ落とす。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 4",
+            "zh": "步骤 4",
+            "ja": "手順 4"
+          },
+          "title": {
+            "en": "Cross-pollinate across lenses",
+            "zh": "三视角交叉互验",
+            "ja": "3視点の間で論点を交差させる"
+          },
+          "detail": {
+            "en": "Have Builder patch or bypass flaws Challenger uncovered, and make Practitioner factor those flaws into execution risk.",
+            "zh": "建构者尝试补强或绕开挑战者挑出的漏洞；实践者把这些弱点折算进落地风险与边界。",
+            "ja": "挑戦者が見つけた弱点を構築者が補強・回避し、実践者が実運用リスクとして織り込む。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 5",
+            "zh": "步骤 5",
+            "ja": "手順 5"
+          },
+          "title": {
+            "en": "Synthesize an independent Net Verdict",
+            "zh": "收束为独立净评价",
+            "ja": "独立した総合判断で収束する"
+          },
+          "detail": {
+            "en": "Commit to your own judgment: whether and how far the piece is worth trusting, the key point to retain, and where it fails.",
+            "zh": "跳出三段拼接，明确回答值不值得信、信到什么程度、最该记住哪一点、何时不适用。",
+            "ja": "3段落の寄せ集めで終わらせず、信頼度・覚えるべき要点1つ・不適用条件を自分の言葉で断定する。"
+          },
+          "state": "gate"
+        }
+      ],
+      "callout": {
+        "en": "Fixed 5-section output: Core Proposition → Challenger → Builder → Practitioner → Net Verdict.",
+        "zh": "标准五段输出结构：核心命题 → 挑战者视角 → 建构者视角 → 实践者视角 → 净评价。",
+        "ja": "出力は「核心命題 → 挑戦者 → 構築者 → 実践者 → 総合判断」の5部構成。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "deep-reading-scope",
+      "title": {
+        "en": "Applicable Materials vs. When to Skip",
+        "zh": "适用材料与不适用边界",
+        "ja": "向いている題材と使うべきでない場面"
+      },
+      "summary": {
+        "en": "Reserve three-lens deep reading for dense arguments and complex decisions; skip it when the user only needs a fact or a brief recap.",
+        "zh": "适合高密度长文、播客、演讲与复杂决策，也可迁移到概念学习与方案讨论；查事实或一句话摘要直接跳过。",
+        "ja": "議論の厚い長文・講演・意思決定に使い、単なる事実確認や一言要約には適用しない。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Source / Request",
+        "zh": "材料或诉求",
+        "ja": "対象・依頼内容"
+      },
+      "toLabel": {
+        "en": "Routing Decision",
+        "zh": "处理方式",
+        "ja": "適用判断"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Tech podcasts or roundtable transcripts",
+            "zh": "硅谷技术播客或圆桌论坛实录",
+            "ja": "技術ポッドキャストや座談会の書き起こし"
+          },
+          "target": {
+            "en": "Full three-lens run",
+            "zh": "完整三视角深读",
+            "ja": "3視点フル実行"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Cuts through conversational sprawl to test hidden assumptions and distill reusable frameworks.",
+            "zh": "穿透口语化对话，检验隐含假设并提炼可复用的模型与行动清单。",
+            "ja": "長い会話から隠れた前提を洗い出し、再利用できる枠組みと行動指針を抜き出す。"
+          }
+        },
+        {
+          "when": {
+            "en": "Long-form articles, talks, or papers",
+            "zh": "长文分析、方法论演讲或论文",
+            "ja": "長文記事・方法論の講演・論文"
+          },
+          "target": {
+            "en": "Full three-lens run",
+            "zh": "完整三视角深读",
+            "ja": "3視点フル実行"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Ideal for technical, philosophical, or industry pieces rich enough to challenge, extend, and apply.",
+            "zh": "最适合带框架与观点的技术、思想和行业长文，正反推演与落地都能吃透。",
+            "ja": "技術・思想・業界分析など、批判・拡張・実践の余地が十分ある長文に最適。"
+          }
+        },
+        {
+          "when": {
+            "en": "Complex decisions, proposals, or learning a concept",
+            "zh": "审视复杂决策、方案或深学概念",
+            "ja": "複雑な意思決定・提案検討・概念学習"
+          },
+          "target": {
+            "en": "Transfer three-lens frame",
+            "zh": "迁移三视角对话",
+            "ja": "3視点フレームを転用"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Remap the three lenses to pro, con, and action roles using the skill's interactive opener prompt.",
+            "zh": "可将三视角对应转为正方、反方、行动方，配合交互开场 prompt 深入共创。",
+            "ja": "3視点を賛成・反対・実行側へ置き換え、対話型プロンプトで議論を深める。"
+          }
+        },
+        {
+          "when": {
+            "en": "Quick factual lookups or short texts",
+            "zh": "查单个事实或极短文本",
+            "ja": "事実確認や短いテキスト"
+          },
+          "target": {
+            "en": "Do not use",
+            "zh": "不适用",
+            "ja": "使用しない"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Too thin for multi-lens critique; answer directly instead of manufacturing analysis.",
+            "zh": "论证厚度不足，直接作答即可，不要硬套三视角。",
+            "ja": "論証の厚みが足りないため無理に3視点へ広げず、直接回答する。"
+          }
+        },
+        {
+          "when": {
+            "en": "User explicitly wants a plain one-line summary",
+            "zh": "用户只要一句话平铺摘要",
+            "ja": "単純な一言要約だけが求められている"
+          },
+          "target": {
+            "en": "Do not use",
+            "zh": "不适用",
+            "ja": "使用しない"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Respect the requested scope and return a concise summary without unsolicited critique.",
+            "zh": "按需给简短概括即可，不越界输出长篇评析。",
+            "ja": "要望通り簡潔な要約だけを返し、求められていない批評を付けない。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "deep-reading-anti-patterns",
+      "title": {
+        "en": "Four Deep-Reading Failure Modes",
+        "zh": "四类深读跑偏症状与纠偏",
+        "ja": "精読が崩れる4つの失敗パターン"
+      },
+      "summary": {
+        "en": "Guard against paraphrasing, hedging, performative critique, and disconnected sections that miss the independent verdict.",
+        "zh": "守住四条核心原则：不复述、不和稀泥、不装模作样、最后必须亮出独立判断。",
+        "ja": "言い換え要約・両論併記・形だけの批評・結論不在という4つの崩れを防ぐ。"
+      },
+      "cases": [
+        {
+          "code": "RECAP",
+          "symptom": {
+            "en": "A lens section merely restates what the author already said in softer words.",
+            "zh": "某个视角段落只是把原文换个说法再讲了一遍。",
+            "ja": "ある視点の段落が原文の言い換えに終始している。"
+          },
+          "cause": {
+            "en": "Falling back into summary mode instead of producing net-new analysis.",
+            "zh": "滑回平铺概括习惯，没有真正站在视角里加工信息。",
+            "ja": "要約モードに戻ってしまい、原文に無い加工を行えていない。"
+          },
+          "fix": {
+            "en": "Delete every paraphrased block; every lens must generate critique, extension, or action absent from the source.",
+            "zh": "凡是换词复述的段落一律删除，确保三个视角都产出原文里没有的新东西。",
+            "ja": "言い換えだけの段落は削除し、3視点すべてで原文に無い批判・拡張・行動を生み出す。"
+          }
+        },
+        {
+          "code": "HEDGE",
+          "symptom": {
+            "en": "Every section softens its take with \"on one hand... on the other hand...\" phrasing.",
+            "zh": "每段都在“一方面……另一方面……”里打太极，看不出立场。",
+            "ja": "どの段落も「一方で…他方で…」と丸めてしまい立場が見えない。"
+          },
+          "cause": {
+            "en": "Trying to stay balanced inside each individual lens instead of letting the lenses contrast.",
+            "zh": "在单个视角里过早折中，消解了三视角的张力。",
+            "ja": "個別の視点の中でバランスを取ろうとして対立軸を弱めている。"
+          },
+          "fix": {
+            "en": "Commit fully to each lens — Challenger critiques sharply, Builder extends boldly, Practitioner specifies concrete moves — and balance only in Net Verdict.",
+            "zh": "单视角保持观点鲜明，挑战者狠挑、建构者敢推、实践者给实招，留到“净评价”再做综合权衡。",
+            "ja": "各視点は立場を振り切って書き、総合的なバランス調整は最後の「総合判断」だけに任せる。"
+          }
+        },
+        {
+          "code": "OVERREACH",
+          "symptom": {
+            "en": "Challenger nitpicks trivia, Builder hallucinates author intent, or Practitioner prints empty slogans.",
+            "zh": "挑战者为挑而挑、建构者脑补作者未说之意、实践者喊空泛口号。",
+            "ja": "挑戦者が揚げ足を取り、構築者が著者の意図を捏造し、実践者が空虚な標語を並べる。"
+          },
+          "cause": {
+            "en": "Performing the persona mechanically without honesty to the material.",
+            "zh": "机械扮演角色，脱离原文逻辑与真实行动约束。",
+            "ja": "原文の論理や現実の制約を離れて、役割を形だけ演じてしまっている。"
+          },
+          "fix": {
+            "en": "Stay honest: anchor critiques to real evidence/boundary gaps, extend from the author's logic, and specify a minimal executable first step.",
+            "zh": "保持诚实：批判对准真实证据与边界，延伸顺着原文逻辑推导，实践落到最小可执行第一步。",
+            "ja": "誠実さを保つ。批判は根拠の穴に向け、拡張は原文の論理から導き、実践は最小の第一歩へ絞る。"
+          }
+        },
+        {
+          "code": "NO VERDICT",
+          "symptom": {
+            "en": "Output stops after three separate lens sections with no closing synthesis.",
+            "zh": "三视角各写一段拼在一起就结束，没有最终判断。",
+            "ja": "3視点の文章を並べただけで終わり、総合結論が無い。"
+          },
+          "cause": {
+            "en": "Treating the lenses as three parallel book reports rather than inputs to a decision.",
+            "zh": "只当成三段互不相干的评论，缺少交叉整合与独立收束。",
+            "ja": "3視点を独立した感想文のように扱い、統合判断の工程を抜け落としている。"
+          },
+          "fix": {
+            "en": "Always close with a Net Verdict stating how far to trust the source, the single point most worth keeping, and when it does not apply.",
+            "zh": "收尾必写“净评价”：给出可信度评估、最该记住的一点，以及什么情况下不能套用。",
+            "ja": "必ず「総合判断」で締め、信頼できる範囲・最優先で覚える1点・不適用条件を明記する。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "sourceHash": "92b8168b1c31a000",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "migration-path-selection",
+      "title": {
+        "en": "Choose the deployment path",
+        "zh": "按复杂度选迁移路径",
+        "ja": "構成に応じた移行先選定"
+      },
+      "summary": {
+        "en": "Maps static sites, Next.js apps, and full-stack backends to the right Cloudflare target—or keeps Vercel when its limits win.",
+        "zh": "按站点形态分流到 Pages、vinext + Workers 或 Workers + D1/KV/DO，并标出留在 Vercel 更划算的边界。",
+        "ja": "サイト構成に応じて Pages・vinext+Workers・Workers+D1/KV/DO へ振り分け、Vercel 維持の判断軸も示す。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Site architecture",
+        "zh": "站点形态",
+        "ja": "サイト構成"
+      },
+      "toLabel": {
+        "en": "Target runtime",
+        "zh": "部署方案",
+        "ja": "移行先"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Pure static site",
+            "zh": "纯静态站点",
+            "ja": "純静的サイト"
+          },
+          "target": {
+            "en": "Cloudflare Pages",
+            "zh": "Cloudflare Pages",
+            "ja": "Cloudflare Pages"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Deploy the built output folder (wrangler pages deploy dist, never '.'), move vercel.json rewrites/headers to public/_redirects and public/_headers, and remove @vercel/analytics.",
+            "zh": "部署构建产物目录（wrangler pages deploy dist，不传 \".\"），将 vercel.json 规则迁到 public/_redirects 与 public/_headers，移除 @vercel/analytics。",
+            "ja": "ビルド済みディレクトリ（dist。'.' は不可）を wrangler pages deploy で公開し、vercel.json の設定を public/_redirects・_headers へ移して @vercel/analytics を削除する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Next.js SSR app",
+            "zh": "Next.js 应用",
+            "ja": "Next.js アプリ"
+          },
+          "target": {
+            "en": "vinext + Workers",
+            "zh": "vinext + Workers",
+            "ja": "vinext + Workers"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Run vinext check then vinext init; collect CJS leaf deps in ssr.optimizeDeps (exclude React packages to avoid invalid hook call) and convert _app/_document to function components.",
+            "zh": "用 vinext check → vinext init 迁移；CJS 叶子依赖收敛到 ssr.optimizeDeps（勿放含 React 的包以免双份 React），_app/_document 改函数式。",
+            "ja": "vinext check → vinext init で移行。CJS 末端依存は ssr.optimizeDeps へ集約し（React 含むパッケージは除外）、_app/_document を関数コンポーネント化する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Full-stack with state",
+            "zh": "带后端应用",
+            "ja": "バックエンド付き構成"
+          },
+          "target": {
+            "en": "Workers + D1 / KV / DO",
+            "zh": "Workers + D1 / KV / DO",
+            "ja": "Workers + D1 / KV / DO"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Use a single Hono Worker with [assets] (not legacy [site]), apply D1 migrations before deploy, and declare Durable Objects via [[durable_objects.bindings]] + [[migrations]].",
+            "zh": "单 Hono Worker + 新式 [assets]（非旧 [site]）托管前端；D1 先迁移再部署，Durable Objects 靠声明随 deploy 自动注册。",
+            "ja": "単一 Hono Worker と新形式の [assets]（旧 [site] 不可）を使用。D1 は先行マイグレーションし、Durable Objects は設定宣言で deploy 時に登録する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Heavy functions / region pin",
+            "zh": "重函数 / 需控区域",
+            "ja": "関数重視・リージョン固定"
+          },
+          "target": {
+            "en": "Keep Vercel Hobby",
+            "zh": "留在 Vercel",
+            "ja": "Vercel 維持"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "CF Free gives unlimited static requests and 100k Workers/day; Vercel Hobby offers 1M Functions/month with selectable regions.",
+            "zh": "CF Free 静态不限量、Workers 10 万次/天；Vercel Hobby 函数 100 万次/月且可配区域，重函数全栈留 Vercel 更划算。",
+            "ja": "CF Free は静的無制限・Workers 10万回/日。Vercel Hobby は関数100万回/月でリージョン指定可能なため、関数中心なら有利。"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "vinext-manual-deploy-bypass",
+      "title": {
+        "en": "Manual vinext deploy chain",
+        "zh": "vinext 手工部署链路",
+        "ja": "vinext 手動デプロイ経路"
+      },
+      "summary": {
+        "en": "Drops vinext deploy auto-config when custom vite/wrangler files exist so Cloudflare never ships an assets-only Worker.",
+        "zh": "仓库已有自定义 vite.config.ts 或 wrangler.jsonc 时弃用 vinext deploy，改手工链路避免全站 404。",
+        "ja": "独自の vite.config.ts や wrangler.jsonc がある場合は vinext deploy の自動設定を避け、assets-only 404 を防ぐ。"
+      },
+      "before": {
+        "label": {
+          "en": "Auto-config collision",
+          "zh": "自动配置打架",
+          "ja": "自動設定との衝突"
+        },
+        "format": "code",
+        "meta": "vinext deploy",
+        "content": {
+          "en": "# Repo has custom vite.config.ts + wrangler.jsonc\nbunx vinext deploy\n# Deploys assets-only Worker -> whole-site 404",
+          "zh": "# 仓库已有自定义 vite.config.ts + wrangler.jsonc\nbunx vinext deploy\n# 产出 assets-only Worker -> 部署后全站 404",
+          "ja": "# 独自の vite.config.ts + wrangler.jsonc が存在する状態\nbunx vinext deploy\n# assets-only Worker がデプロイされ全ページ 404"
+        },
+        "highlight": "bunx vinext deploy",
+        "note": {
+          "en": "Auto-generated deploy redirect state conflicts with hand-written wrangler.jsonc and strips the Worker main entry.",
+          "zh": "自动生成的配置与手写 wrangler.jsonc 打架，产出的部署配置只剩 assets 没有 main。",
+          "ja": "自動生成される設定が手書き wrangler.jsonc と衝突し、Worker の main エントリが落ちる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Manual build + deploy",
+          "zh": "手工构建与部署",
+          "ja": "手動ビルド＋デプロイ"
+        },
+        "format": "code",
+        "meta": "bash",
+        "code": "mv wrangler.jsonc wrangler.jsonc.bak\nbun run build\nmv wrangler.jsonc.bak wrangler.jsonc\nrm -f .wrangler/deploy/config.json\nbunx wrangler deploy --dry-run && bunx wrangler deploy",
+        "highlight": "rm -f .wrangler/deploy/config.json",
+        "note": {
+          "en": "Bypasses plugin checks during build, clears stale redirect cache, and ships dist/server/entry.js with nodejs_compat.",
+          "zh": "构建期绕开插件强检查并清掉过期重定向缓存，用手工 wrangler.jsonc 指向 dist/server/entry.js 与 nodejs_compat。",
+          "ja": "ビルド時の強制チェックを回避して古いリダイレクトキャッシュを消し、dist/server/entry.js と nodejs_compat で公開する。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "config-secrets-and-ci-e2e",
+      "title": {
+        "en": "Wrangler split, CI & isolated E2E",
+        "zh": "配置拆分、变量与隔离 E2E",
+        "ja": "設定分割・秘密管理・隔離 E2E"
+      },
+      "summary": {
+        "en": "Separates dev/prod/E2E configs and secret tiers, enforces artifact path parity, and isolates wrangler state inside CI.",
+        "zh": "拆分环境配置与三类变量，统一 CI 产物路径契约，并用 HOME 隔离在 wrangler 本地运行时上跑 E2E。",
+        "ja": "環境別の wrangler 設定と3種の変数を分け、CI の成果物パス契約と HOME 隔離で安定した E2E を回す。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Split",
+            "zh": "拆配置",
+            "ja": "設定分割"
+          },
+          "title": {
+            "en": "Separate wrangler files and three variable tiers",
+            "zh": "拆分三份配置与三类变量",
+            "ja": "3つの wrangler 設定と変数分類"
+          },
+          "detail": {
+            "en": "Keep wrangler.toml (dev), wrangler.deploy.toml (prod IDs), and wrangler.e2e.toml in sync (no inheritance). Put VITE_* in .env.production, non-sensitive strings in [vars], and secrets in wrangler secret put / .dev.vars without duplicating keys.",
+            "zh": "拆 wrangler.toml / wrangler.deploy.toml / wrangler.e2e.toml（无继承，需保持同步）；VITE_* 进 .env.production，非敏感字符串进 [vars]，敏感值用 wrangler secret put / .dev.vars 且不重复定义。",
+            "ja": "wrangler.toml・deploy・e2e を分離（継承なし）。VITE_* は .env.production、非機密文字列は [vars]、機密値は wrangler secret put / .dev.vars へ分け重複定義しない。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Guard",
+            "zh": "产物守卫",
+            "ja": "成果物検査"
+          },
+          "title": {
+            "en": "Verify single bundle & match artifact path",
+            "zh": "守卫单文件打包与产物路径",
+            "ja": "バンドル検証と artifact パス一致"
+          },
+          "detail": {
+            "en": "Run verify-server-bundle in the build chain to reject leftover chunk imports, and pass build outputs with path: dist on both CI upload and download.",
+            "zh": "构建链加入 verify-server-bundle 防止残留分包引用；CI 传产物时上传和下载两端都写 path: dist，配 concurrency 取消旧任务。",
+            "ja": "verify-server-bundle で分割チャンク残存を防ぎ、CI の upload/download は両端とも path: dist を指定する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "E2E",
+            "zh": "隔离 E2E",
+            "ja": "隔離 E2E"
+          },
+          "title": {
+            "en": "Run wrangler dev with HOME isolated",
+            "zh": "HOME 隔离启动 wrangler E2E",
+            "ja": "HOME 隔離で wrangler dev を起動"
+          },
+          "detail": {
+            "en": "Launch HOME=\"$PWD/.wrangler-home\" wrangler dev --config wrangler.e2e.toml --local --no-bundle --persist-to .wrangler/state/e2e so CI never writes global ~/.config/.wrangler.",
+            "zh": "用 HOME=\"$PWD/.wrangler-home\" wrangler dev --config wrangler.e2e.toml --local --no-bundle --persist-to .wrangler/state/e2e 直接跑已构建产物，不污染 ~/.config/.wrangler。",
+            "ja": "HOME=\"$PWD/.wrangler-home\" wrangler dev --config wrangler.e2e.toml --local --no-bundle --persist-to .wrangler/state/e2e でグローバル状態を汚染せず検証する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Rollout",
+            "zh": "迁移上线",
+            "ja": "移行公開"
+          },
+          "title": {
+            "en": "Migrate D1 first, then deploy & swap analytics",
+            "zh": "先迁 D1 再上线并替换统计脚本",
+            "ja": "D1 先行移行後にデプロイ・計測置換"
+          },
+          "detail": {
+            "en": "Apply remote D1 migrations before deploying the Worker, and add only one static <head> beacon (CF Web Analytics or Umami—never both).",
+            "zh": "先对远端执行 D1 迁移再部署 Worker；静态 HTML 的 <head> 只放 CF Web Analytics 或 Umami 之一，不引 SDK 也不并存。",
+            "ja": "本番 D1 移行を先に適用してから Worker をデプロイ。静的 HTML の <head> には CF Web Analytics か Umami の片方のみ入れる。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "cloudflare-pitfall-table",
+      "title": {
+        "en": "Root-cause pitfall lookup",
+        "zh": "部署与线上故障速查",
+        "ja": "移行・本番トラブル診断表"
+      },
+      "summary": {
+        "en": "Maps five recurring Cloudflare migration failures straight to their root causes instead of chasing false leads.",
+        "zh": "把乱码、全站 404、D1 找不到库和打包报错直接映射到根因与标准解法。",
+        "ja": "文字化け・全ページ 404・D1 名誤り・バンドル欠落の5大トラブルを根本原因と対処へ直結させる。"
+      },
+      "cases": [
+        {
+          "code": "charset",
+          "symptom": {
+            "en": "Refreshing a page garbles Chinese text while SPA navigation looks fine",
+            "zh": "刷新页面中文乱码，SPA 路由切换正常",
+            "ja": "リロード時だけ中国語が文字化けし SPA 遷移は正常"
+          },
+          "cause": {
+            "en": "SSR response sends Content-Type: text/html without charset=utf-8, so browsers misguess encoding.",
+            "zh": "SSR 响应头 Content-Type: text/html 缺少 charset=utf-8，浏览器猜错编码。",
+            "ja": "SSR 応答の Content-Type: text/html に charset=utf-8 がなく、ブラウザが誤判定している。"
+          },
+          "fix": {
+            "en": "Append charset=utf-8 on page render responses in the Worker (preserve Set-Cookie; skip /api, images, and XML)—do not touch the React tree.",
+            "zh": "在 Worker 里给页面渲染响应补 charset=utf-8（保留 Set-Cookie，不误伤 /api、图片与 xml），不要去改 React 树。",
+            "ja": "Worker でページ描画応答のみ charset=utf-8 を補う（Set-Cookie を保持し /api・画像・xml は除外）。React 側は触らない。"
+          }
+        },
+        {
+          "code": "404",
+          "symptom": {
+            "en": "Whole-site 404 after deploy; wrangler tail reports assets-only",
+            "zh": "部署后全站 404，wrangler tail 报 assets-only",
+            "ja": "デプロイ後に全ページ 404、wrangler tail が assets-only を出力"
+          },
+          "cause": {
+            "en": "Generated deployment config includes assets without a Worker main entry.",
+            "zh": "产物配置只有 assets 字段，缺失 Worker 的 main 入口。",
+            "ja": "出力設定に assets だけがあり Worker の main エントリが抜けている。"
+          },
+          "fix": {
+            "en": "Switch to the manual build + wrangler deploy chain with explicit main and assets.directory in wrangler.jsonc.",
+            "zh": "改用手工 build + wrangler deploy 链路，在 wrangler.jsonc 显式配置 main 与 assets.directory。",
+            "ja": "wrangler.jsonc に main と assets.directory を明記し、手動ビルド＋wrangler deploy 経路へ切り替える。"
+          }
+        },
+        {
+          "code": "D1 DB",
+          "symptom": {
+            "en": "D1 migration fails with Couldn't find DB with name 'X'",
+            "zh": "D1 迁移报 Couldn't find DB with name 'X'",
+            "ja": "D1 移行で Couldn't find DB with name 'X' が発生"
+          },
+          "cause": {
+            "en": "Passed the Worker binding name instead of the D1 database_name positional argument.",
+            "zh": "位置参数错传成了 binding 名，而非真实的 database_name。",
+            "ja": "位置引数に database_name ではなく binding 名を渡している。"
+          },
+          "fix": {
+            "en": "Run wrangler d1 migrations apply <database_name> --remote using the actual database_name.",
+            "zh": "改传真实 database_name 并带上 --remote：wrangler d1 migrations apply <database_name> --remote。",
+            "ja": "実際の database_name を指定し、wrangler d1 migrations apply <database_name> --remote を実行する。"
+          }
+        },
+        {
+          "code": "CI path",
+          "symptom": {
+            "en": "CI fails with entry-point not found",
+            "zh": "CI 报 entry-point not found",
+            "ja": "CI で entry-point not found エラー"
+          },
+          "cause": {
+            "en": "Artifact upload and download path nesting disagree (dist/** adds a layer; '.' drops dist/).",
+            "zh": "artifact 上传与下载路径嵌层不一致（dist/** 多嵌层、\".\" 丢层），对不上 main = \"dist/server.js\"。",
+            "ja": "artifact の upload/download で階層がずれた（dist/** は多重化、'.' は dist/ を欠落）。"
+          },
+          "fix": {
+            "en": "Set path: dist on both artifact upload and download jobs.",
+            "zh": "上传与下载两端统一配置 path: dist。",
+            "ja": "upload・download の両方で path: dist を指定する。"
+          }
+        },
+        {
+          "code": "No such module",
+          "symptom": {
+            "en": "Worker runtime throws No such module \"X-*.js\"",
+            "zh": "运行时报 No such module \"X-*.js\"",
+            "ja": "実行時に No such module \"X-*.js\" が発生"
+          },
+          "cause": {
+            "en": "Single-file server bundle still contains dangling split-chunk references.",
+            "zh": "单文件 server bundle 中残留了外部拆包引用。",
+            "ja": "単一ファイル化したサーバーバンドルに分割チャンク参照が残っている。"
+          },
+          "fix": {
+            "en": "Consolidate server bundling into one file and enforce a verify-server-bundle check in the build chain.",
+            "zh": "收敛服务端打包为单文件，并将 verify-server-bundle 守卫脚本加入构建链。",
+            "ja": "サーバーバンドルを1ファイルへ統合し、ビルド工程に verify-server-bundle 検証を組み込む。"
+          }
+        }
+      ]
+    }
+  ]
+}

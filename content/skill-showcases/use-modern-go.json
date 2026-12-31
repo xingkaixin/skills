@@ -1,0 +1,349 @@
+{
+  "sourceHash": "f524eb2b7e2e072b",
+  "cards": [
+    {
+      "kind": "flow",
+      "id": "version-gated-workflow",
+      "title": {
+        "en": "Lock Target Go Version First",
+        "zh": "先锁 Go 版本再改写",
+        "ja": "Go バージョン確定から着手"
+      },
+      "summary": {
+        "en": "Trust the pre-detected Go version without re-scanning go.mod, adopt every modern idiom up to that version, and never exceed it.",
+        "zh": "直接使用预检测的 go.mod 版本不再重复扫描；全面采用该版本及以下现代特性，严格不越界。",
+        "ja": "事前検出された go.mod の版を再探索せず採用し、その上限までのモダン構文を徹底して超えない。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "DETECT",
+            "zh": "读取版本",
+            "ja": "版を確認"
+          },
+          "title": {
+            "en": "Read the pre-detected Go version only",
+            "zh": "只采用注入的 Go 版本结果",
+            "ja": "事前検出された Go バージョンのみ参照"
+          },
+          "detail": {
+            "en": "Do not search for go.mod files or re-detect manually — use the version already injected at the top of the skill.",
+            "zh": "不要自己翻找 go.mod 或重新探测，直接以技能头部注入的检测结果为准。",
+            "ja": "自分で go.mod を探して再検出せず、スキル冒頭に埋め込まれた検出結果だけをそのまま使う。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "UNKNOWN",
+            "zh": "未知回退",
+            "ja": "不明時"
+          },
+          "title": {
+            "en": "Ask the user when detection returns unknown",
+            "zh": "检测为 unknown 时请用户选定目标版本",
+            "ja": "unknown なら対象バージョンを質問"
+          },
+          "detail": {
+            "en": "State that the Go version could not be detected and prompt for a target choice: 1.23, 1.24, 1.25, or 1.26.",
+            "zh": "明确说明未检测到 Go 版本，并请用户在 1.23 / 1.24 / 1.25 / 1.26 中指定目标版本。",
+            "ja": "リポジトリから検出できない旨を伝え、1.23 / 1.24 / 1.25 / 1.26 から選択してもらう。"
+          },
+          "state": "fallback"
+        },
+        {
+          "badge": {
+            "en": "CEILING",
+            "zh": "版本上限",
+            "ja": "上限厳守"
+          },
+          "title": {
+            "en": "Announce version and enforce strict upper bound",
+            "zh": "简短声明版本即开工，严禁越级特性",
+            "ja": "版を宣言して即着手し、上限超えを禁止"
+          },
+          "detail": {
+            "en": "When detected, briefly state the version without listing features or asking confirmation, and never emit syntax from a newer Go release.",
+            "zh": "检测到版本后直接说明将按 Go X.XX 编写，不罗列清单、不求确认；绝不使用高于目标版本的语法。",
+            "ja": "検出できたら機能一覧や確認を省いて版だけ伝え、対象より新しい Go の機能は一切使わない。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "REWRITE",
+            "zh": "现代改写",
+            "ja": "モダン化"
+          },
+          "title": {
+            "en": "Replace legacy patterns with standard modern APIs",
+            "zh": "用 slices/maps/cmp 与新内建替代旧写法",
+            "ja": "slices・maps・cmp と新組み込みへ置き換え"
+          },
+          "detail": {
+            "en": "Use every applicable modern built-in and standard package up to the target version instead of writing outdated loops or wrappers.",
+            "zh": "只要目标版本支持更现代的内置函数或标准库（slices、maps、cmp 等），就不再沿用过时写法。",
+            "ja": "対象版で使えるモダンな組み込みや標準パッケージがある限り、旧来の手書きループやラッパーを残さない。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "go-version-milestones",
+      "title": {
+        "en": "Modern Idioms by Go Release",
+        "zh": "按 Go 版本解锁的现代写法",
+        "ja": "Go バージョン別のモダン標準機能"
+      },
+      "summary": {
+        "en": "Map each project's Go version to the exact standard-library helpers and language syntax available to the agent.",
+        "zh": "对照项目目标 Go 版本，一眼看清从 1.18 到 1.26 可直接启用的标准库与新语法。",
+        "ja": "プロジェクトの Go バージョンに応じて、1.18〜1.26 で解禁される標準 API と構文を対応付ける。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Target Go version",
+        "zh": "目标 Go 版本",
+        "ja": "対象 Go バージョン"
+      },
+      "toLabel": {
+        "en": "Unlocked idioms",
+        "zh": "启用特性",
+        "ja": "解禁される機能"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Go 1.18 – 1.21",
+            "zh": "Go 1.18 – 1.21",
+            "ja": "Go 1.18 – 1.21"
+          },
+          "target": {
+            "en": "any / slices / maps",
+            "zh": "any / slices / maps",
+            "ja": "any / slices / maps"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "any, strings.Cut/CutPrefix, atomic.Bool/Pointer[T], errors.Join, context.WithCancelCause/AfterFunc, min/max/clear, slices.*, maps.*, and sync.OnceFunc/OnceValue.",
+            "zh": "any、strings.Cut/CutPrefix、atomic.Bool/Pointer[T]、errors.Join、context.WithCancelCause/AfterFunc、min/max/clear、slices.*、maps.* 与 sync.OnceValue。",
+            "ja": "any・strings.Cut/CutPrefix・atomic.Bool/Pointer[T]・errors.Join・min/max/clear・slices.*・maps.*・sync.OnceValue・context.AfterFunc。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go 1.22+",
+            "zh": "Go 1.22+",
+            "ja": "Go 1.22+"
+          },
+          "target": {
+            "en": "range n / cmp.Or / ServeMux",
+            "zh": "range n / cmp.Or / ServeMux",
+            "ja": "range n / cmp.Or / ServeMux"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "for i := range n (per-iteration loop vars safe in goroutines), cmp.Or(a, b, \"default\"), reflect.TypeFor[T](), and GET /api/{id} + r.PathValue(\"id\").",
+            "zh": "for i := range n（循环变量可安全被 goroutine 捕获）、cmp.Or 链式回退、reflect.TypeFor[T]()，以及 http.ServeMux 方法路径模式与 r.PathValue。",
+            "ja": "for i := range n（ループ変数の goroutine 捕捉安全化）、cmp.Or、reflect.TypeFor[T]()、GET /api/{id} と r.PathValue。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go 1.23+",
+            "zh": "Go 1.23+",
+            "ja": "Go 1.23+"
+          },
+          "target": {
+            "en": "maps.Keys / slices.Collect",
+            "zh": "maps.Keys / slices.Collect",
+            "ja": "maps.Keys / slices.Collect"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Iterator-based maps.Keys/Values, slices.Collect/Sorted, plus GC-reclaimable time.Tick without needing NewTicker + Stop.",
+            "zh": "迭代器 maps.Keys/Values 配合 slices.Collect/Sorted 一步收集排序；time.Tick 可被 GC 自动回收，不必为防泄漏改用 NewTicker。",
+            "ja": "イテレータ maps.Keys/Values と slices.Collect/Sorted。time.Tick も GC 回収可能になり NewTicker 強制が不要。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go 1.24+",
+            "zh": "Go 1.24+",
+            "ja": "Go 1.24+"
+          },
+          "target": {
+            "en": "t.Context / omitzero / b.Loop",
+            "zh": "t.Context / omitzero / b.Loop",
+            "ja": "t.Context / omitzero / b.Loop"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "t.Context() in tests, JSON omitzero, for b.Loop() in benchmarks, and strings.SplitSeq/FieldsSeq (plus bytes equivalents) for range loops.",
+            "zh": "测试统一 t.Context()、JSON 用 omitzero、基准测试用 for b.Loop()，遍历切分用 strings.SplitSeq/FieldsSeq（及 bytes 对应版本）。",
+            "ja": "テストの t.Context()、JSON の omitzero、ベンチの for b.Loop()、反復分割の strings.SplitSeq/FieldsSeq。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go 1.25 – 1.26+",
+            "zh": "Go 1.25 – 1.26+",
+            "ja": "Go 1.25 – 1.26+"
+          },
+          "target": {
+            "en": "wg.Go / new(val) / AsType",
+            "zh": "wg.Go / new(val) / AsType",
+            "ja": "wg.Go / new(val) / AsType"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "wg.Go(fn) in 1.25; expression pointers new(30) (no temp vars or new(int(0)) casts) and generic errors.AsType[T](err) in 1.26.",
+            "zh": "1.25 引入 wg.Go(fn)；1.26 支持表达式指针 new(30)（无需临时变量或多余强转 new(int(0))）与泛型 errors.AsType[T](err)。",
+            "ja": "1.25 の wg.Go(fn)、1.26 の値式ポインタ new(30)（冗長な new(int(0)) キャスト不要）と errors.AsType[T](err)。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Foundational idioms always apply: time.Since (1.0+), time.Until (1.8+), errors.Is (1.13+), and fmt.Appendf (1.19+).",
+        "zh": "基础现代习惯始终生效：time.Since（1.0+）、time.Until（1.8+）、errors.Is（1.13+）与 fmt.Appendf（1.19+）。",
+        "ja": "基礎イディオムも常に適用：time.Since（1.0+）、time.Until（1.8+）、errors.Is（1.13+）、fmt.Appendf（1.19+）。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "modern-concurrency-pointers",
+      "title": {
+        "en": "Cut WaitGroup & Pointer Boilerplate",
+        "zh": "精简并发与指针样板",
+        "ja": "WaitGroup とポインタ記述を削減"
+      },
+      "summary": {
+        "en": "Replace manual Add/Done wrappers and temporary pointer variables with Go 1.25 wg.Go and Go 1.26 new(val).",
+        "zh": "在 Go 1.25–1.26 中用 wg.Go 和表达式 new(val) 直接消掉 Add/Done 与临时取址变量。",
+        "ja": "Go 1.25 の wg.Go と 1.26 の new(val) で、手動の Add/Done と一時変数のアドレス取得を省く。"
+      },
+      "before": {
+        "label": {
+          "en": "Pre-1.25 boilerplate",
+          "zh": "旧版样板写法",
+          "ja": "1.25 以前の定型コード"
+        },
+        "format": "code",
+        "meta": "go",
+        "code": "var wg sync.WaitGroup\nwg.Add(1)\ngo func() {\n    defer wg.Done()\n    process(item)\n}()\ntimeout := 30\ncfg := Config{Timeout: &timeout}",
+        "highlight": "defer wg.Done()",
+        "note": {
+          "en": "Manual Add/Done bookkeeping invites leaks, and every pointer field needs a throwaway local variable.",
+          "zh": "手写 Add/Done 容易漏调，每个指针字段还得先声明一次性临时变量再取址。",
+          "ja": "手動の Add/Done は記述漏れを招き、ポインタ項目ごとに使い捨ての一時変数が必要になる。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Go 1.25–1.26 idioms",
+          "zh": "Go 1.25–1.26 现代写法",
+          "ja": "Go 1.25〜1.26 のモダン構文"
+        },
+        "format": "code",
+        "meta": "go",
+        "code": "var wg sync.WaitGroup\nwg.Go(func() {\n    process(item)\n})\ncfg := Config{\n    Timeout: new(30),\n    Debug:   new(true),\n}",
+        "highlight": "Timeout: new(30)",
+        "note": {
+          "en": "On Go 1.26+, also prefer if pathErr, ok := errors.AsType[*os.PathError](err); ok over errors.As(err, &pathErr).",
+          "zh": "Go 1.26+ 同时用 if pathErr, ok := errors.AsType[*os.PathError](err); ok 替代 errors.As(err, &pathErr)。",
+          "ja": "Go 1.26+ では errors.As(err, &pathErr) も errors.AsType[*os.PathError](err) に置き換える。"
+        }
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "legacy-go-pitfalls",
+      "title": {
+        "en": "Legacy Go Traps Replaced Automatically",
+        "zh": "自动替换的旧版 Go 陷阱",
+        "ja": "自動で置き換える旧式 Go パターン"
+      },
+      "summary": {
+        "en": "Catch subtle zero-value JSON bugs, wrapped error misses, and outdated test/split loops whenever modern Go is available.",
+        "zh": "在目标版本支持的前提下，自动消除 JSON omitempty 失效、包装错误漏判与过时测试/切分循环。",
+        "ja": "JSON の omitempty 不具合、ラップ済みエラーの見落とし、古いテスト・分割ループを自動で現代化する。"
+      },
+      "cases": [
+        {
+          "code": "OMITEMPTY",
+          "symptom": {
+            "en": "Zero time.Duration or time.Time fields still appear in marshaled JSON",
+            "zh": "值为零的 time.Duration 或 time.Time 字段依然被序列化进 JSON",
+            "ja": "ゼロ値の time.Duration や time.Time が JSON に出力されてしまう"
+          },
+          "cause": {
+            "en": "json:\"timeout,omitempty\" does not treat zero durations, times, or structs as empty.",
+            "zh": "omitempty 对 time.Duration、time.Time 与结构体零值不生效。",
+            "ja": "omitempty は time.Duration・time.Time・構造体のゼロ値を省略しない。"
+          },
+          "fix": {
+            "en": "Always use json:\"timeout,omitzero\" (Go 1.24+) for time.Duration, time.Time, structs, slices, and maps.",
+            "zh": "在 Go 1.24+ 中对 time.Duration、time.Time、结构体、切片与 map 统一改用 omitzero。",
+            "ja": "Go 1.24+ では time.Duration・time.Time・構造体・スライス・マップに常に omitzero を使う。"
+          }
+        },
+        {
+          "code": "WRAPPED ERR",
+          "symptom": {
+            "en": "err == target misses wrapped errors, or errors.As forces pre-declared pointer vars",
+            "zh": "err == target 漏判包装错误，或 errors.As 每次都要先声明目标指针变量",
+            "ja": "err == target がラップ済みエラーを逃し、errors.As は事前変数宣言が煩雑になる"
+          },
+          "cause": {
+            "en": "Direct comparison ignores error chains, and errors.As(err, &target) predates generic type inference.",
+            "zh": "直接相等比较不会解包错误链，旧版 errors.As 必须传指针地址。",
+            "ja": "直接比較はラップ鎖を辿らず、従来の errors.As は受け取り変数の事前定義を要する。"
+          },
+          "fix": {
+            "en": "Use errors.Is(err, target) (1.13+) for value checks and errors.AsType[*os.PathError](err) (1.26+) for type checks.",
+            "zh": "值比对用 errors.Is(err, target)（1.13+），类型匹配在 1.26+ 统一用 errors.AsType[*os.PathError](err)。",
+            "ja": "値判定は errors.Is（1.13+）、型判定は errors.AsType[*os.PathError](err)（1.26+）を使う。"
+          }
+        },
+        {
+          "code": "TEST & BENCH",
+          "symptom": {
+            "en": "Tests manually wire context.WithCancel and benchmarks still loop with i < b.N",
+            "zh": "测试手写 context.WithCancel + defer cancel()，基准测试仍在写 for i := 0; i < b.N; i++",
+            "ja": "テストで context.WithCancel を手書きし、ベンチマークも i < b.N のまま"
+          },
+          "cause": {
+            "en": "Habitual pre-1.24 testing boilerplate ignores newer testing.T and testing.B helpers.",
+            "zh": "沿用 Go 1.24 之前的测试与基准写法，未采用框架原生生命周期接口。",
+            "ja": "Go 1.24 以前の慣習が残り、testing.T / testing.B の新しいメソッドを使っていない。"
+          },
+          "fix": {
+            "en": "Always use ctx := t.Context() in tests and for b.Loop() for benchmark main loops (Go 1.24+).",
+            "zh": "Go 1.24+ 中测试一律用 ctx := t.Context()，基准测试主循环一律用 for b.Loop()。",
+            "ja": "Go 1.24+ ではテストに ctx := t.Context()、ベンチマークの主ループに for b.Loop() を必ず使う。"
+          }
+        },
+        {
+          "code": "SPLIT LOOP",
+          "symptom": {
+            "en": "Range loops call strings.Split(s, \",\") or write redundant casts like new(int(0))",
+            "zh": "循环遍历仍写 strings.Split(s, \",\")，或给 new() 多写 new(int(0)) 强转",
+            "ja": "反復処理で strings.Split を使い、また new(int(0)) のような冗長キャストが残る"
+          },
+          "cause": {
+            "en": "Eager slice splitting in a range loop and misunderstanding Go 1.26 new(val) type inference.",
+            "zh": "只在 range 中迭代却先切出整片 slice；未利用 Go 1.26 new(val) 的自动类型推断。",
+            "ja": "反復用途にスライス生成版の Split を使い、Go 1.26 の new(val) の型推論を活かしていない。"
+          },
+          "fix": {
+            "en": "Use strings.SplitSeq / FieldsSeq (and bytes.*Seq) in range loops (1.24+), and write new(0) directly without casts (1.26+).",
+            "zh": "Go 1.24+ 遍历切分改用 strings.SplitSeq/FieldsSeq（及 bytes 版）；Go 1.26+ 直接写 new(0) 不加冗余强转。",
+            "ja": "反復分割は strings.SplitSeq/FieldsSeq（1.24+）へ置き換え、new(0) はキャスト無しで書く（1.26+）。"
+          }
+        }
+      ]
+    }
+  ]
+}

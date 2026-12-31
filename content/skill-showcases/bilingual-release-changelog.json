@@ -1,0 +1,313 @@
+{
+  "sourceHash": "20ed6b7cc0e73c2e",
+  "cards": [
+    {
+      "kind": "compare",
+      "id": "user-facing-bilingual-entries",
+      "title": {
+        "en": "User-facing bilingual entries",
+        "zh": "面向用户的双语写法",
+        "ja": "利用者目線のバイリンガル記述"
+      },
+      "summary": {
+        "en": "Writes Chinese release notes for end users first and translates English in lockstep instead of dumping raw commits.",
+        "zh": "先按改动文件写出用户可读的中文源条目，再逐条译成英文，不再照搬 commit 标题。",
+        "ja": "変更ファイルから利用者向け機能を抽出して中国語を原文に書き、英語は翻訳で揃える。"
+      },
+      "before": {
+        "label": {
+          "en": "Raw commit dump",
+          "zh": "照搬 Commit 标题",
+          "ja": "コミット題名の丸写し"
+        },
+        "format": "code",
+        "meta": "git log",
+        "code": "## v0.7.0\n- refactor: extract parser module\n- test: cover new export command\n- fix: new --json export fails on empty list\n- feat: add --json export",
+        "highlight": "fix: new --json export fails",
+        "note": {
+          "en": "Leaks internal refactors and tests, splits a pre-release bugfix away from its feature, and easily misses zh/en copies.",
+          "zh": "混入内部重构与测试，把新功能修复拆成 fix，且容易漏改 docs/zh 或 docs/en。",
+          "ja": "内部リファクタやテストが混ざり、新機能の修正を別項目にし、中英ファイルもずれやすい。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Chinese source → English",
+          "zh": "中文为源 → 英文为译",
+          "ja": "中国語原文 → 英語訳"
+        },
+        "format": "code",
+        "meta": "docs/zh + CHANGELOG.md",
+        "code": "## [0.7.0] - 2026-04-12\n### 新增\n- 支持导出 JSON 结果，空列表也能正常输出\n### Added\n- Export results as JSON, including empty lists",
+        "highlight": "### 新增",
+        "note": {
+          "en": "Folds fixes for new features into Added, drops internal noise, and syncs every CHANGELOG* file found by rg in one pass.",
+          "zh": "新功能修复并入「新增」，过滤内部提交，并用 rg 查全 CHANGELOG* 后一次性同步全部文件。",
+          "ja": "新機能への修正は Added に統合して内部ノイズを除外し、rg で見つけた全 CHANGELOG* を一括更新する。"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "id": "single-source-versioning",
+      "title": {
+        "en": "Single-source version per stack",
+        "zh": "按语言栈定版本真源",
+        "ja": "スタック別の単一バージョン管理"
+      },
+      "summary": {
+        "en": "Anchors each language stack to one canonical version file or tag so bumping a release never drifts across copies.",
+        "zh": "为不同技术栈指定唯一版本来源，消除发版时手动多处改号带来的不一致。",
+        "ja": "言語スタックごとに真源を1か所へ固定し、リリース時の複数箇所の手修正によるズレを防ぐ。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Language stack",
+        "zh": "语言栈",
+        "ja": "言語スタック"
+      },
+      "toLabel": {
+        "en": "Canonical source",
+        "zh": "单一版本源",
+        "ja": "単一バージョン真源"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Python (uv + hatchling)",
+            "zh": "Python（uv + hatchling）",
+            "ja": "Python（uv + hatchling）"
+          },
+          "target": {
+            "en": "src/<pkg>/__about__.py",
+            "zh": "src/<pkg>/__about__.py",
+            "ja": "src/<pkg>/__about__.py"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Set dynamic = [\"version\"] and [tool.hatch.version] path in pyproject.toml, re-export in __init__.py, and verify tag == __about__ before publishing.",
+            "zh": "pyproject.toml 配 dynamic = [\"version\"] 与 [tool.hatch.version]，__init__.py 重导出，发布前校验 tag 与 __about__ 一致。",
+            "ja": "pyproject.toml の dynamic = [\"version\"] と [tool.hatch.version] で参照し、__init__.py から再公開。公開前にタグ一致を検証する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Go CLI / service",
+            "zh": "Go 项目",
+            "ja": "Go プロジェクト"
+          },
+          "target": {
+            "en": "Git tag + -ldflags",
+            "zh": "Git tag + -ldflags",
+            "ja": "Git タグ + -ldflags"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Keep var version = \"dev\" in source and inject the Git tag via -ldflags during CI release builds.",
+            "zh": "源码保留 var version = \"dev\"，CI 发布时通过 -ldflags 注入 Git tag，以 tag 为版本真源。",
+            "ja": "コードには var version = \"dev\" を置き、CI ビルド時に -ldflags で Git タグを注入する。"
+          }
+        },
+        {
+          "when": {
+            "en": "npm multi-platform",
+            "zh": "npm 多平台包",
+            "ja": "npm マルチプラットフォーム"
+          },
+          "target": {
+            "en": "set-npm-version.mjs",
+            "zh": "发版脚本批量写入",
+            "ja": "公開スクリプト一括更新"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Leave npm/*/package.json at 0.0.0-dev; stamp the main and platform packages together and lock exact optionalDependencies versions.",
+            "zh": "平时 npm/*/package.json 占位 0.0.0-dev，发版脚本一次写入主包与平台包，主包用 optionalDependencies 精确锁版本。",
+            "ja": "普段は npm/*/package.json を 0.0.0-dev にし、公開スクリプトで本体と各 OS パッケージを一括更新して optionalDependencies を厳密固定。"
+          }
+        },
+        {
+          "when": {
+            "en": "Frontend app",
+            "zh": "前端项目",
+            "ja": "フロントエンド"
+          },
+          "target": {
+            "en": "package.json",
+            "zh": "package.json",
+            "ja": "package.json"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Inject the version into the UI at build time and link it to the matching locale changelog page in a new tab.",
+            "zh": "构建时注入 UI 显示，版本号点击后新开标签跳转对应语言的 changelog 页。",
+            "ja": "ビルド時に UI へ注入し、バージョン表示をクリックすると対応言語の changelog を新しいタブで開く。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Probe layout first with rg --files -g 'CHANGELOG*' -g 'changelog*' instead of assuming root paths; preserve existing historical filenames.",
+        "zh": "先用 rg --files -g 'CHANGELOG*' -g 'changelog*' 探测真源路径，不假设布局；历史文件名带 typo 也沿用现状。",
+        "ja": "パスを決め打ちせず先に rg --files -g 'CHANGELOG*' -g 'changelog*' で配置を把握し、既存のファイル名表記を保つ。"
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "release-and-tag-pipeline",
+      "title": {
+        "en": "Release & CI publishing flow",
+        "zh": "版本发布与门禁流程",
+        "ja": "リリースと CI 公開フロー"
+      },
+      "summary": {
+        "en": "Orders commit-file auditing, bilingual sync, quality gates, and split registry publishing before tagging a release.",
+        "zh": "按改动核查、双语同步、质量门禁到拆分发布的顺序推进，降低半途失败与漏更返工。",
+        "ja": "変更ファイル確認、中英同期、品質ゲート、分離公開の順に進めて手戻りと公開事故を抑える。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Audit",
+            "zh": "查范围",
+            "ja": "差分確認"
+          },
+          "title": {
+            "en": "Inspect files touched by every commit",
+            "zh": "逐 commit 查改动文件",
+            "ja": "コミット毎に変更ファイルを確認"
+          },
+          "detail": {
+            "en": "Run git rev-list from the previous tag to HEAD with git show --name-only so user-facing scope is judged from real files, not subjects.",
+            "zh": "从上个 tag 到 HEAD 跑 git rev-list 与 git show --name-only，按真实改动文件判断用户可见性，不凭标题猜。",
+            "ja": "前回タグ〜HEAD を git rev-list と git show --name-only で辿り、題名の推測ではなく変更ファイルで影響を判定する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Sync",
+            "zh": "双语同步",
+            "ja": "中英同期"
+          },
+          "title": {
+            "en": "Update all changelogs and READMEs together",
+            "zh": "一次同步全部日志与 README",
+            "ja": "全 changelog と README を一括更新"
+          },
+          "detail": {
+            "en": "Draft Chinese entries first, translate to English, confirm the release date with the user, and update all 2–3 changelog files plus READMEs.",
+            "zh": "先写中文条目再译英文，与用户确认发版日期，一次性更新全部 2–3 份 changelog 及中英文 README。",
+            "ja": "中国語原文を書いて英語へ翻訳し、公開日をユーザーと確認した上で2〜3か所の changelog と README を同時更新する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Gate",
+            "zh": "质量门禁",
+            "ja": "品質関門"
+          },
+          "title": {
+            "en": "Pass lint, tests, and version parity",
+            "zh": "过 lint、测试与版本一致校验",
+            "ja": "lint・テスト・版一致を通過"
+          },
+          "detail": {
+            "en": "Run lint, test, and coverage gates and verify the single version source matches the vX.Y.Z tag before pushing it.",
+            "zh": "先通过 lint、测试与覆盖率门禁，确认单一版本源与 vX.Y.Z tag 一致后再打 tag。",
+            "ja": "lint・テスト・カバレッジを通し、単一真源のバージョンと vX.Y.Z タグの一致を確認してからタグを打つ。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Publish",
+            "zh": "分步发布",
+            "ja": "公開実行"
+          },
+          "title": {
+            "en": "Publish PyPI and native npm packages cleanly",
+            "zh": "拆分构建发布与多平台分发",
+            "ja": "PyPI と各 OS npm パッケージを公開"
+          },
+          "detail": {
+            "en": "Separate uv build --no-sources and uv publish for PyPI; publish npm native binaries only for supported os/cpu targets with OIDC id-token: write.",
+            "zh": "PyPI 拆分 uv build --no-sources 与 uv publish；npm 按支持的 os/cpu 发平台包并开 OIDC id-token: write，不为不支持平台发假包。",
+            "ja": "PyPI は uv build --no-sources と uv publish を分離。npm は対応 os/cpu のみ OIDC（id-token: write）で公開し仮パッケージは出さない。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "diagnose",
+      "id": "publish-failure-recovery",
+      "title": {
+        "en": "Publish errors & partial recovery",
+        "zh": "发布报错与半失败恢复",
+        "ja": "公開エラーと途中失敗の復旧"
+      },
+      "summary": {
+        "en": "Resolves OIDC auth errors, local npm path traps, and partially failed releases from registry truth rather than guesswork.",
+        "zh": "定位 OIDC 鉴权报错、npm 本地路径坑和半成功发布，按实际注册表状态安全恢复。",
+        "ja": "OIDC 認証失敗、npm パス誤解釈、途中失敗リリースを推測せずレジストリ実態から復旧する。"
+      },
+      "cases": [
+        {
+          "code": "E401",
+          "symptom": {
+            "en": "npm Trusted Publishing fails with E401",
+            "zh": "npm OIDC 信任发布报 E401",
+            "ja": "npm Trusted Publishing で E401 が発生"
+          },
+          "cause": {
+            "en": "An empty NODE_AUTH_TOKEN env var is still configured alongside id-token: write.",
+            "zh": "workflow 配置了 id-token: write，但同时设置了空的 NODE_AUTH_TOKEN。",
+            "ja": "id-token: write を設定しつつ、空の NODE_AUTH_TOKEN 環境変数が残っている。"
+          },
+          "fix": {
+            "en": "Remove the empty NODE_AUTH_TOKEN so npm authenticates through OIDC cleanly.",
+            "zh": "删除空的 NODE_AUTH_TOKEN，让 OIDC 信任发布正常生效。",
+            "ja": "空の NODE_AUTH_TOKEN を削除し、OIDC 認証だけで公開させる。"
+          }
+        },
+        {
+          "code": "npm publish",
+          "symptom": {
+            "en": "Publishing a local directory resolves as a Git URL",
+            "zh": "发布本地目录被解析成 Git 地址",
+            "ja": "ローカル公開が Git URL として解決される"
+          },
+          "cause": {
+            "en": "Passing npm/pkg-dir without a leading ./ causes npm to treat it as a package spec.",
+            "zh": "参数未带 ./ 前缀，被 npm 当成 package spec 推导成 Git 仓库路径。",
+            "ja": "先頭に ./ を付けずに渡したため、npm が package spec と誤解釈した。"
+          },
+          "fix": {
+            "en": "Always include the ./ prefix: npm publish ./npm/pkg-dir.",
+            "zh": "本地目录一律带 ./ 前缀：npm publish ./npm/pkg-dir。",
+            "ja": "必ず ./ を付けて npm publish ./npm/pkg-dir を実行する。"
+          }
+        },
+        {
+          "code": "partial tag",
+          "symptom": {
+            "en": "Rerunning a failed release job still runs old code",
+            "zh": "重跑失败的发布 job 仍拉取旧代码",
+            "ja": "失敗ジョブを再実行しても旧コードが走る"
+          },
+          "cause": {
+            "en": "GitHub Actions checks out the commit the immutable tag still points to, ignoring later fixes.",
+            "zh": "Actions 按原 tag 指向的旧 commit 取代码，直接 rerun 不会包含修复提交。",
+            "ja": "Actions はタグが指す旧コミットをチェックアウトするため、後の修正が入らない。"
+          },
+          "fix": {
+            "en": "Prefer shipping a new patch version; inspect state with npm view <pkg>@<ver> version --json, and only retag when the publish script skips existing versions via npm view.",
+            "zh": "优先发新 patch 版本；用 npm view <pkg>@<ver> version --json 查清断点，仅当发布脚本会 skip 已存在版本时才删 tag 重打。",
+            "ja": "新パッチ版の発行を優先。npm view <pkg>@<ver> version --json で実態を調べ、既存版を skip する冪等スクリプトがある場合のみタグを打ち直す。"
+          }
+        }
+      ]
+    }
+  ]
+}

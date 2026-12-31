@@ -1,0 +1,396 @@
+{
+  "sourceHash": "15b679fede5420ed",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "type-style-matrix",
+      "title": {
+        "en": "Match Article Structure to Illustration Type",
+        "zh": "按文章信息结构匹配配图类型",
+        "ja": "記事の構造に合わせて図解タイプを選ぶ"
+      },
+      "summary": {
+        "en": "Separate information structure (Type) from visual aesthetics (Style) and combine them freely — or pick a bundled preset.",
+        "zh": "把信息结构（Type）与视觉风格（Style）拆开自由组合，或直接用预设一键选定。",
+        "ja": "情報構造（Type）と見た目（Style）を分離して組み合わせ、必要ならプリセットで一括指定する。"
+      },
+      "layout": "decision",
+      "fromLabel": {
+        "en": "Content Need",
+        "zh": "内容表达需求",
+        "ja": "伝えたい内容"
+      },
+      "toLabel": {
+        "en": "Type & Pairing",
+        "zh": "配图类型与搭配",
+        "ja": "タイプと組み合わせ"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "Data, metrics, or technical specs",
+            "zh": "数据、指标或技术原理",
+            "ja": "データ・指標・技術仕様"
+          },
+          "target": {
+            "en": "infographic",
+            "zh": "infographic",
+            "ja": "infographic"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Combine with --style blueprint or --preset tech-explainer for clear technical callouts.",
+            "zh": "常搭配 --style blueprint 或 --preset tech-explainer，清晰呈现技术要点。",
+            "ja": "--style blueprint や --preset tech-explainer と組み合わせて技術要素を整理する。"
+          }
+        },
+        {
+          "when": {
+            "en": "Step-by-step processes or workflows",
+            "zh": "步骤、流程或状态流转",
+            "ja": "手順・業務フロー・処理経路"
+          },
+          "target": {
+            "en": "flowchart",
+            "zh": "flowchart",
+            "ja": "flowchart"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Maps sequence, branching decisions, and handoffs without dense prose.",
+            "zh": "直观表达先后顺序、分支判断与交接节点，替代大段文字说明。",
+            "ja": "処理順や分岐、受け渡しを短いノードで示し、長い説明文を省く。"
+          }
+        },
+        {
+          "when": {
+            "en": "Side-by-side options or trade-offs",
+            "zh": "方案对比或取舍权衡",
+            "ja": "選択肢の比較やトレードオフ"
+          },
+          "target": {
+            "en": "comparison",
+            "zh": "comparison",
+            "ja": "comparison"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Contrasts approaches on matched axes so differences stand out immediately.",
+            "zh": "按同一维度并列对照，让不同方案的差异一眼可见。",
+            "ja": "同じ比較軸で並べて違いをひと目で伝える。"
+          }
+        },
+        {
+          "when": {
+            "en": "Models, architectures, or history",
+            "zh": "方法论模型、系统架构或演变历程",
+            "ja": "モデル・アーキテクチャ・変遷"
+          },
+          "target": {
+            "en": "framework / timeline",
+            "zh": "framework / timeline",
+            "ja": "framework / timeline"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Use framework for layered systems and timeline for chronological evolution.",
+            "zh": "分层结构与概念框架用 framework，按时间推进的演进用 timeline。",
+            "ja": "階層モデルには framework、時系列の変化には timeline を使う。"
+          }
+        },
+        {
+          "when": {
+            "en": "Narratives or emotional beats",
+            "zh": "叙事段落或情绪氛围",
+            "ja": "物語や感情を描く場面"
+          },
+          "target": {
+            "en": "scene",
+            "zh": "scene",
+            "ja": "scene"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Pair with warm or watercolor; visualize the underlying concept, never a literal metaphor.",
+            "zh": "适合搭配 warm 或 watercolor；遇到隐喻时画底层概念，而非字面物象。",
+            "ja": "warm や watercolor と好相性。比喩は文字通りに描かず背後にある概念を視覚化する。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Core styles include notion, warm, minimal, blueprint, watercolor, and elegant. Add --palette (macaron, warm, neon, mono-ink) to override colors without changing style.",
+        "zh": "风格可选 notion、warm、minimal、blueprint、watercolor、elegant 等；追加 --palette（macaron、warm、neon、mono-ink）只改配色不改画风。",
+        "ja": "スタイルは notion / warm / minimal / blueprint / watercolor / elegant 等から選択。--palette を足すと画風を変えずに配色だけ差し替えられる。"
+      }
+    },
+    {
+      "kind": "compare",
+      "id": "vague-vs-structured-prompt",
+      "title": {
+        "en": "Ad-Hoc Request vs. Structured Prompt File",
+        "zh": "随手一句提示词对比结构化 Prompt 文件",
+        "ja": "曖昧な指示 vs. 構造化プロンプトファイル"
+      },
+      "summary": {
+        "en": "A style name alone is insufficient. Each illustration-{NN}.md file embeds concrete rendering rules, resolved colors, and conceptual framing.",
+        "zh": "只写风格名远远不够。每个 illustration-{NN}.md 都会写清渲染规则、解析后的色值与概念画面。",
+        "ja": "スタイル名だけでは不十分。各 illustration-{NN}.md に描画規則、確定色、概念設計を埋め込む。"
+      },
+      "before": {
+        "label": {
+          "en": "Vague Prompt",
+          "zh": "含糊提示词",
+          "ja": "曖昧なプロンプト"
+        },
+        "format": "code",
+        "meta": "ad-hoc prompt",
+        "content": {
+          "en": "Draw a blueprint infographic for section 2.\nShow the \"building a bridge\" metaphor\nbetween cache and database.",
+          "zh": "给第 2 节画一张 blueprint 信息图。\n按文章里的比喻画一座连接缓存和数据库的“桥”。",
+          "ja": "第2節用に blueprint のインフォグラフィックを描いて。\nキャッシュとDBをつなぐ「橋」の比喩をそのまま図にして。"
+        },
+        "highlight": {
+          "en": "\"building a bridge\" metaphor",
+          "zh": "“桥”",
+          "ja": "「橋」の比喩"
+        },
+        "note": {
+          "en": "Relies on a bare style name and illustrates a metaphor literally instead of its concept.",
+          "zh": "只提了风格名缺少渲染细节，且把隐喻按字面画成实景桥，偏离原意。",
+          "ja": "スタイル名頼みで描画規約が欠け、比喩を文字通りに描いてしまう。"
+        }
+      },
+      "after": {
+        "label": {
+          "en": "Structured Prompt File",
+          "zh": "结构化 Prompt 文件",
+          "ja": "構造化プロンプト"
+        },
+        "format": "code",
+        "meta": "illustration-01.md",
+        "code": "---\ntype: infographic\nstyle: blueprint\npalette: mono-ink\n---\n## Visual Design\nCopy rendering rules + resolved colors from style & palette files\n## Illustration Prompt: cache-to-DB sync flow (concept, not bridge)",
+        "highlight": "Copy rendering rules + resolved colors from style & palette files",
+        "note": {
+          "en": "Includes YAML frontmatter, content context, resolved style/palette rules, and concept-first prompt.",
+          "zh": "包含 YAML frontmatter、内容上下文、从参考文件拷贝的渲染与配色规则，以及概念化的画面描述。",
+          "ja": "YAML frontmatter・文脈・参照から転記した描画/配色規則・概念ベースの指示をすべて備える。"
+        }
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "five-step-workflow",
+      "title": {
+        "en": "Six-Stage Workflow with Blocking Gates",
+        "zh": "带阻塞与确认卡点的六步工作流",
+        "ja": "ブロック関門と確認を挟む6段階フロー"
+      },
+      "summary": {
+        "en": "Load workspace preferences first, confirm settings in one concise batch, outline every slot, and write prompt files beside the article.",
+        "zh": "先检查项目配置再分析正文，用单次提问确认参数，生成大纲后在文章同目录输出提示词文件。",
+        "ja": "まず設定を確認してから記事を分析し、1回の質問で条件を確定して構成案とプロンプトを出力する。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "Step 0",
+            "zh": "步骤 0",
+            "ja": "手順 0"
+          },
+          "title": {
+            "en": "Check project EXTEND.md",
+            "zh": "检查项目根目录 EXTEND.md",
+            "ja": "プロジェクト直下の EXTEND.md を確認"
+          },
+          "detail": {
+            "en": "Blocking check via test -f EXTEND.md. Load saved preferences if found, or complete first-time setup before proceeding.",
+            "zh": "阻塞项：仅检查项目根目录是否存在 EXTEND.md；找到则读取展示，缺失则先跑首次初始化。",
+            "ja": "ブロッキング確認。存在すれば設定を読み込み、無ければ先に初回セットアップを完了する。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 1",
+            "zh": "步骤 1",
+            "ja": "手順 1"
+          },
+          "title": {
+            "en": "Analyze content & save refs",
+            "zh": "分析文章结构并保存参考图",
+            "ja": "記事内容を分析し参照画像を保存"
+          },
+          "detail": {
+            "en": "Identify content type, purpose, 2–5 core arguments, and high-value visual slots; convert metaphors to underlying concepts.",
+            "zh": "提炼文章类型、配图目的、2–5 个核心论点与插图位置，并将隐喻转为底层概念。",
+            "ja": "記事タイプ・目的・2〜5個の要点・挿入位置を特定し、比喩は背後概念へ変換する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 2",
+            "zh": "步骤 2",
+            "ja": "手順 2"
+          },
+          "title": {
+            "en": "Confirm settings in one prompt",
+            "zh": "单次提问确认配图参数",
+            "ja": "1回の質問で設定を確定"
+          },
+          "detail": {
+            "en": "One AskUserQuestion (max 4 Qs): Preset/Type and Density are required; skip Style if a preset is chosen; ask Language only on mismatch.",
+            "zh": "一次 AskUserQuestion 最多 4 题：必问预设/类型与密度；选了预设就跳过风格；语言不一致时再问语言。",
+            "ja": "1回の AskUserQuestion（最大4問）でタイプ/プリセットと密度を必須確認。プリセット時はスタイルを省略。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "Step 3",
+            "zh": "步骤 3",
+            "ja": "手順 3"
+          },
+          "title": {
+            "en": "Generate outline.md",
+            "zh": "生成配图大纲 outline.md",
+            "ja": "outline.md を生成"
+          },
+          "detail": {
+            "en": "Save frontmatter (type, density, style, palette, image_count) plus each slot's position, purpose, visual content, and filename.",
+            "zh": "写入类型、密度、风格、调色板与数量，并逐条记录每张图的位置、目的、画面内容与文件名。",
+            "ja": "メタ情報と各図版の挿入位置・目的・視覚内容・ファイル名を一覧化する。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "Step 4–5",
+            "zh": "步骤 4–5",
+            "ja": "手順 4–5"
+          },
+          "title": {
+            "en": "Write illustration-{NN}.md & report",
+            "zh": "生成提示词文件并汇报清单",
+            "ja": "illustration-{NN}.md を出力し報告"
+          },
+          "detail": {
+            "en": "Read style and palette references, write one prompt file per slot beside article.md (append -1, -2 on conflict), and report next steps.",
+            "zh": "先读风格与调色板参考文件再落盘提示词（同名追加 -1、-2），最后输出完成清单与引用格式。",
+            "ja": "スタイル/配色定義を読み込んで記事と同階層へ出力（重複時は -1/-2 を付与）し、次手順を報告する。"
+          },
+          "state": "normal"
+        }
+      ],
+      "loopLabel": {
+        "en": "Edit prompt → regenerate image | Delete → remove file, article reference, and outline entry",
+        "zh": "修改：改提示词后重出图｜删除：删文件、清正文引用并更新大纲",
+        "ja": "修正：プロンプト更新後に再生成｜削除：ファイル・記事参照・outline を同期削除"
+      },
+      "callout": {
+        "en": "Outputs prompt files only — never runs image generation itself.",
+        "zh": "本 skill 只输出绘图提示词文件，不直接调用生图。",
+        "ja": "出力はプロンプトファイルのみで、画像生成自体は実行しない。"
+      }
+    },
+    {
+      "kind": "route",
+      "id": "palette-override-precedence",
+      "title": {
+        "en": "Palette Resolution Precedence",
+        "zh": "调色板生效优先级",
+        "ja": "配色の優先順位ルール"
+      },
+      "summary": {
+        "en": "Color overrides follow a strict top-down fallback chain so you can recolor any rendering style predictably.",
+        "zh": "调色板按固定层级依次回退，只覆盖色彩而不改变已选渲染风格。",
+        "ja": "色の指定は上位から順にフォールバックし、描画スタイルを保ったまま配色を確定する。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Override Source",
+        "zh": "配置来源",
+        "ja": "指定元"
+      },
+      "toLabel": {
+        "en": "Resolved Palette",
+        "zh": "最终采用配色",
+        "ja": "適用される配色"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "1. Explicit --palette flag",
+            "zh": "1. 显式传入 --palette 参数",
+            "ja": "1. 明示的な --palette 指定"
+          },
+          "target": {
+            "en": "CLI override",
+            "zh": "命令行覆盖",
+            "ja": "CLI 優先"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Highest priority: applies macaron, warm, neon, or mono-ink colors over any style.",
+            "zh": "最高优先级：直接套用 macaron、warm、neon 或 mono-ink，覆盖预设与默认配置。",
+            "ja": "最優先。macaron / warm / neon / mono-ink で任意のスタイルの配色を上書きする。"
+          }
+        },
+        {
+          "when": {
+            "en": "2. Selected --preset shortcut",
+            "zh": "2. 选用了 --preset 预设",
+            "ja": "2. --preset ショートカット指定"
+          },
+          "target": {
+            "en": "Preset palette",
+            "zh": "预设内置配色",
+            "ja": "プリセット配色"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Uses the optional palette bundled into presets such as --preset tech-explainer.",
+            "zh": "使用预设打包好的调色板，与类型、风格一次到位。",
+            "ja": "--preset tech-explainer 等に含まれる配色を適用する。"
+          }
+        },
+        {
+          "when": {
+            "en": "3. Project EXTEND.md setting",
+            "zh": "3. 项目 EXTEND.md 默认项",
+            "ja": "3. EXTEND.md の既定設定"
+          },
+          "target": {
+            "en": "preferred_palette",
+            "zh": "preferred_palette",
+            "ja": "preferred_palette"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Applies the workspace default captured during Step 0 setup when neither flag nor preset overrides it.",
+            "zh": "未显式指定且预设未覆盖时，沿用步骤 0 读取的工作区默认调色板。",
+            "ja": "CLI やプリセット指定が無い場合、手順 0 で読み込んだ作業領域の既定配色を使う。"
+          }
+        },
+        {
+          "when": {
+            "en": "4. No override specified",
+            "zh": "4. 未设置任何覆盖",
+            "ja": "4. 上書き指定なし"
+          },
+          "target": {
+            "en": "Style built-in colors",
+            "zh": "风格原生配色",
+            "ja": "スタイル標準色"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "Reads and copies the default color values defined inside the chosen style reference file.",
+            "zh": "直接读取并写入所选风格参考文件里的默认配色。",
+            "ja": "選択したスタイル定義ファイルに組み込まれた標準カラーをそのまま転記する。"
+          }
+        }
+      ]
+    }
+  ]
+}

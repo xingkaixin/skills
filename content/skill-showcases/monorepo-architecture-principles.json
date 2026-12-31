@@ -1,0 +1,415 @@
+{
+  "sourceHash": "27c4c17e063aa413",
+  "cards": [
+    {
+      "kind": "route",
+      "id": "one-way-dependency-dag",
+      "title": {
+        "en": "One-Way Monorepo Layer Stack",
+        "zh": "单向依赖分层范式",
+        "ja": "単方向依存のモノレポ層構成"
+      },
+      "summary": {
+        "en": "Enforce a strict top-down dependency DAG where contracts stay logic-free and static content sites stay outside the graph.",
+        "zh": "用单向 DAG 约束 apps 与 packages 依赖方向：契约层最薄无逻辑，内容站彻底解耦出依赖图。",
+        "ja": "アプリから契約層への単方向 DAG を徹底し、契約層を無ロジックに保ちつつ SSG サイトを依存図から分離する。"
+      },
+      "layout": "layers",
+      "fromLabel": {
+        "en": "Workspace layer",
+        "zh": "目录分层",
+        "ja": "ワークスペース層"
+      },
+      "toLabel": {
+        "en": "Boundary role",
+        "zh": "职责边界",
+        "ja": "責務境界"
+      },
+      "rows": [
+        {
+          "when": {
+            "en": "apps/web & apps/api|worker",
+            "zh": "apps/web 与 apps/api|worker",
+            "ja": "apps/web と apps/api|worker"
+          },
+          "target": {
+            "en": "Edge & Orchestration",
+            "zh": "应用与编排边缘",
+            "ja": "エッジ・編成層"
+          },
+          "tone": "ink",
+          "detail": {
+            "en": "SPA clients and server transaction boundaries; side effects live here, while business rules stay in domain packages.",
+            "zh": "客户端 SPA 与服务端编排/事务边界；副作用推到这一层，不直接堆砌业务规则。",
+            "ja": "SPA クライアントとサーバーのトランザクション境界。副作用をここに押し出し、業務ルールは持たせない。"
+          }
+        },
+        {
+          "when": {
+            "en": "packages/core|domain & packages/db",
+            "zh": "packages/core|domain 与 packages/db",
+            "ja": "packages/core|domain と packages/db"
+          },
+          "target": {
+            "en": "Pure Rules & Storage",
+            "zh": "纯业务规则与持久化",
+            "ja": "純粋ロジック・永続化"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "Environment-agnostic pure business functions with unit tests per rule; packages/db is depended on only by server apps.",
+            "zh": "core/domain 下沉为环境无关纯函数并逐条配单测；db 持久化层只允许服务端依赖。",
+            "ja": "core/domain は環境非依存の純粋関数として単体テストを添え、db パッケージはサーバー側からのみ依存する。"
+          }
+        },
+        {
+          "when": {
+            "en": "packages/contracts|shared-types",
+            "zh": "packages/contracts|shared-types",
+            "ja": "packages/contracts|shared-types"
+          },
+          "target": {
+            "en": "Single Contract Layer",
+            "zh": "唯一共享契约层",
+            "ja": "単一契約レイヤー"
+          },
+          "tone": "accent",
+          "detail": {
+            "en": "The sole shared surface across frontend and backend: data shapes only, zero runtime logic — the lower the layer, the thinner it stays.",
+            "zh": "唯一被多方共享的最底层：只放数据形状、不放逻辑；被越多方依赖的包越薄。",
+            "ja": "フロントとバックエンド唯一の共有面。データ形状のみ置きロジックは置かず、下層ほど薄く保つ。"
+          }
+        },
+        {
+          "when": {
+            "en": "apps/www|docs (outside DAG)",
+            "zh": "apps/www|docs（独立于 DAG）",
+            "ja": "apps/www|docs（DAG 外で独立）"
+          },
+          "target": {
+            "en": "True SSG Content Site",
+            "zh": "完全解耦的内容站",
+            "ja": "完全分離の SSG サイト"
+          },
+          "tone": "warn",
+          "detail": {
+            "en": "Marketing and docs sites stay outside the app dependency graph so body text ships in initial HTML for search engines and AI.",
+            "zh": "营销与文档站采用真 SSG，不进入应用依赖图，确保正文直出初始 HTML 供搜索引擎与 AI 读取。",
+            "ja": "マーケティング・ドキュメントはアプリ依存図から外した真の SSG とし、本文を初期 HTML に直接出力する。"
+          }
+        }
+      ],
+      "callout": {
+        "en": "Toolchain: pnpm workspace + Turbo, with a per-package AGENTS.md documenting boundaries, dependency direction, and runtime traps.",
+        "zh": "工具链标配 pnpm workspace + Turbo；每个包配 AGENTS.md 记录职责边界、依赖方向与运行时陷阱。",
+        "ja": "pnpm workspace + Turbo を標準とし、各パッケージの AGENTS.md に責務境界・依存方向・実行時の罠を明記する。"
+      }
+    },
+    {
+      "kind": "flow",
+      "id": "bottom-up-extraction",
+      "title": {
+        "en": "Bottom-Up Split & Phased Governance",
+        "zh": "自底向上拆分与分批治理",
+        "ja": "ボトムアップ分割と段階的ガバナンス"
+      },
+      "summary": {
+        "en": "Gate rewrites on real pain first, then extract bottom shared packages before splitting apps or wiring CI.",
+        "zh": "先按痛点与成本门禁评估 Go/Hold/Drop，再严格按「底层共享包 → 应用 → 流水线」自底向上小步拆分。",
+        "ja": "書き換え前に痛みとコストを判定し、共有基盤→アプリ分割→CI接続の順でロールバック可能に進める。"
+      },
+      "steps": [
+        {
+          "badge": {
+            "en": "GATE",
+            "zh": "痛点门禁",
+            "ja": "実施判定"
+          },
+          "title": {
+            "en": "Audit cost vs pain and tag Go / Hold / Drop",
+            "zh": "先出评估文档，逐条标注 Go / Hold / Drop",
+            "ja": "コスト対効果で Go / Hold / Drop を判定"
+          },
+          "detail": {
+            "en": "If there is no near-term release, performance, or maintenance pain, do not rewrite; internalize contract boundaries into the current stack at low cost.",
+            "zh": "短期无发布、性能或维护痛点就不重写；先把稳定契约硬边界低成本内化到现有栈，评估不直接进实施。",
+            "ja": "短期的なリリース・性能・保守の痛みが無ければ書き換えず、契約境界だけ低コストに既存構成へ取り込む。"
+          },
+          "state": "gate"
+        },
+        {
+          "badge": {
+            "en": "STEP 1",
+            "zh": "先抽底层",
+            "ja": "下層抽出"
+          },
+          "title": {
+            "en": "Extract lowest shared packages with unit tests",
+            "zh": "先抽纯逻辑、类型与契约包并补齐单测",
+            "ja": "最下層の共有ロジック・型・契約を先に切り出す"
+          },
+          "detail": {
+            "en": "Never start splitting from the app side; invert dependencies from the bottom so every step stays immediately fixable and rollbackable.",
+            "zh": "切忌从应用侧开拆；从最底层共享包入手，保证每一步可即时修复、可独立回滚。",
+            "ja": "アプリ側からは割らない。依存を逆転させて最下層から抜くことで、各段階を即修正・即戻し可能にする。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "STEP 2",
+            "zh": "分批拆分",
+            "ja": "段階分割"
+          },
+          "title": {
+            "en": "Split apps in P0/P1/P2 batches with explicit non-goals",
+            "zh": "按 P0/P1/P2 小步拆应用并写明「不做什么」",
+            "ja": "P0/P1/P2 で小刻みにアプリを分け非対象を明示"
+          },
+          "detail": {
+            "en": "Keep every batch minimal, verifiable, and measurable; when debt is confirmed structural, close it once at the boundary rather than patching ad hoc.",
+            "zh": "每批最小改动、可回归、可度量，显式声明不做什么；确认结构性债务时在边界一次性收口，不零散打补丁。",
+            "ja": "各バッチを最小変更・回帰可能に保ち非対象を宣言。構造的負債は場当たり修正せず境界で一度に閉じる。"
+          },
+          "state": "normal"
+        },
+        {
+          "badge": {
+            "en": "STEP 3",
+            "zh": "接流水线",
+            "ja": "CI接続"
+          },
+          "title": {
+            "en": "Wire Turbo and CI pipelines last",
+            "zh": "最后接入 Turbo 与 CI 流水线",
+            "ja": "最後に Turbo と CI パイプラインを接続"
+          },
+          "detail": {
+            "en": "Only automate build and check orchestration after package boundaries and dependency direction have stabilized.",
+            "zh": "待包边界与单向依赖稳定后再配置 Turbo 编排和 CI，避免在变动结构上反复调流水线。",
+            "ja": "パッケージ境界と依存方向が固まってから Turbo・CI を組み、構造変更のたびに設定を壊す無駄を避ける。"
+          },
+          "state": "normal"
+        }
+      ]
+    },
+    {
+      "kind": "compare",
+      "id": "deep-modules-single-path",
+      "title": {
+        "en": "Deep Modules & Single Data Path",
+        "zh": "深模块设计与单一数据路径",
+        "ja": "深いモジュールと単一データ経路"
+      },
+      "summary": {
+        "en": "Reject speculative adapters, cache-bypass forks, fake SSG shells, and blanket rewrites in favor of deep, semantic boundaries.",
+        "zh": "用深模块、单向数据链路与按域分层替代假想抽象、兜底分叉、假 SSG 和教条式全量重写。",
+        "ja": "早すぎる抽象・キャッシュ迂回分岐・擬似 SSG・全面書き換えを避け、深い境界と単一経路を守る。"
+      },
+      "before": {
+        "label": {
+          "en": "Structural anti-patterns",
+          "zh": "常见架构反模式",
+          "ja": "構造的なアンチパターン"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "SHALLOW",
+              "zh": "浅层透传",
+              "ja": "薄い仲介"
+            },
+            "text": {
+              "en": "Pre-emptive single-adapter wrappers and pass-through layers (measuring depth by LOC/interface rewards bloat).",
+              "zh": "为一个假想变化预留单个 adapter，或按「实现行数/接口行数」机械度量模块深度。",
+              "ja": "将来の変化を想定した1件だけの adapter や、実装行数/IF行数で深さを測る形骸指標。"
+            }
+          },
+          {
+            "tag": {
+              "en": "FORKED",
+              "zh": "读取分叉",
+              "ja": "読込分岐"
+            },
+            "text": {
+              "en": "Fallback read forks that bypass local cache to read raw sources whenever source data updates.",
+              "zh": "源数据更新就绕过本地缓存直读原始数据的「缓存 + 直读」双路径。",
+              "ja": "元データ更新時にローカルキャッシュを迂回して生データ直読へ分岐する二重経路。"
+            }
+          },
+          {
+            "tag": {
+              "en": "FAKE SSG",
+              "zh": "假 SSG",
+              "ja": "擬似 SSG"
+            },
+            "text": {
+              "en": "Wrapping a client React app in an SSG shell, or forcing HTTP TTL expiry onto a persistent local index.",
+              "zh": "给客户端应用套一层 SSG 壳，或把 HTTP cache 的 TTL 失效语义硬套到本地持久索引。",
+              "ja": "SPA に SSG の殻だけ被せる構成や、ローカル永続索引へ HTTP の TTL 失効を当てはめる誤用。"
+            }
+          },
+          {
+            "tag": {
+              "en": "GOD UI",
+              "zh": "上帝组件",
+              "ja": "巨大 UI"
+            },
+            "text": {
+              "en": "1000-line components with dozens of useState hooks, or dogmatic blanket migrations of all state.",
+              "zh": "千行级加几十个 useState 的上帝组件，或教条式把所有状态一刀切迁进全局 store。",
+              "ja": "1000行超・数十個の useState を抱える巨大コンポーネント、または全状態の画一的な store 移行。"
+            }
+          }
+        ]
+      },
+      "after": {
+        "label": {
+          "en": "Deep-module principles",
+          "zh": "原则收口后的设计",
+          "ja": "原則に基づく設計"
+        },
+        "format": "list",
+        "items": [
+          {
+            "tag": {
+              "en": "DEEP",
+              "zh": "深模块",
+              "ja": "深い設計"
+            },
+            "text": {
+              "en": "Small interfaces hiding rich behavior; apply the delete test, and remember \"1 adapter is imaginary, 2 is a real seam\".",
+              "zh": "小接口藏大行为、接口即测试面，用删除测试筛掉透传层；「一个 adapter 是假想 seam，两个才是真实 seam」。",
+              "ja": "小さな IF に大きな振る舞いを隠し削除テストで検証。「adapter 1つは仮説、2つ目で本物の seam」。"
+            }
+          },
+          {
+            "tag": {
+              "en": "1-SOURCE",
+              "zh": "单源单径",
+              "ja": "単一経路"
+            },
+            "text": {
+              "en": "Frontend reads cache only while one worker writes; accept brief low-frequency lag and fix staleness in the refresh pipeline.",
+              "zh": "前台只读本地缓存、唯一 worker 写入；宁可接受低频滞后，也在刷新链路本身修根因。",
+              "ja": "UI はキャッシュ専用・単一ワーカー書込みに統一し、遅延は更新パイプライン側の根因で直す。"
+            }
+          },
+          {
+            "tag": {
+              "en": "SEMANTIC",
+              "zh": "语义对齐",
+              "ja": "意味整合"
+            },
+            "text": {
+              "en": "Match form to purpose (SSG for content, SPA for apps) and preserve tenant, auth, soft-delete, and pagination rules in DB batches.",
+              "zh": "形态对齐价值（内容走 SSG、应用走 SPA）；DB 批处理完整保留租户、权限、软删与分页约束。",
+              "ja": "用途に形態を合わせ（記事は SSG・機能は SPA）、DB 一括処理でもテナント・権限・論理削除・ページングを守る。"
+            }
+          },
+          {
+            "tag": {
+              "en": "TIERED",
+              "zh": "状态分层",
+              "ja": "状態階層化"
+            },
+            "text": {
+              "en": "Give heavy interactive domains a local store, extract pure display components, keep mutable refs in useRef, and skip blanket rewrites.",
+              "zh": "强交互域用局部 store 自治、纯展示组件二次分离、瞬时可变引用放 useRef，拒绝一刀切迁移。",
+              "ja": "強い対話領域は局所 store で自治し、表示専用を分離、一時参照は useRef に留めて全面移行を避ける。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "diagnose",
+      "id": "runtime-packaging-traps",
+      "title": {
+        "en": "Execution & Native Packaging Traps",
+        "zh": "执行位置与原生打包坑位",
+        "ja": "実行位置とネイティブ同梱の罠"
+      },
+      "summary": {
+        "en": "Resolve main-thread freezes, Electron native ABI mismatches, ESM/asar path breaks, and dropped Worker background tasks.",
+        "zh": "排查主线程卡死、Electron native ABI 冲突、ESM/asar 打包路径失效与 Cloudflare Worker 异步丢失。",
+        "ja": "メインスレッド停止、Electron の ABI 不一致、ESM/asar パス破損、Worker 非同期消失を対処する。"
+      },
+      "cases": [
+        {
+          "code": "MAIN BLOCK",
+          "symptom": {
+            "en": "Long imports freeze the UI and cannot be cancelled",
+            "zh": "大任务导入卡死界面且无法取消",
+            "ja": "重いインポート処理で UI が固まりキャンセルできない"
+          },
+          "cause": {
+            "en": "Heavy CPU work runs on the wrong execution location (Electron main process or Node event loop).",
+            "zh": "重 CPU 或长任务放错了执行位置，直接阻塞了 Electron 主进程或 event loop。",
+            "ja": "重い CPU 処理が Electron メインやイベントループ上で実行されている。"
+          },
+          "fix": {
+            "en": "Move long/CPU tasks off the main execution thread into a dedicated worker thread.",
+            "zh": "将重计算与长任务迁出主执行线程，放到独立 worker / worker thread 中执行。",
+            "ja": "重い処理はメインスレッドから専用 worker / worker thread へ移す。"
+          }
+        },
+        {
+          "code": "ABI MISMATCH",
+          "symptom": {
+            "en": "Native addons (better-sqlite3) fail install or crash inside Electron",
+            "zh": "better-sqlite3 等 native 模块安装失败或在 Electron 运行崩溃",
+            "ja": "better-sqlite3 等のネイティブ拡張が導入失敗・Electron でクラッシュする"
+          },
+          "cause": {
+            "en": "Built against Node ABI instead of Electron ABI, blocked by newer pnpm build rules, or compiled slowly at install time.",
+            "zh": "主 workspace 按 Node ABI 构建与 Electron 不匹配、新版 pnpm 拦截原生构建，或试图在安装期现场编译。",
+            "ja": "Node ABI でビルドされた、新版 pnpm でビルド許可漏れ、またはインストール時コンパイルに依存している。"
+          },
+          "fix": {
+            "en": "Pin Node version, isolate Electron native addons in a sub-workspace for Electron ABI rebuild, allowlist builds in pnpm-workspace.yaml, and ship prebuilt binaries.",
+            "zh": "固定 Node 版本，用独立子 workspace 按 Electron ABI rebuild，在 pnpm-workspace.yaml 显式放行构建，安装期编译慢靠发布预编译包解决。",
+            "ja": "Node 版を固定し、Electron 用は独立サブワークスペースで ABI リビルド。pnpm-workspace.yaml で許可し事前ビルド配布で解決する。"
+          }
+        },
+        {
+          "code": "ESM / ASAR",
+          "symptom": {
+            "en": "Packaged Electron app fails on __dirname, wasm/native files, or skips first-run onboarding",
+            "zh": "Electron 打包后 __dirname 报错、wasm/native 找不到，或首次 onboarding 不触发",
+            "ja": "パッケージ版 Electron で __dirname や wasm 参照が壊れ、初回導線も出ない"
+          },
+          "cause": {
+            "en": "ESM main hits ecosystem __dirname assumptions, manual paths break inside asar, and dev shares userData with packaged apps.",
+            "zh": "ESM 主进程遇到依赖假设 __dirname、手动拼路径在 asar 里失效，且开发与打包版共用了 userData。",
+            "ja": "ESM 主プロセスでの __dirname 前提、asar 内の手動パス結合、開発版と製品版の userData 共有が原因。"
+          },
+          "fix": {
+            "en": "Replace import.meta via build plugin (with Windows path handling), declare extraResources + asarUnpack, and isolate dev vs packaged userData paths.",
+            "zh": "用构建插件替换 import.meta 并特判 Windows 路径，wasm/native 走 extraResources + asarUnpack，并隔离开发与打包版的 userData。",
+            "ja": "ビルドプラグインで import.meta を置換（Windows 対応含む）、extraResources + asarUnpack 指定、userData を分離する。"
+          }
+        },
+        {
+          "code": "WORKER DROP",
+          "symptom": {
+            "en": "Cloudflare Worker async task works locally (void asyncTask()) but disappears in production",
+            "zh": "Cloudflare Worker 里 void asyncTask() 本地正常，上线后静默丢失",
+            "ja": "Cloudflare Worker の void asyncTask() がローカルでは動くが本番で消える"
+          },
+          "cause": {
+            "en": "Unregistered background promises are terminated once the Worker returns its response in production.",
+            "zh": "异步副作用未注册到运行期生命周期，响应返回后线上实例即被回收。",
+            "ja": "レスポンス返却後に未登録の非同期処理が本番ランタイムで打ち切られる。"
+          },
+          "fix": {
+            "en": "Pass all background async side effects to waitUntil(...).",
+            "zh": "所有 Cloudflare Worker 异步副作用必须显式挂载到 waitUntil。",
+            "ja": "バックグラウンドの非同期副作用はすべて waitUntil に登録する。"
+          }
+        }
+      ]
+    }
+  ]
+}
