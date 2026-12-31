@@ -3,10 +3,15 @@ import type { TocEntry } from "@/data/skill-toc";
 import type { Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 
-interface Props { entries: TocEntry[]; locale: Locale }
-const { entries, locale } = Astro.props;
+interface Props {
+  entries: TocEntry[];
+  locale: Locale;
+  kind?: "visual" | "doc";
+  hidden?: boolean;
+}
+const { entries, locale, kind, hidden = false } = Astro.props;
 ---
-<nav class="toc" aria-label={ui[locale].skill.onThisPage}>
+<nav class="toc" data-toc={kind} hidden={hidden} aria-label={ui[locale].skill.onThisPage}>
   {entries.map((entry) => (
     <a href={`#${entry.id}`}>{entry.label}</a>
   ))}

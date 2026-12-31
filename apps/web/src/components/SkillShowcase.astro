@@ -1,0 +1,191 @@
+---
+import arrowRight from "lucide-static/icons/arrow-right.svg?raw";
+import arrowDown from "lucide-static/icons/arrow-down.svg?raw";
+import refreshCw from "lucide-static/icons/refresh-cw.svg?raw";
+import fileText from "lucide-static/icons/file-text.svg?raw";
+import Icon from "@/components/Icon.astro";
+import type { CompareSide, ShowcaseCard } from "@/data/skill-showcase";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  cards: ShowcaseCard[];
+  locale: Locale;
+}
+
+const { cards, locale } = Astro.props;
+const labels = ui[locale].skill;
+
+function sideText(side: CompareSide): string {
+  if (side.format === "code" && side.code) return side.code;
+  return side.content?.[locale] ?? side.code ?? "";
+}
+
+function sideHighlight(side: CompareSide): string | undefined {
+  if (!side.highlight) return undefined;
+  return typeof side.highlight === "string" ? side.highlight : side.highlight[locale];
+}
+
+function splitHighlight(text: string, needle?: string): Array<{ text: string; mark: boolean }> {
+  if (!needle) return [{ text, mark: false }];
+  const index = text.indexOf(needle);
+  if (index === -1) return [{ text, mark: false }];
+  const parts: Array<{ text: string; mark: boolean }> = [];
+  if (index > 0) parts.push({ text: text.slice(0, index), mark: false });
+  parts.push({ text: needle, mark: true });
+  if (index + needle.length < text.length) {
+    parts.push({ text: text.slice(index + needle.length), mark: false });
+  }
+  return parts;
+}
+---
+
+<section id="showcase" aria-label={labels.visual}>
+  {cards.map((card, index) => {
+    const num = String(index + 1).padStart(2, "0");
+    return (
+      <article class="sc-card" data-card-kind={card.kind}>
+        <div class="sc-head">
+          <span class="sc-num" aria-hidden="true">{num}.</span>
+          <div class="sc-head-text">
+            <h2 id={`sc-${card.id}`}>{card.title[locale]}</h2>
+            <p class="sc-summary">{card.summary[locale]}</p>
+          </div>
+        </div>
+
+        <div class="sc-stage">
+          {card.kind === "compare" && (
+            <div class="sc-compare">
+              {(["before", "after"] as const).map((sideKey) => {
+                const side = card[sideKey];
+                const defaultLabel = sideKey === "before" ? labels.before : labels.after;
+                const label = side.label?.[locale] ?? defaultLabel;
+                const text = sideText(side);
+                const segments = splitHighlight(text, sideHighlight(side));
+                return (
+                  <div class:list={["sc-pane", `sc-pane--${sideKey}`]}>
+                    <div class="sc-pane-head">
+                      <span class="sc-pane-label">
+                        <span class="sc-dot" aria-hidden="true" />
+                        {label}
+                      </span>
+                      {side.meta && <span class="sc-meta">{side.meta}</span>}
+                    </div>
+                    <div class:list={["sc-pane-body", `sc-format--${side.format}`]}>
+                      {side.format === "code" ? (
+                        <pre class="sc-code"><code>{segments.map((part) => (part.mark ? <mark>{part.text}</mark> : part.text))}</code></pre>
+                      ) : side.format === "list" ? (
+                        <ul class="sc-list">
+                          {(side.items ?? []).map((item) => (
+                            <li>
+                              {item.tag && <span class="sc-tag">{item.tag[locale]}</span>}
+                              <span class="sc-list-text">{item.text[locale]}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p class="sc-prose">{segments.map((part) => (part.mark ? <mark>{part.text}</mark> : part.text))}</p>
+                      )}
+                      {side.note && <p class="sc-pane-note">{side.note[locale]}</p>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {card.kind === "route" && (
+            <div class:list={["sc-route", `sc-route--${card.layout ?? "decision"}`]}>
+              {(card.fromLabel || card.toLabel) && (
+                <div class="sc-route-legend" aria-hidden="true">
+                  <span>{card.fromLabel?.[locale] ?? ""}</span>
+                  <span>{card.toLabel?.[locale] ?? ""}</span>
+                </div>
+              )}
+              <ol class="sc-route-rows">
+                {card.rows.map((row, rowIndex) => (
+                  <li class="sc-route-item">
+                    <div class="sc-route-row">
+                      <div class="sc-route-top">
+                        <span class="sc-route-when">{row.when[locale]}</span>
+                        <span class="sc-route-arrow" aria-hidden="true"><Icon svg={arrowRight} /></span>
+                        <span class:list={["sc-pill", `sc-pill--${row.tone ?? "accent"}`]}>{row.target[locale]}</span>
+                      </div>
+                      <p class="sc-route-detail">{row.detail[locale]}</p>
+                    </div>
+                    {card.layout === "layers" && rowIndex < card.rows.length - 1 && (
+                      <div class="sc-layer-connector" aria-hidden="true">
+                        <Icon svg={arrowDown} />
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {card.callout && <p class="sc-callout">{card.callout[locale]}</p>}
+            </div>
+          )}
+
+          {card.kind === "flow" && (
+            <div class="sc-flow">
+              <ol class="sc-flow-steps">
+                {card.steps.map((step) => (
+                  <li class:list={["sc-flow-step", `sc-step--${step.state ?? "normal"}`]}>
+                    <div class="sc-flow-rail" aria-hidden="true">
+                      <span class="sc-flow-badge">{step.badge[locale]}</span>
+                      <span class="sc-flow-line" />
+                    </div>
+                    <div class="sc-flow-card">
+                      <h3>{step.title[locale]}</h3>
+                      <p>{step.detail[locale]}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {card.loopLabel && (
+                <div class="sc-flow-loop">
+                  <Icon svg={refreshCw} />
+                  <span>{card.loopLabel[locale]}</span>
+                </div>
+              )}
+              {card.callout && <p class="sc-callout">{card.callout[locale]}</p>}
+            </div>
+          )}
+
+          {card.kind === "diagnose" && (
+            <div class="sc-diagnose">
+              {card.cases.map((item) => (
+                <div class="sc-diag-item">
+                  <div class="sc-diag-head">
+                    {item.code && <span class="sc-diag-code">{item.code}</span>}
+                    <strong class="sc-diag-symptom">{item.symptom[locale]}</strong>
+                  </div>
+                  <div class="sc-diag-grid">
+                    <div class="sc-diag-cause">
+                      <span class="sc-diag-kicker">{labels.cause}</span>
+                      <p>{item.cause[locale]}</p>
+                    </div>
+                    <div class="sc-diag-fix">
+                      <span class="sc-diag-kicker">{labels.fix}</span>
+                      <p>{item.fix[locale]}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    );
+  })}
+
+  <div id="showcaseFooter">
+    <div class="sc-footer-copy">
+      <Icon svg={fileText} />
+      <p>{labels.readFullDocHint}</p>
+    </div>
+    <button type="button" id="openFullDoc">
+      <span>{labels.readFullDoc}</span>
+      <Icon svg={arrowRight} />
+    </button>
+  </div>
+</section>

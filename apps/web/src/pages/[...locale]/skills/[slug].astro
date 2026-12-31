@@ -3,6 +3,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import CopyCommand from "@/components/CopyCommand.astro";
 import Icon from "@/components/Icon.astro";
 import SkillProse from "@/components/SkillProse.astro";
+import SkillShowcase from "@/components/SkillShowcase.astro";
 import SkillToc from "@/components/SkillToc.astro";
 import SoundToggle from "@/components/SoundToggle.astro";
 import { relatedSkills } from "@/data/related-skills";
@@ -28,8 +29,9 @@ import "@/styles/detail.css";
 import { skillTitles } from "@/data/skill-titles";
 import { getInstallCommand } from "@/data/skill-catalog";
 import { skillContent } from "@/data/skills.content.generated";
+import { skillShowcases } from "@/data/skills.showcases.generated";
 import { skillsData } from "@/data/skills.generated";
-import { extractToc } from "@/data/skill-toc";
+import { extractToc, type TocEntry } from "@/data/skill-toc";
 import { formatRepoLabel, type SkillRecord } from "@/data/skill-record";
 import { DEFAULT_LOCALE, LOCALES, localeHref, localeNames, localeTags, type Locale } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
@@ -51,8 +53,14 @@ const strings = ui[locale];
 const seo = getSkillSeo(skill, locale);
 const path = `/skills/${skill.slug}`;
 const body = skillContent[skill.slug];
+const showcaseCards = skillShowcases[skill.slug] ?? [];
 const installCommand = getInstallCommand(skillsData, "skill", skill.slug);
 const toc = extractToc(body);
+const visualToc: TocEntry[] = showcaseCards.map((card, index) => ({
+  id: `sc-${card.id}`,
+  label: `${String(index + 1).padStart(2, "0")}. ${card.title[locale]}`,
+  depth: 0,
+}));
 const categoryHref = localeHref(locale, `/categories/${skill.category}`);
 const curated = relatedSkills[skill.slug];
 const related = curated
@@ -150,37 +158,42 @@ const localizedGuide =
         <div class="toolbar">
           <span class="file"><Icon svg={file} />SKILL.md</span>
           <div class="tabs">
-            <button id="preview" aria-pressed="true" aria-controls="prose">{labels.preview}</button>
+            <button id="visual" aria-pressed="true" aria-controls="showcase">{labels.visual}</button>
+            <button id="preview" aria-pressed="false" aria-controls="doc-panel">{labels.preview}</button>
             <button id="raw" aria-pressed="false" aria-controls="source-file">{labels.source}</button>
           </div>
           <SkillAction action="copyFile" locale={locale} />
         </div>
-        {localizedGuide && (
-          <section id="whenToUse" aria-labelledby="when-to-use-heading">
-            <h2 id="when-to-use-heading">{labels.whenToUse}</h2>
-            <p>{localizedGuide}</p>
-          </section>
-        )}
-        {bodyLanguageNote && (
-          <p id="languageNote">
-            {bodyLanguageNote}{zhHref && <>{" "}<a href={zhHref} hreflang="zh-CN">{labels.viewChinesePage}</a></>}
-          </p>
-        )}
-        <div lang={skill.contentLanguage}>
-          <SkillProse html={body} locale={locale} />
-          <pre
-            id="source-file"
-            data-source-url={`/raw/skills/${skill.slug}.md`}
-            data-loading={labels.loadingSource}
-            data-error={labels.loadSourceFailed}
-            hidden
-          ></pre>
+        <SkillShowcase cards={showcaseCards} locale={locale} />
+        <div id="doc-panel" hidden>
+          {localizedGuide && (
+            <section id="whenToUse" aria-labelledby="when-to-use-heading">
+              <h2 id="when-to-use-heading">{labels.whenToUse}</h2>
+              <p>{localizedGuide}</p>
+            </section>
+          )}
+          {bodyLanguageNote && (
+            <p id="languageNote">
+              {bodyLanguageNote}{zhHref && <>{" "}<a href={zhHref} hreflang="zh-CN">{labels.viewChinesePage}</a></>}
+            </p>
+          )}
+          <div lang={skill.contentLanguage}>
+            <SkillProse html={body} locale={locale} />
+          </div>
         </div>
+        <pre
+          id="source-file"
+          data-source-url={`/raw/skills/${skill.slug}.md`}
+          data-loading={labels.loadingSource}
+          data-error={labels.loadSourceFailed}
+          hidden
+        ></pre>
       </div>
       <aside>
         <div class="contents"><h2>{labels.onThisPage}</h2><span data-percent>0%</span></div>
         <div class="rail" aria-hidden="true"><div id="done"></div><div id="skater" set:html={skater} /></div>
-        <SkillToc entries={toc} locale={locale} />
+        <SkillToc entries={visualToc} locale={locale} kind="visual" />
+        <SkillToc entries={toc} locale={locale} kind="doc" hidden />
         <div id="asideFooter">
           <SkillAction action="share" {...share} />
           <a href="#top"><Icon svg={up} />{home.up}</a>
@@ -213,7 +226,8 @@ const localizedGuide =
   </div>
   <dialog id="sheet" aria-label={labels.onThisPage}>
     <div class="contents"><h2>{labels.onThisPage}</h2><button aria-label={labels.closeToc} data-close><Icon svg={close} /></button></div>
-    <SkillToc entries={toc} locale={locale} />
+    <SkillToc entries={visualToc} locale={locale} kind="visual" />
+    <SkillToc entries={toc} locale={locale} kind="doc" hidden />
     <SkillAction action="share" {...share} />
   </dialog>
   <dialog id="finder" aria-label={header.searchSkills}>

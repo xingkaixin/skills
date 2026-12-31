@@ -4,10 +4,14 @@ import { playSound } from "./sound";
 const header = document.querySelector("header")!;
 const command = document.querySelector<HTMLElement>(".command")!;
 const reading = document.getElementById("reading")!;
+const showcase = document.getElementById("showcase")!;
+const docPanel = document.getElementById("doc-panel")!;
 const prose = document.getElementById("prose")!;
 const source = document.getElementById("source-file")!;
+const visualBtn = document.getElementById("visual")!;
 const preview = document.getElementById("preview")!;
 const raw = document.getElementById("raw")!;
+const openFullDoc = document.getElementById("openFullDoc");
 const progress = document.getElementById("progress")!;
 const done = document.getElementById("done")!;
 const skater = document.getElementById("skater")!;
@@ -174,11 +178,32 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") languages.open = false;
 });
 
-const headings = Array.from(
+type ViewMode = "visual" | "doc" | "source";
+let mode: ViewMode = "visual";
+
+const visualHeadings = Array.from(
+  showcase.querySelectorAll<HTMLElement>("h2[id]"),
+);
+const proseHeadings = Array.from(
   prose.querySelectorAll<HTMLElement>("h2[id],h3[id]"),
 );
+const visualNavs = document.querySelectorAll<HTMLElement>('.toc[data-toc="visual"]');
+const docNavs = document.querySelectorAll<HTMLElement>('.toc[data-toc="doc"]');
 const navs = document.querySelectorAll<HTMLElement>(".toc");
 let current = -1;
+
+function activeHeadings() {
+  if (mode === "visual") return visualHeadings;
+  if (mode === "doc") return proseHeadings;
+  return [];
+}
+
+function activeNavs() {
+  if (mode === "visual") return visualNavs;
+  if (mode === "doc") return docNavs;
+  return [];
+}
+
 function highlight(index: number) {
   if (index === current) return;
   if (index >= 0 && current >= 0 && !reduce.matches) {
@@ -192,7 +217,7 @@ function highlight(index: number) {
     );
   }
   current = index;
-  for (const nav of navs) {
+  for (const nav of activeNavs()) {
     nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
     const link = nav.children[index];
     if (!link) continue;
@@ -212,15 +237,18 @@ function update() {
   const fraction = clamp(
     (offset - box.top) / Math.max(1, box.height - innerHeight + offset),
   );
+  const headings = activeHeadings();
   const index =
-    fraction === 1
-      ? headings.length - 1
-      : Math.max(
-          0,
-          headings.findLastIndex(
-            (h) => h.getBoundingClientRect().top <= offset + 60,
-          ),
-        );
+    headings.length === 0
+      ? -1
+      : fraction === 1
+        ? headings.length - 1
+        : Math.max(
+            0,
+            headings.findLastIndex(
+              (h) => h.getBoundingClientRect().top <= offset + 60,
+            ),
+          );
   const compact = command.getBoundingClientRect().bottom < offset;
   document.body.classList.toggle("read", compact);
   if (!reduce.matches && !compact) {
@@ -242,7 +270,7 @@ function update() {
   const percent = Math.round(fraction * 100) + "%";
   for (const meter of meters)
     if (meter.textContent !== percent) meter.textContent = percent;
-  highlight(prose.hidden ? -1 : index);
+  highlight(mode === "source" ? -1 : index);
 }
 let sourcePromise: Promise<string> | null = null;
 function ensureSourceLoaded() {
@@ -269,17 +297,35 @@ function ensureSourceLoaded() {
   return sourcePromise;
 }
 
-function showSource(show: boolean) {
-  if (prose.hidden !== show) playSound("chipTick", { toneShift: show ? -1 : 1 });
-  prose.hidden = show;
-  source.hidden = !show;
-  raw.setAttribute("aria-pressed", String(show));
-  preview.setAttribute("aria-pressed", String(!show));
-  if (show) void ensureSourceLoaded().then(update, update);
+const MODE_ORDER: Record<ViewMode, number> = { visual: 0, doc: 1, source: 2 };
+
+function setMode(nextMode: ViewMode, silent = false) {
+  if (!silent && mode !== nextMode) {
+    playSound("chipTick", {
+      toneShift: MODE_ORDER[nextMode] > MODE_ORDER[mode] ? -1 : 1,
+    });
+  }
+  mode = nextMode;
+  current = -1;
+  showcase.hidden = mode !== "visual";
+  docPanel.hidden = mode !== "doc";
+  source.hidden = mode !== "source";
+  visualBtn.setAttribute("aria-pressed", String(mode === "visual"));
+  preview.setAttribute("aria-pressed", String(mode === "doc"));
+  raw.setAttribute("aria-pressed", String(mode === "source"));
+  for (const nav of visualNavs) nav.hidden = mode !== "visual";
+  for (const nav of docNavs) nav.hidden = mode === "visual";
+  if (mode === "source") void ensureSourceLoaded().then(update, update);
   update();
 }
-preview.addEventListener("click", () => showSource(false));
-raw.addEventListener("click", () => showSource(true));
+
+visualBtn.addEventListener("click", () => setMode("visual"));
+preview.addEventListener("click", () => setMode("doc"));
+raw.addEventListener("click", () => setMode("source"));
+openFullDoc?.addEventListener("click", () => {
+  setMode("doc");
+  reading.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+});
 raw.addEventListener("pointerenter", () => void ensureSourceLoaded().catch(() => {}), { once: true });
 raw.addEventListener("focus", () => void ensureSourceLoaded().catch(() => {}), { once: true });
 const copyFileBtn = document.querySelector<HTMLElement>("[data-copy-file]");
@@ -295,9 +341,33 @@ for (const nav of navs) {
   nav.addEventListener("click", (event) => {
     if (!(event.target as Element).closest("a")) return;
     sheet.close();
-    if (prose.hidden) showSource(false);
+    const targetMode: ViewMode = nav.dataset.toc === "visual" ? "visual" : "doc";
+    if (mode !== targetMode) setMode(targetMode);
   });
 }
+
+function syncHashMode() {
+  const hash = location.hash.slice(1);
+  if (!hash) return;
+  let id: string;
+  try {
+    id = decodeURIComponent(hash);
+  } catch {
+    return;
+  }
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (docPanel.contains(target) && mode !== "doc") {
+    setMode("doc", true);
+    target.scrollIntoView();
+  } else if (showcase.contains(target) && mode !== "visual") {
+    setMode("visual", true);
+    target.scrollIntoView();
+  }
+}
+
+window.addEventListener("hashchange", syncHashMode);
+syncHashMode();
 
 let pending = false;
 window.addEventListener("scroll", () => {
